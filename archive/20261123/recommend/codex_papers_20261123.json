@@ -1,0 +1,106 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-11-23",
+  "brief": "今天选读三篇，区分新增驱动信息、新增独立观测和模型响应解释。多源信息有助于判断哪些参数值得校准，但不能保证逐块优化后联合预测更好；气象输入误差也可能被过程参数吸收。建议将驱动误差检验、条件响应诊断和独立窗口验证并列设计，再决定更新范围。",
+  "search_notes": "不设年份窗口。围绕多属性观测的信息量、输入不确定性及相关预测变量的响应解释检索，沿昨日DYNIA研究线索核对Avanzi等的后续应用，并检索BATEA理论与应用、ALE期刊版。ScienceDirect检索摘要可用；加州大学存档HTML触发JavaScript检查，但作者存档PDF可读，未尝试绕过。Avanzi仅核对摘要、数据和方法第2.1–2.3节、部分第2.4节及讨论第4.1–4.2节；部分结果和结论未完整读完，标速读。Kavetski核对摘要及HTML第1–3.5节，公式多为图片，未逐式核查，未读完其余章节，标速读。ALE仅核对期刊摘要和arXiv版本信息。三篇均不标全文精读，评议限定在实际阅读范围。Avanzi日期2020-03-01按大学存档与期刊卷期元数据；作者存档稿标2019-12-22且DOI含2019，不能仅以DOI年份替代卷期日期。其余日期按期刊首次发表记录。核查近7天推荐及历史身份后筛选，发布器再做去重；未调用旧模型API，仅发布当日。",
+  "search_sources": [
+    "https://escholarship.org/content/qt7gg6w3zp/qt7gg6w3zp.pdf",
+    "https://escholarship.org/uc/item/7gg6w3zp",
+    "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2005WR004368",
+    "https://onlinelibrary.wiley.com/doi/10.1111/rssb.12377",
+    "https://arxiv.org/abs/1612.08468"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.1016/j.jhydrol.2019.124478",
+      "title": "Information content of spatially distributed ground-based measurements for hydrologic-parameter calibration in mixed rain-snow mountain headwaters",
+      "title_zh": "多类空间分布观测能识别哪些参数，为什么预测仍可能变差",
+      "authors": [
+        "Francesco Avanzi",
+        "Tessa Maurer",
+        "Steven D. Glaser",
+        "Roger C. Bales",
+        "Martha H. Conklin"
+      ],
+      "published": "2020-03-01",
+      "url": "https://doi.org/10.1016/j.jhydrol.2019.124478",
+      "pdf_url": "https://escholarship.org/content/qt7gg6w3zp/qt7gg6w3zp.pdf",
+      "source": "Journal of Hydrology（日期按卷期元数据）",
+      "section": "quick",
+      "evidence_level": "abstract",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "summary": "本文将DYNIA用于PRMS水文模型，比较径流与温湿度、辐射等多类信息对不同参数的约束。它直接检验：为目标过程寻找更接近的观测，是否比只拟合综合输出更有帮助。",
+      "method": "分别配对观测与模型变量，用滑动窗口及优选模拟构建参数信息指标。数据以日尺度为主；降水相态由露点关系估计，雪水当量使用再分析，不能把所有变量都视作独立直接实测。",
+      "result": "按作者判据，33个候选参数中可识别数量由仅用径流时的2个增至7个；但作者第4.2节承认，部分雪水当量与径流预测变差，逐属性识别未充分处理参数和目标间交互。",
+      "limitations": "仅读摘要、数据/方法及部分讨论，未完整读完主文。日期按2020年3月卷期；存档稿标2019-12-22。作者还讨论温度偏差的参数补偿，并区分部分同期间评估与时间外评估；不能统称所有结果为独立验证。",
+      "critical_assessment": "阅读者推断：第2.3节把额外温湿度实测用于检验模型状态，其信息增益不能直接等同于补入同一模拟产生的气象列。若以模拟输入构造目标再校准原模拟，可能只加强自洽。迁移时应明确哪些列是驱动、独立观测或派生代理，并用独立来源检查目标过程；这不否定原文的数据增益。",
+      "relevance": "可借鉴“观测类型—参数块”信息图：先用真实窗口下的多观测响应筛选低维可校准量，再比较逐块校准和联合约束。每次更新后同时检查目标量、其他物种/过程输出以及留出时段，防止局部改善掩盖联合退化。",
+      "differences": "本文是水文模型、多属性日数据和有限参数的诊断，不是稀疏月沉降对高维神经权重的验证。气象和水文状态的对应关系须重新建立；月度数据不能拆成本文的逐日滑窗样本，信息指标也不自动证明结构唯一性。",
+      "novelty": "method-backfill",
+      "score": 9.5
+    },
+    {
+      "id": "doi:10.1029/2005wr004368",
+      "title": "Bayesian analysis of input uncertainty in hydrological modeling: 1. Theory",
+      "title_zh": "输入也有误差时，怎样避免过程参数替驱动数据纠偏",
+      "authors": [
+        "Dmitri Kavetski",
+        "George Kuczera",
+        "Stewart W. Franks"
+      ],
+      "published": "2006-03-08",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2005WR004368",
+      "source": "Water Resources Research",
+      "section": "quick",
+      "evidence_level": "abstract",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "summary": "本文发展BATEA框架，在参数估计时显式处理输入与输出数据的不确定性。典型问题是降雨驱动有误差时，只拟合径流会把部分输入误差传给过程参数。",
+      "method": "用潜在变量表示场次降雨量修正，并联合推断模型参数和误差量；讨论先验选择与计算成本。",
+      "result": "作者指出某些看似无信息的输入误差先验会使推断退化，数值优化结束不等于统计推断有效。具体流域收益主要留给配套应用论文，本期不转引为本篇实测结果。",
+      "limitations": "读摘要及HTML第1–3.5节，未读完主文，图片公式未逐式核查。作者第2节明确该实现未单独刻画结构误差；场次乘子也不能修复时序错位，第3.4节要求检验误差模型。",
+      "critical_assessment": "阅读者推断：若同时让驱动修正和沉降网络大幅自由变化，二者可能共同解释同一残差，难以归因。依据是本文需要显式误差先验且未分离结构误差；对稀疏观测，新增自由度未必增加识别能力。可在已知真值试验中改变驱动误差类型与先验宽度，检查过程参数恢复和区间覆盖。",
+      "relevance": "可设计三组对照：固定气象仅校准过程参数、对气象作有依据的扰动、用独立站点气象约束少量驱动修正量后再校准。比较网络参数漂移与留出窗口表现，判断改进是否依赖某份驱动。先使用低维误差表示，控制反演成本。",
+      "differences": "降雨量乘子不是WRF温湿度或湍流误差的通用模型，驱动幅度、时序、空间代表性须分别核查。本文没有建立CMAQ梯度，也未证明干湿沉降和气象误差可被月度观测唯一分离。",
+      "novelty": "method-backfill",
+      "score": 9.2
+    },
+    {
+      "id": "doi:10.1111/rssb.12377",
+      "aliases": [
+        "arxiv:1612.08468",
+        "doi:10.48550/arxiv.1612.08468"
+      ],
+      "title": "Visualizing the effects of predictor variables in black box supervised learning models",
+      "title_zh": "相关气象变量下，怎样解读单轴响应曲线",
+      "authors": [
+        "Daniel W. Apley",
+        "Jingyu Zhu"
+      ],
+      "published": "2020-06-11",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/rssb.12377",
+      "pdf_url": "https://arxiv.org/pdf/1612.08468",
+      "source": "Journal of the Royal Statistical Society: Series B",
+      "section": "quick",
+      "evidence_level": "abstract",
+      "topics": [
+        "deposition-constraints",
+        "deposition-surrogates"
+      ],
+      "summary": "本文讨论已训练模型的输入响应解释：预测变量相关时，部分依赖图可能依赖数据支持范围以外的组合。作者提出累积局部效应图（ALE），减少这类外推。",
+      "method": "用ALE替代依赖全局变量组合的响应展示；arXiv摘要也讨论简单边际曲线在输入相关时可能误导。",
+      "result": "期刊摘要报告ALE无需上述不可靠外推，且计算开销低于部分依赖图。这是模型响应诊断结论，不是自然过程因果效应或某个网络块可独立优化的结论。",
+      "limitations": "仅核对期刊与arXiv摘要、身份及日期，未阅读全文、附录或代码。2020-06-11为期刊首次发表日；预印本始于2016年，已合并身份去重。对稀疏分箱、交互项与不确定性估计的细节仍需阅读全文。",
+      "critical_assessment": "阅读者推断：ALE解释的是给定预测器，即使曲线稳定，也可能忠实呈现一个错误模型。依据是其研究目标为模型预测响应；据此将温度曲线当作独立机理标签仍缺观测归因证据。可用已知机制和相关输入的合成数据，比较边际统计、ALE和真实过程响应，再在独立站点验证。",
+      "relevance": "可将温度分箱统计、模型ALE及原机制响应并列诊断，并报告每箱独立观测窗口数量和覆盖。若要用统计曲线参与训练，应让模型与观测使用可比窗口和统计定义；同一月标签不能复制成逐时数据，也不能将模型生成的ALE当新增独立实测。",
+      "differences": "ALE针对已训练预测器，不直接处理累计通量观测、宿主过程反馈或模块冻结。气象相关性、时空尺度和观测支持仍须单独处理；它能辅助发现解释风险，不能单独决定哪一过程块应更新。",
+      "novelty": "method-backfill",
+      "score": 9
+    }
+  ]
+}
