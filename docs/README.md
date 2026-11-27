@@ -1,32 +1,37 @@
-# 日报 · 2026-11-26
+# 日报 · 2026-11-27
 
-- 生成时间：2026-11-26T09:05:31+08:00
+- 生成时间：2026-11-27T09:52:27+08:00
 - 当次推荐总数：3
 - 精读区：1
 - 速读区：2
 
 ## 今日简报
-哪些观测特征能区分过程参数，取决于采样窗口、环境条件和观测量本身。三篇论文分别给出气孔沉降的跨站点对照、水文模型的诊断统计量设计，以及时间聚合的参数检验。可先在真实采样窗口上构建统计量，再逐块和联合扰动，比较目标路径、其他路径及驱动误差的响应是否可区分。
+当多个观测都能单独拟合，但在同一组参数下彼此冲突，先检查模型结构、观测算子和输入误差。今日三篇从化学输送模型、卫星云观测和半模块推断给出三种互补对照。先比较各观测源允许哪些参数组合，再决定是否让它们共同更新目标过程，并保留独立指标检验误差代偿。
 
 ## 精读区
-1. [臭氧气孔干沉降的多模型与通量比较：水分胁迫的作用](/202611/26/codex-0733198ce2f7-ozone-dry-deposition-through-plant-stomata-multi-model-comparison-with-flux) — 先在站点尺度用同一套驱动比较基线与路径扰动，检查哪些窗口能分开土壤水分、饱和水汽压差和基准导度的作用。若能拿到同塔臭氧通量、浓度与水热观测，可用它们构建带相关误差的路径诊断，并在留出的生态类型复验。
+1. [量化并诊断全球化学输送模型中的对流层臭氧与 OH 不确定性](/202611/27/codex-0c03f17f28c9-quantifying-and-addressing-the-uncertainties-in-tropospheric-ozone-and-oh-i) — 对站点浓度、累计干沉降和湿沉降分别建立观测算子。联合扰动干湿过程低维系数及排放、混合、降水误差，先看各来源的可行参数区是否重叠，再对候选参数做嵌回检验。重点跟踪单源改善同时导致另一源变差的站点和时段。
 
 ## 速读区
-1. [用过程诊断统计量评价模型：美国国家气象局分布式水文模型案例](/202611/26/codex-9d43cc8d5dfa-a-process-based-diagnostic-approach-to-model-evaluation-application-to-the) — 先建立一张统计量对参数组的敏感性矩阵。对各组施加物理范围内的扰动，经过相同的观测窗口算子和统计压缩，再按观测噪声比较响应幅度与方向。只有多个统计量能区分目标组和干扰组时，才把单组更新作为有数据依据的选项。
-2. [观测时间分辨率如何影响参数反演与模型结构识别](/202611/26/codex-7f257261885b-impact-of-temporal-data-resolution-on-parameter-inference-and-model-identif) — 利用有较密通量记录的试验站，按同一采样掩膜构造原支持、周和月的可比较观测。在相同驱动下比较逐路径参数的可恢复范围，并检验条件统计在同样月支持下是否优于直接拟合窗口观测。
+1. [识别气候模型中的结构不一致，以约束气溶胶辐射强迫](/202611/27/codex-73e024132520-identifying-climate-model-structural-inconsistencies-allows-for-tight-const) — 按来源、物种与采样窗口建立成对影响矩阵。每次只用一个来源筛选一批低维参数组合，记录其余来源的标准化误差和覆盖变化，定位真正互补的观测以及需要先核查口径或结构的冲突。
+2. [半模块推断：控制各组成部分对联合学习的影响](/202611/27/codex-ce5f12f4dedd-semi-modular-inference-enhanced-learning-in-multi-modular-models-by-temperi) — 对有可靠外部观测约束的干扰过程，先得到参数分布或若干可信情景，再比较目标过程校准时允许次级观测零反馈、部分反馈和完全反馈的结果。记录目标过程恢复、其他来源误差及不确定区间，判断限制反馈是否减少代偿。
 
 ## 检索记录
-不限发表年份，检索 dry deposition stomatal flux water stress、process-based diagnostic signatures 和 temporal resolution parameter inference。按正式发表日期归档。气孔沉降论文读主文的引言、方法、结果、讨论与结论，未逐项审阅补充材料。两篇水文论文核对出版社摘要、相关方法与结果段落，标为速览。用期刊 DOI 与已知预印本标识去重。
+以化学输送模型的过程误差归因、气溶胶多观测约束和半模块推断为入口，检索未限定发表年份。化学输送论文已读期刊主文，未逐项核查补充材料。云和气溶胶论文与半模块推断论文查阅摘要和相关主文章节，列为速览。已推荐的结构误差论文及气溶胶校准旧文用于追踪脉络。期刊与预印本按同一作品去重。
 
-- [检索来源 1](https://acp.copernicus.org/articles/25/8613/2025/)
-- [检索来源 2](https://egusphere.copernicus.org/preprints/2024/egusphere-2024-3038/)
-- [检索来源 3](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2007WR006716)
-- [检索来源 4](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2010wr009525)
+- [检索来源 1](https://acp.copernicus.org/articles/26/2255/2026/)
+- [检索来源 2](https://egusphere.copernicus.org/preprints/2025/egusphere-2025-4534/)
+- [检索来源 3](https://acp.copernicus.org/articles/23/8749/2023/acp-23-8749-2023.html)
+- [检索来源 4](https://egusphere.copernicus.org/preprints/2023/egusphere-2023-77/)
+- [检索来源 5](https://egusphere.copernicus.org/preprints/2022/egusphere-2022-1330/)
+- [检索来源 6](https://proceedings.mlr.press/v108/carmona20a.html)
+- [检索来源 7](https://proceedings.mlr.press/v108/carmona20a/carmona20a.pdf)
+- [检索来源 8](https://arxiv.org/abs/2003.06804)
 
 ---
 
 ## 历史日报
 
+- [2026-11-26](/202611/26/README)
 - [2026-11-23](/202611/23/README)
 - [2026-11-22](/202611/22/README)
 - [2026-11-20](/202611/20/README)
@@ -86,4 +91,3 @@
 - [2026-08-31](/202608/31/README)
 - [2026-08-30](/202608/30/README)
 - [2026-08-29](/202608/29/README)
-- [2026-08-28](/202608/28/README)

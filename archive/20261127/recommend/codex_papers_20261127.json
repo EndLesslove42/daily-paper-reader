@@ -1,0 +1,127 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-11-27",
+  "brief": "当多个观测都能单独拟合，但在同一组参数下彼此冲突，先检查模型结构、观测算子和输入误差。今日三篇从化学输送模型、卫星云观测和半模块推断给出三种互补对照。先比较各观测源允许哪些参数组合，再决定是否让它们共同更新目标过程，并保留独立指标检验误差代偿。",
+  "search_notes": "以化学输送模型的过程误差归因、气溶胶多观测约束和半模块推断为入口，检索未限定发表年份。化学输送论文已读期刊主文，未逐项核查补充材料。云和气溶胶论文与半模块推断论文查阅摘要和相关主文章节，列为速览。已推荐的结构误差论文及气溶胶校准旧文用于追踪脉络。期刊与预印本按同一作品去重。",
+  "search_sources": [
+    "https://acp.copernicus.org/articles/26/2255/2026/",
+    "https://egusphere.copernicus.org/preprints/2025/egusphere-2025-4534/",
+    "https://acp.copernicus.org/articles/23/8749/2023/acp-23-8749-2023.html",
+    "https://egusphere.copernicus.org/preprints/2023/egusphere-2023-77/",
+    "https://egusphere.copernicus.org/preprints/2022/egusphere-2022-1330/",
+    "https://proceedings.mlr.press/v108/carmona20a.html",
+    "https://proceedings.mlr.press/v108/carmona20a/carmona20a.pdf",
+    "https://arxiv.org/abs/2003.06804"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.5194/acp-26-2255-2026",
+      "aliases": [
+        "doi:10.5194/egusphere-2025-4534"
+      ],
+      "title": "Quantifying and addressing the uncertainties in tropospheric ozone and OH in a global chemistry transport model",
+      "title_zh": "量化并诊断全球化学输送模型中的对流层臭氧与 OH 不确定性",
+      "authors": [
+        "Oliver Wild",
+        "Edmund M. Ryan"
+      ],
+      "published": "2026-02-12",
+      "url": "https://acp.copernicus.org/articles/26/2255/2026/",
+      "pdf_url": "https://acp.copernicus.org/articles/26/2255/2026/acp-26-2255-2026.pdf",
+      "source": "Atmospheric Chemistry and Physics",
+      "section": "deep",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling",
+        "surface-exchange"
+      ],
+      "evidence_level": "full_text",
+      "summary": "研究排放、光化学、混合和沉降等不确定性如何共同影响臭氧与氧化能力，以及不同观测组合能否给出一致的参数约束。",
+      "method": "筛选 36 个过程参数，以 250 组全球化学输送模拟训练高斯过程代理，另用 30 组模拟验证。比较采用地表与中对流层月均臭氧、对流层臭氧总量、甲烷化学寿命的不同校准组合，并将部分候选参数回代原模型。",
+      "result": "只约束地表臭氧时，中对流层臭氧和对流层总量出现明显低估。联合校准仍存在指标冲突及参数贴近先验边界的现象。近地层诊断和化学缺项经近似修正后，模型集合更能覆盖地表与中对流层观测的组合。",
+      "limitations": "作者指出排放和沉降主要用缩放因子表示，未充分探索其时空变化，也未全面考察输送和气溶胶相互作用。结构修正应用于已有集合的输出，未重跑完整扰动集合。已读主文，未逐项核读补充材料。",
+      "critical_assessment": "阅读者推断：第7节用由有限模型配置估计的修正因子调整已有集合，修正和参数扰动之间的交互可能改变可行区。例如近地层浓度诊断的改动与沉降强度有关时，统一缩放会低估沉降参数区间的位移。可按先验中心、校准区和近边界分层选点，在修正后的宿主重跑，比较代理预估与原模型给出的观测空间和参数区间。",
+      "relevance": "对站点浓度、累计干沉降和湿沉降分别建立观测算子。联合扰动干湿过程低维系数及排放、混合、降水误差，先看各来源的可行参数区是否重叠，再对候选参数做嵌回检验。重点跟踪单源改善同时导致另一源变差的站点和时段。",
+      "differences": "原文的干沉降参数主要是按地表类别缩放的阻力，观测主要是臭氧浓度及综合量。迁移时要重设物种、采样支持及通量观测约束，不能用该论文的地表臭氧敏感性排序直接决定网络更新范围。代理用于反演，原文没有测试模块部署提速。",
+      "novelty": "method-backfill",
+      "score": 9.6
+    },
+    {
+      "id": "doi:10.5194/acp-23-8749-2023",
+      "aliases": [
+        "doi:10.5194/egusphere-2023-77",
+        "doi:10.5194/egusphere-2022-1330"
+      ],
+      "title": "Identifying climate model structural inconsistencies allows for tight constraint of aerosol radiative forcing",
+      "title_zh": "识别气候模型中的结构不一致，以约束气溶胶辐射强迫",
+      "authors": [
+        "Leighton A. Regayre",
+        "Lucia Deaconu",
+        "Daniel P. Grosvenor",
+        "David M. H. Sexton",
+        "Christopher Symonds",
+        "Tom Langton",
+        "Duncan Watson-Paris",
+        "Jane P. Mulcahy",
+        "Kirsty J. Pringle",
+        "Mark Richardson",
+        "Jill S. Johnson",
+        "John W. Rostron",
+        "Hamish Gordon",
+        "Grenville Lister",
+        "Philip Stier",
+        "Ken S. Carslaw"
+      ],
+      "published": "2023-08-08",
+      "url": "https://acp.copernicus.org/articles/23/8749/2023/acp-23-8749-2023.html",
+      "source": "Atmospheric Chemistry and Physics",
+      "section": "quick",
+      "topics": [
+        "geospatial-surface",
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "summary": "研究如何用卫星云和辐射观测诊断 UKESM1 的过程冲突，并量化哪些观测组合在该模型内能约束气溶胶辐射强迫。",
+      "method": "对气溶胶、云和辐射等 37 个参数构造扰动集合，用高斯过程代理扩展候选组合。尽量把模型量转到卫星检索和区域平均的口径，逐项用观测筛选配置，再检查其余变量的拟合是否改善。",
+      "result": "部分云滴数约束与短波辐射、云量相容，但与液水路径等变量冲突。采用相容的观测子集后，论文报告全球平均气溶胶强迫的参数不确定性缩小超过一半，结果依赖研究采用的模型与观测组合。",
+      "limitations": "作者指出卫星检索误差或时空代表性问题也会造成集合覆盖不足，模式结构与检索偏差难以完全分辨。本次读摘要及集合设计、卫星匹配和成对比较段落，未读完全文。",
+      "critical_assessment": "阅读者推断：第3节用同一套观测检查相容性并据此选取约束子集。直接把筛选后缩窄的区间解读为新区域的不确定性，可能高估可信度。可在预先留出的区域和月份检验覆盖率，并保留被排除变量作为结构诊断。",
+      "relevance": "按来源、物种与采样窗口建立成对影响矩阵。每次只用一个来源筛选一批低维参数组合，记录其余来源的标准化误差和覆盖变化，定位真正互补的观测以及需要先核查口径或结构的冲突。",
+      "differences": "此处使用区域聚合的卫星云产品来约束多年尺度辐射量。站点沉降需要按仪器、足迹和真实采样起止计算误差，且多化学组分或派生观测可能共享测量误差。可迁移的是相容性诊断流程。",
+      "novelty": "method-backfill",
+      "score": 9
+    },
+    {
+      "id": "arxiv:2003.06804",
+      "aliases": [
+        "doi:10.48550/arXiv.2003.06804"
+      ],
+      "title": "Semi-Modular Inference: enhanced learning in multi-modular models by tempering the influence of components",
+      "title_zh": "半模块推断：控制各组成部分对联合学习的影响",
+      "authors": [
+        "Chris U. Carmona",
+        "Geoff K. Nicholls"
+      ],
+      "published": "2020-03-15",
+      "url": "https://proceedings.mlr.press/v108/carmona20a.html",
+      "pdf_url": "https://proceedings.mlr.press/v108/carmona20a/carmona20a.pdf",
+      "source": "AISTATS 2020 / Proceedings of Machine Learning Research",
+      "section": "quick",
+      "topics": [
+        "deposition-constraints",
+        "deposition-surrogates"
+      ],
+      "evidence_level": "abstract",
+      "summary": "当部分数据的生成模型可能失配时，研究如何保留可靠观测对共享参数的约束，并限制另一观测来源的反向影响。",
+      "method": "定义带连续影响系数的推断分布。一个端点切断下游数据对共享参数的反馈，另一端点完全联合推断，中间值允许部分反馈。在选定的预测任务上用样本外预测准则选择影响程度。",
+      "result": "文章的三个示例中，部分反馈在两个示例的预测准则上优于两端方案，另一示例选择端点。方法扩大了可比较的更新方案。",
+      "limitations": "作者指出对条件后验做精确抽样可能难以实现。本文记录的是预印本首次公开日期，原文入口为会议版。此次读摘要及推断定义、计算和示例的相关段落，未读完全篇。",
+      "critical_assessment": "阅读者推断：影响系数由选定的预测任务决定。若验证目标是稀疏浓度且与校准数据同站同期，一个系数可能通过利用共同偏差改善预测，却对应错误的过程更新。可分别用留站预测和已知参数的合成实验选系数，检查两者的选择是否一致。",
+      "relevance": "对有可靠外部观测约束的干扰过程，先得到参数分布或若干可信情景，再比较目标过程校准时允许次级观测零反馈、部分反馈和完全反馈的结果。记录目标过程恢复、其他来源误差及不确定区间，判断限制反馈是否减少代偿。",
+      "differences": "论文中的模块是观测与参数之间的概率关系。完全切断反馈仍可传播上游参数的不确定性。直接冻结一组网络权重只给出一个固定背景下的优化结果，可作为计算量较小的对照。",
+      "novelty": "method-backfill",
+      "score": 9.1
+    }
+  ]
+}
