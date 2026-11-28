@@ -1,0 +1,120 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-11-28",
+  "brief": "今天从三项署名研究看过程替代的三个决策：Silva 等把学习限制在宿主可复用的冠层变量，Schneider 等用长窗口统计筛选少量候选过程项，Zheng 与 Riemer 等把粒子分辨教师的输出映射到粗模式实际能提供的输入。三篇分别给出适合先读的图或方法，以及可放进现有实验的对照。",
+  "search_notes": "不限发表年份，检索冠层代理、在线气候参数化、粒子分辨教师模型和时间平均资料反演。核对作者署名与公开出版记录。冠层论文读期刊主文，未复现代码。另两篇阅读原文摘要及涉及算法、图表和实验的相关章节，按速览标注。使用已核实的期刊 DOI 与预印本标识去重。个别候选的出版页面访问受限，采用机构公开存档核对可读内容。",
+  "search_sources": [
+    "https://gmd.copernicus.org/articles/13/2569/2020/",
+    "https://www.samjsilva.com/publications",
+    "https://clima.caltech.edu/wp-content/uploads/2022/10/1-s2.0-S0021999122006210-main.pdf",
+    "https://climate-dynamics.org/publications/ensemble-kalman-inversion-for-sparse-learning-of-dynamical-systems-from-time-averaged-data/",
+    "https://arxiv.org/abs/2007.06175",
+    "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020EA001500",
+    "https://nriemer.web.illinois.edu/research.html",
+    "https://jmlr.org/papers/v26/24-1014.html"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.5194/gmd-13-2569-2020",
+      "aliases": [
+        "doi:10.5194/gmd-2019-334"
+      ],
+      "title": "Development of a reduced-complexity plant canopy physics surrogate model for use in chemical transport models: a case study with GEOS-Chem v12.3.0",
+      "title_zh": "面向化学输送模型的简化冠层物理代理：GEOS-Chem 回嵌案例",
+      "authors": [
+        "Sam J. Silva",
+        "Colette L. Heald",
+        "Alex B. Guenther"
+      ],
+      "published": "2020-06-03",
+      "url": "https://gmd.copernicus.org/articles/13/2569/2020/",
+      "pdf_url": "https://gmd.copernicus.org/articles/13/2569/2020/gmd-13-2569-2020.pdf",
+      "source": "Geoscientific Model Development",
+      "section": "deep",
+      "topics": [
+        "deposition-surrogates",
+        "surface-exchange",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "full_text",
+      "summary": "把详细的 MEGAN3 冠层温度和光照计算简化为可供 GEOS-Chem 调用的中间量，再检验它们对原宿主生物源排放、臭氧干沉降和浓度的影响。",
+      "method": "优先看第3节式（1）至（4）。作者用 LASSO 筛选输入，以简单函数输出分层叶温与光合有效辐射，同时沿用原模型的阳叶比例算法。第4.2节说明光照怎样进入气孔阻力，可据此画出学习项与机理项的接口。",
+      "result": "冠层代理再现了教师模型的大部分时空变化。回嵌后，臭氧 Vd 的局地变化通常小于 5%，而异戊二烯排放的区域变化明显更大。地表臭氧的变化主要随排放调整，不能单凭浓度偏差改善判断干沉降路径。",
+      "limitations": "论文的冠层拟合和主要教师对照均使用 2012 年模拟，作者指出高叶面积指数冠层底层光照较难拟合，且需要更多独立观测约束。已读期刊主文，未运行代码或复核整机耗时。",
+      "critical_assessment": "阅读者推断：第4.2节还对气孔阻力施加缩放以保持原 Vd 的量级。因此，小的 Vd 差异可能部分来自尺度对齐，单看图12无法判定新光照响应是否更符合实测。可把代理输出与阻力缩放分别开关，比较相同观测窗口下的臭氧沉降通量。",
+      "relevance": "在同一组 WRF 驱动与排放下，对比原沉降方案、直接替代总 Vd、只替代一个冠层中间量三组。同步输出气孔贡献、独立通量窗口的偏差和整步 CPU 耗时。值得追问的是，跨植被或跨气象驱动时，气孔阻力的尺度对齐是否仍需重估。",
+      "differences": "论文替代的是冠层温度和辐射计算，保留阻力关系。实验同时改变了排放侧，且没有给出当前 CMAQ 替代所需的整步加速证据。可迁移的是从稳定、可复用的中间量选择替代接口的方式。",
+      "novelty": "method-backfill",
+      "score": 9.6
+    },
+    {
+      "id": "doi:10.1016/j.jcp.2022.111559",
+      "aliases": [
+        "arxiv:2007.06175",
+        "doi:10.48550/arxiv.2007.06175"
+      ],
+      "title": "Ensemble Kalman inversion for sparse learning of dynamical systems from time-averaged data",
+      "title_zh": "用集合卡尔曼反演从时间平均数据稀疏学习动力系统",
+      "authors": [
+        "Tapio Schneider",
+        "Andrew M. Stuart",
+        "Jin-Long Wu"
+      ],
+      "published": "2022-08-27",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0021999122006210",
+      "pdf_url": "https://clima.caltech.edu/wp-content/uploads/2022/10/1-s2.0-S0021999122006210-main.pdf",
+      "source": "Journal of Computational Physics",
+      "section": "quick",
+      "topics": [
+        "deposition-constraints",
+        "deposition-surrogates"
+      ],
+      "evidence_level": "abstract",
+      "summary": "当数据是时间平均矩或相关统计时，检验能否用前向模拟反演少量有效动力学项，并从候选函数库中剔除冗余项。",
+      "method": "优先看图5。图中在含噪 Lorenz 63 示例上同时画出统计失配与模型复杂度，显示稀疏约束过强会欠拟合。算法用集合卡尔曼反演比较模拟和目标统计量，以约束和阈值执行稀疏选择。",
+      "result": "在所读的 Lorenz 63 合成示例中，稀疏方案比标准反演更有效地压低冗余系数，并更接近生成系统的长期分布。图5的超参数结果对应这一示例。",
+      "limitations": "作者指出数值算例的集合规模大于未知参数数目，小集合存在采样和协方差问题。已查在线发表日期、摘要、算法与 Lorenz 63 对照，未通读其余全部算例。",
+      "critical_assessment": "阅读者推断：好结果依赖候选函数和统计量能区分真实项。若不同路径对同一月积分的响应接近，稀疏约束也可能挑出错误路径。可分别用目标路径扰动和错误强迫生成合成数据，比较不同统计量下正确选择率与遗漏率。",
+      "relevance": "给每条候选路径先加一个有物理范围的低维修正系数，在真实采样窗口积分模拟通量。固定前向调用预算，对比只拟合原始窗口与加入条件统计的稀疏反演，检查已知修正系数恢复误差和留站通量误差。可进一步追问什么统计组合能在有限集合下区分相关的过程项。",
+      "differences": "原文的稀疏主要指被保留的候选动力学项，算例统计量由仿真获得。月累计实测只支持实际采到的量，不一定能提供短时自相关。区域 CTM 的前向成本也远大于这里的低维示例。",
+      "novelty": "method-backfill",
+      "score": 9.4
+    },
+    {
+      "id": "doi:10.1029/2020ea001500",
+      "aliases": [
+        "doi:10.31223/osf.io/fycuq"
+      ],
+      "title": "Estimating Submicron Aerosol Mixing State at the Global Scale With Machine Learning and Earth System Modeling",
+      "title_zh": "用粒子分辨模拟与机理模式估计全球亚微米气溶胶混合态",
+      "authors": [
+        "Zhonghua Zheng",
+        "Jeffrey H. Curtis",
+        "Yu Yao",
+        "Jessica T. Gasparik",
+        "Valentine G. Anantharaj",
+        "Lei Zhao",
+        "Matthew West",
+        "Nicole Riemer"
+      ],
+      "published": "2020-12-11",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020EA001500",
+      "source": "Earth and Space Science",
+      "section": "quick",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "summary": "用 PartMC–MOSAIC 提供粒子分辨标签，从 CESM 能提供的粗尺度变量估计三种亚微米气溶胶混合态指标。",
+      "method": "优先看第4.1节表4。表中逐一对照教师和宿主的化学组分、模态与变量定义，明确训练时可用且上线仍能取得的输入。图3则汇总 XGBoost 对未参与训练的模拟情景的预测。",
+      "result": "三种混合态指标在留出的模拟情景中优于线性回归基线。作者随后将其应用于 CESM 输出绘制空间和季节分布。论文同时指出三种指标反映的粒子属性有别，部分指标之间会明显分离。",
+      "limitations": "仪器难以提供逐粒子的质量分率，限制了观测的直接对照。已核对摘要、输入对照表、测试和结论的相关段落。日期为出版社首次在线日期，卷期标为 2021 年。",
+      "critical_assessment": "阅读者推断：图3检验的是同一教师体系中的留出情景，而第5节把代理应用到另一模式的输出。输入列能对应仍可能有联合分布差异，尤其在粗模态无法区分的环境中。可按气溶胶环境整组留出，并按实际宿主输入覆盖度报告误差。",
+      "relevance": "针对颗粒物方案制作训练输入与宿主变量的对应表，然后对比全输入模型与仅用实际接口可取得的输入模型。在同一粒径范围下整区留出，比较 Vd 和累计通量误差，尤其看湿度与组成分布超出常见条件时的差异。值得追问的是教师和宿主变量映射后，哪些输入组合最需要新增教师场景。",
+      "differences": "该工作补充的是混合态诊断量，代理施加于模式输出。它没有把结果作为沉降过程倾向回馈宿主，因此图3检验不了在线闭环稳定性。可借用的是教师标签、宿主输入和量纲的一致性设计。",
+      "novelty": "method-backfill",
+      "score": 9.2
+    }
+  ]
+}

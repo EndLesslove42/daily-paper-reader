@@ -1,36 +1,37 @@
-# 日报 · 2026-11-27
+# 日报 · 2026-11-28
 
-- 生成时间：2026-11-27T09:52:27+08:00
+- 生成时间：2026-11-28T09:05:59+08:00
 - 当次推荐总数：3
 - 精读区：1
 - 速读区：2
 
 ## 今日简报
-当多个观测都能单独拟合，但在同一组参数下彼此冲突，先检查模型结构、观测算子和输入误差。今日三篇从化学输送模型、卫星云观测和半模块推断给出三种互补对照。先比较各观测源允许哪些参数组合，再决定是否让它们共同更新目标过程，并保留独立指标检验误差代偿。
+今天从三项署名研究看过程替代的三个决策：Silva 等把学习限制在宿主可复用的冠层变量，Schneider 等用长窗口统计筛选少量候选过程项，Zheng 与 Riemer 等把粒子分辨教师的输出映射到粗模式实际能提供的输入。三篇分别给出适合先读的图或方法，以及可放进现有实验的对照。
 
 ## 精读区
-1. [量化并诊断全球化学输送模型中的对流层臭氧与 OH 不确定性](/202611/27/codex-0c03f17f28c9-quantifying-and-addressing-the-uncertainties-in-tropospheric-ozone-and-oh-i) — 对站点浓度、累计干沉降和湿沉降分别建立观测算子。联合扰动干湿过程低维系数及排放、混合、降水误差，先看各来源的可行参数区是否重叠，再对候选参数做嵌回检验。重点跟踪单源改善同时导致另一源变差的站点和时段。
+1. [面向化学输送模型的简化冠层物理代理：GEOS-Chem 回嵌案例](/202611/28/codex-bbd56e6c9ff7-development-of-a-reduced-complexity-plant-canopy-physics-surrogate-model-fo) — 在同一组 WRF 驱动与排放下，对比原沉降方案、直接替代总 Vd、只替代一个冠层中间量三组。同步输出气孔贡献、独立通量窗口的偏差和整步 CPU 耗时。值得追问的是，跨植被或跨气象驱动时，气孔阻力的尺度对齐是否仍需重估。
 
 ## 速读区
-1. [识别气候模型中的结构不一致，以约束气溶胶辐射强迫](/202611/27/codex-73e024132520-identifying-climate-model-structural-inconsistencies-allows-for-tight-const) — 按来源、物种与采样窗口建立成对影响矩阵。每次只用一个来源筛选一批低维参数组合，记录其余来源的标准化误差和覆盖变化，定位真正互补的观测以及需要先核查口径或结构的冲突。
-2. [半模块推断：控制各组成部分对联合学习的影响](/202611/27/codex-ce5f12f4dedd-semi-modular-inference-enhanced-learning-in-multi-modular-models-by-temperi) — 对有可靠外部观测约束的干扰过程，先得到参数分布或若干可信情景，再比较目标过程校准时允许次级观测零反馈、部分反馈和完全反馈的结果。记录目标过程恢复、其他来源误差及不确定区间，判断限制反馈是否减少代偿。
+1. [用集合卡尔曼反演从时间平均数据稀疏学习动力系统](/202611/28/codex-e31e75c2bc72-ensemble-kalman-inversion-for-sparse-learning-of-dynamical-systems-from-tim) — 给每条候选路径先加一个有物理范围的低维修正系数，在真实采样窗口积分模拟通量。固定前向调用预算，对比只拟合原始窗口与加入条件统计的稀疏反演，检查已知修正系数恢复误差和留站通量误差。可进一步追问什么统计组合能在有限集合下区分相关的过程项。
+2. [用粒子分辨模拟与机理模式估计全球亚微米气溶胶混合态](/202611/28/codex-907bd8f768d9-estimating-submicron-aerosol-mixing-state-at-the-global-scale-with-machine) — 针对颗粒物方案制作训练输入与宿主变量的对应表，然后对比全输入模型与仅用实际接口可取得的输入模型。在同一粒径范围下整区留出，比较 Vd 和累计通量误差，尤其看湿度与组成分布超出常见条件时的差异。值得追问的是教师和宿主变量映射后，哪些输入组合最需要新增教师场景。
 
 ## 检索记录
-以化学输送模型的过程误差归因、气溶胶多观测约束和半模块推断为入口，检索未限定发表年份。化学输送论文已读期刊主文，未逐项核查补充材料。云和气溶胶论文与半模块推断论文查阅摘要和相关主文章节，列为速览。已推荐的结构误差论文及气溶胶校准旧文用于追踪脉络。期刊与预印本按同一作品去重。
+不限发表年份，检索冠层代理、在线气候参数化、粒子分辨教师模型和时间平均资料反演。核对作者署名与公开出版记录。冠层论文读期刊主文，未复现代码。另两篇阅读原文摘要及涉及算法、图表和实验的相关章节，按速览标注。使用已核实的期刊 DOI 与预印本标识去重。个别候选的出版页面访问受限，采用机构公开存档核对可读内容。
 
-- [检索来源 1](https://acp.copernicus.org/articles/26/2255/2026/)
-- [检索来源 2](https://egusphere.copernicus.org/preprints/2025/egusphere-2025-4534/)
-- [检索来源 3](https://acp.copernicus.org/articles/23/8749/2023/acp-23-8749-2023.html)
-- [检索来源 4](https://egusphere.copernicus.org/preprints/2023/egusphere-2023-77/)
-- [检索来源 5](https://egusphere.copernicus.org/preprints/2022/egusphere-2022-1330/)
-- [检索来源 6](https://proceedings.mlr.press/v108/carmona20a.html)
-- [检索来源 7](https://proceedings.mlr.press/v108/carmona20a/carmona20a.pdf)
-- [检索来源 8](https://arxiv.org/abs/2003.06804)
+- [检索来源 1](https://gmd.copernicus.org/articles/13/2569/2020/)
+- [检索来源 2](https://www.samjsilva.com/publications)
+- [检索来源 3](https://clima.caltech.edu/wp-content/uploads/2022/10/1-s2.0-S0021999122006210-main.pdf)
+- [检索来源 4](https://climate-dynamics.org/publications/ensemble-kalman-inversion-for-sparse-learning-of-dynamical-systems-from-time-averaged-data/)
+- [检索来源 5](https://arxiv.org/abs/2007.06175)
+- [检索来源 6](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020EA001500)
+- [检索来源 7](https://nriemer.web.illinois.edu/research.html)
+- [检索来源 8](https://jmlr.org/papers/v26/24-1014.html)
 
 ---
 
 ## 历史日报
 
+- [2026-11-27](/202611/27/README)
 - [2026-11-26](/202611/26/README)
 - [2026-11-23](/202611/23/README)
 - [2026-11-22](/202611/22/README)
@@ -90,4 +91,3 @@
 - [2026-09-01](/202609/01/README)
 - [2026-08-31](/202608/31/README)
 - [2026-08-30](/202608/30/README)
-- [2026-08-29](/202608/29/README)
