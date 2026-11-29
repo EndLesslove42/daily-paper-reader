@@ -1,0 +1,125 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-11-29",
+  "brief": "今天三篇分别讨论在线差异能否重复、跨宿主移植的计算与物理代价，以及怎样把学习限制在可解释的物理接口。比较代理时，建议在相同初始和边界条件下同时记录完成率、期间通量和浓度误差、整步耗时，再到留出地区或极端工况重复同一对照。",
+  "search_notes": "不限发表年份，检索混合气候模型的大集合回嵌、海洋闭合跨宿主移植，以及飓风边界层的不变性约束。以期刊署名及公开出版目录、院系记录确认研究归属。三篇均核对期刊摘要和所引图表或方法的段落，未通读全文，按速览标注。飓风论文的在线结果与学位研究分开处理。期刊和已核实的预印本合并去重。",
+  "search_sources": [
+    "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024MS004551",
+    "https://arxiv.org/abs/2309.16177",
+    "https://m2lines.github.io/publications/",
+    "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2023MS003697",
+    "https://arxiv.org/abs/2303.00962",
+    "https://zanna-researchteam.github.io/publication/",
+    "https://onlinelibrary.wiley.com/doi/10.1002/fld.70097?af=R",
+    "https://arxiv.org/abs/2504.14473",
+    "https://my3.my.umbc.edu/groups/me/events/154292"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.1029/2024ms004551",
+      "aliases": [
+        "arxiv:2309.16177",
+        "doi:10.48550/arxiv.2309.16177",
+        "doi:10.22541/essoar.172072688.86581349/v1"
+      ],
+      "title": "Navigating the Noise: Bringing Clarity to ML Parameterization Design With O(100) Ensembles",
+      "title_zh": "用百量级集合检验机器学习参数化的在线表现",
+      "authors": [
+        "Jerry Lin",
+        "Sungduk Yu",
+        "Liran Peng",
+        "Tom Beucler",
+        "Eliot Wong-Toi",
+        "Zeyuan Hu",
+        "Pierre Gentine",
+        "Margarita Geleta",
+        "Mike Pritchard"
+      ],
+      "published": "2025-04-12",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024MS004551",
+      "source": "Journal of Advances in Modeling Earth Systems",
+      "section": "quick",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "summary": "研究离线网络设计的收益能否在宿主中重复出现。用混合水行星气候模型检验湍流、对流和辐射共同产生的次网格加热与增湿倾向。",
+      "method": "优先看表3。作者给九种设置各训练 330 个随机超参数网络并做一年回嵌，表中并列展示完成率、未崩溃运行的温度误差、离线加热误差及其关联。",
+      "result": "去掉 dropout 和把训练损失换成 MAE 都降低了离线误差，但两者对在线误差和完成率的影响方向相反。保留对流历史，以及在试验中加入多种气候的训练数据，对在线表现有益。",
+      "limitations": "作者采用固定海温、固定季节的理想化水行星配置，省略云凝结物耦合。在线误差只对完整积分一年的成员计算。已核对摘要、第2节实验设计和表3附近结果。",
+      "critical_assessment": "阅读者推断：不同设置的幸存成员比例不同，仅比较幸存者误差可能偏向淘汰较多的设置。对短期共同有效区间补报误差，同时记录崩溃前时长与异常质量收支，可判断改进是否依赖筛掉失败成员。",
+      "relevance": "先为当前模型与一个轻量基线安排相同种子和相同气象窗口的成对回嵌。记录模拟完成率、首个异常时刻、累计沉降和浓度偏差，再用留出的气象条件复验。可进一步追问哪些早期诊断量能筛查后期漂移，减少完整积分次数。",
+      "differences": "水行星实验的输出是加热和增湿倾向，参考为同类气候模拟。区域 CTM 还需要独立通量、浓度和质量预算盘点。论文的集合规模反映其效应大小与方差，可先用小规模成对试验估计当前任务需要多少成员。",
+      "novelty": "method-backfill",
+      "score": 9.5
+    },
+    {
+      "id": "doi:10.1029/2023ms003697",
+      "aliases": [
+        "arxiv:2303.00962",
+        "doi:10.48550/arxiv.2303.00962"
+      ],
+      "title": "Implementation and Evaluation of a Machine Learned Mesoscale Eddy Parameterization Into a Numerical Ocean Circulation Model",
+      "title_zh": "将机器学习中尺度涡参数化移植到海洋环流模式并评估",
+      "authors": [
+        "Cheng Zhang",
+        "Pavel Perezhogin",
+        "Cem Gultekin",
+        "Alistair Adcroft",
+        "Carlos Fernandez-Granda",
+        "Laure Zanna"
+      ],
+      "published": "2023-10-10",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2023MS003697",
+      "source": "Journal of Advances in Modeling Earth Systems",
+      "section": "quick",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "summary": "把已训练的随机卷积闭合移植到 Fortran 海洋模式 MOM6，以理想化风驱双环流检验不同分辨率下的在线表现及硬件开销。",
+      "method": "优先看图21。它按网格分辨率和 MPI 并行配置拆开动力核心与代理推理的处理时间，并对照 CPU 与共享 GPU 推理。原文另说明通过 Forpy 传递阵列，以及卷积邻域带来的边界通信。",
+      "result": "在所测双环流配置中，代理可稳定积分，但部分深度需重新调整强迫幅度，边界附近出现偏差。该案例的 CPU 推理用时约为动力核心的十倍量级。共享 GPU 降低了推理时间，仍有 MPI 任务分组和数据传输的工程约束。",
+      "limitations": "作者指出近壁流动适用性较弱，且所测并行范围最多使用 32 个 CPU 进程与两块 GPU。核对期刊摘要、接口与计时、边界分析和结论的相关段落，未读完全篇。",
+      "critical_assessment": "阅读者推断：图21的相对耗时由所用卷积、并行布局和理想化宿主共同决定。把同一倍率用于其他系统会混淆推理与数据搬运开销。可在相同 MPI 分域和批量下分别计时打包、传输、推理、回写和整步，量化性能拐点。",
+      "relevance": "把原物理沉降、当前网络 CPU 推理、轻量替代和可用的 GPU 批推理放在同一算例上做计时，再以固定误差容限比较整步耗时。值得追问的是，针对部署减少卷积邻域或模型宽度后，在线预算是否比离线误差更早退化。",
+      "differences": "该模型预测水平动量强迫，有空间卷积和海岸邻域交换。若沉降网络逐列计算，通信瓶颈可能集中在打包和设备同步。应套用计时分解和跨边界诊断，而不直接迁移其速度倍率。",
+      "novelty": "method-backfill",
+      "score": 9.6
+    },
+    {
+      "id": "doi:10.1002/fld.70097",
+      "aliases": [
+        "arxiv:2504.14473",
+        "doi:10.48550/arxiv.2504.14473"
+      ],
+      "title": "Invariance-Embedded Machine Learning Models for Sub-Grid Scale Stress in Meso-Scale Hurricane Boundary Layer Flows: Basic Model and A priori Assessment",
+      "title_zh": "嵌入物理不变性的飓风边界层次网格应力模型及离线检验",
+      "authors": [
+        "Md Badrul Hasan",
+        "Meilin Yu",
+        "Tim Oates"
+      ],
+      "published": "2026-09-14",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/fld.70097?af=R",
+      "source": "International Journal for Numerical Methods in Fluids",
+      "section": "quick",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "summary": "针对飓风边界层湍流，学习表达局部强能量级联与反向散射的次网格应力闭合。",
+      "method": "优先看分类再回归的两阶段方法。先区分强能量传输和弱传输区域，再在强传输区域用回归估计带符号的 Smagorinsky 系数，借原有应力公式把系数转成闭合输出。分类和回归都使用带不变性约束的输入。",
+      "result": "期刊摘要报告，加入几何不变性的分类器相对对照的 F1 改善约 14%。集合神经网络在预报带符号系数的离线对照中优于动态 Smagorinsky 基线。",
+      "limitations": "该期刊论文明确只对过滤后的高保真模拟做离线评估。已核对正式摘要及预印本的方法描述。院系公开学位报告提及的 WRF 后验试验属于另一个证据来源。",
+      "critical_assessment": "阅读者推断：分类负责决定何处调用回归，漏掉少数强事件可能比普通分类错误更影响整段能量收支。可按事件强度报告漏检率，并在同一过滤样本上加报由漏检造成的总传输误差。",
+      "relevance": "若考虑给沉降开条件分支，先用宿主可取得的物理状态做门控，只预测某条物理路径的受限修正。对比无门控的同容量模型，在整段留出事件中按通量贡献加权统计漏检和累计沉降误差。后续可追问门控错误接入数值求解后，如何与系数范围的影响分开。",
+      "differences": "湍流闭合允许带符号系数来表示能量双向传输。现有单向沉降应保留非负速度与质量约束。强弱事件分类适合做结构对照，不能沿用应力系数的符号定义或将离线改善视为稳定上线。",
+      "novelty": "method-backfill",
+      "score": 9.1
+    }
+  ]
+}
