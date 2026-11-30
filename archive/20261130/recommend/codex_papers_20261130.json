@@ -1,0 +1,126 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-11-30",
+  "brief": "今天的三篇选读分别回答：哪些采样窗口最能区分过程参数，部分观测能约束哪些气溶胶性质，以及基于物理的输入表示能否改善跨环境泛化。对应的实验是等预算比较站点与窗口组合，用不同观测组合检查参数不确定性，以及做整区域或整季节的输入表示对照。",
+  "search_notes": "按研究团队的正式论文、出版社摘要与作者开放版本检索，覆盖集合反演与观测设计、气溶胶部分观测重建、混合参数化跨分布检验，无发表年份窗口。按 DOI 与预印本身份核查历史推荐。部分出版社正文无法直接获取，使用作者开放版核对指定图和方法。三篇均按快速阅读标注。",
+  "search_sources": [
+    "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022MS002997",
+    "https://arxiv.org/abs/2201.06998",
+    "https://nriemer.web.illinois.edu/pubs.html",
+    "https://arxiv.org/html/2511.14059v1",
+    "https://pog.mit.edu/src/beucler_climate_invariant_ml_2024.pdf",
+    "https://arxiv.org/abs/2112.08440"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.1029/2022ms002997",
+      "aliases": [
+        "arxiv:2201.06998",
+        "doi:10.48550/arxiv.2201.06998"
+      ],
+      "title": "Ensemble-Based Experimental Design for Targeting Data Acquisition to Inform Climate Models",
+      "title_zh": "用集合实验设计选择最能约束气候模型的观测",
+      "authors": [
+        "Oliver R. A. Dunbar",
+        "Michael F. Howland",
+        "Tapio Schneider",
+        "Andrew M. Stuart"
+      ],
+      "published": "2022-09-02",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022MS002997",
+      "source": "Journal of Advances in Modeling Earth Systems",
+      "section": "quick",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "method-backfill",
+      "summary": "Dunbar、Howland、Schneider 和 Stuart 用理想化大气环流模型生成合成观测，比较不同纬带、季节和时空平均窗口的气候统计量对两个对流闭合参数的约束能力。",
+      "method": "优先看图 7。对照四种观测位置所得的参数联合后验，看位置如何改变参数区间和相关性。论文用集合模拟估计预期信息增益，再用实际做过的反演检查排序。",
+      "result": "窄空间窗口下，有些副热带位置比赤道更能约束参数。改变空间平均范围或季节也会改变最有信息的位置。四种设计的排序与反演结果相符，信息增益的绝对量估计仍有偏差。",
+      "limitations": "依据正式版摘要、实验设计和图 7 相关段落选读。作者采用完美模型设定，以同一模型生成并反演合成数据，文中也讨论了更短平均窗口增加观测噪声的影响。",
+      "critical_assessment": "阅读者推断。理想试验将目标参数变化与模型结构误差隔开。现实中，高敏感度站点可能同时受输送、排放或强迫误差影响，导致排名偏向容易出现误差代偿的窗口。可在合成试验中加入合理的干扰扰动，复核排名和参数恢复率。",
+      "relevance": "用相同数量的站点月窗口，对比按沉降量选点和按预期信息增益选点。对两组均按采样窗口累积模拟通量，比较已知参数在合成试验中的恢复程度，以及留站月累计沉降误差。值得追问的是，更换合理的强迫误差假设后，哪些站点仍排在前面。",
+      "differences": "原文估计对流闭合系数，观测来自理想化模拟。迁移到沉降时，需要定义仪器的采样支持、累计窗口及误差模型，并在真实留站观测上评估选点收益。"
+    },
+    {
+      "id": "doi:10.1175/aies-d-25-0101.1",
+      "aliases": [
+        "arxiv:2511.14059",
+        "doi:10.48550/arxiv.2511.14059"
+      ],
+      "title": "Reconstructing the Aerosol State from Partial Observations with Generative Modeling",
+      "title_zh": "用生成模型从部分观测重建气溶胶状态",
+      "authors": [
+        "Ehsan Saleh",
+        "Saba Ghaffari",
+        "Jeffrey H. Curtis",
+        "Lekha Patel",
+        "Peter A. Bosler",
+        "Nicole Riemer",
+        "Matthew West"
+      ],
+      "published": "2026-09-10",
+      "url": "https://doi.org/10.1175/AIES-D-25-0101.1",
+      "pdf_url": "https://arxiv.org/pdf/2511.14059",
+      "source": "Artificial Intelligence for the Earth Systems",
+      "section": "quick",
+      "topics": [
+        "deposition-constraints",
+        "deposition-surrogates"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "method-backfill",
+      "summary": "Saleh、Riemer 等考察仪器样式的部分粒径和组分信息能约束多少气溶胶状态。作者从粒子分辨模拟生成完整状态和模拟观测，训练条件生成模型来重建可能状态的集合。",
+      "method": "优先看预印本第 2 节图 1。它展示如何把完整气溶胶状态映射为部分观测，怎样用条件变分自编码器生成一组相容状态，以及如何从这些状态计算光学与云微物理诊断量。",
+      "result": "合成实验中，较少的观测信息已经能约束部分云凝结核和散射性质。冻结比例和吸收对观测组合更敏感，额外的矿尘和黑碳信息有助于缩小歧义。",
+      "limitations": "依据正式发表记录、摘要和预印本方法及选读结果。正文不可直接获取，所指图号以开放预印本为准。训练和检验所用观测均由模拟构造，真实仪器误差下的区间覆盖率仍待检验。",
+      "critical_assessment": "阅读者推断。条件分布学习了模拟中已观测量与未观测组分之间的关系。若真实地区的组分和排放来源组合发生变化，较窄的条件区间可能漏掉实际状态。可按整类排放来源或区域留出，并加入观测噪声，检验经验覆盖率。",
+      "relevance": "在同一套合成真值和采样日历上，对比只用浓度与加入独立累计干沉降的反演。对同一组过程系数同时记录区间宽度、真值覆盖率和留站通量误差，判断新增观测确实区分了哪些系数。值得追问的是，哪些新增观测只减少状态歧义，哪些能进一步减少过程参数歧义。",
+      "differences": "原文是给定观测重建气溶胶状态。沉降速度参数学习还需要通过对应的通量算子和采样时间窗口把参数连到观测，以及用独立约束检查参数辨识。"
+    },
+    {
+      "id": "doi:10.1126/sciadv.adj7250",
+      "aliases": [
+        "arxiv:2112.08440",
+        "doi:10.48550/arxiv.2112.08440"
+      ],
+      "title": "Climate-invariant machine learning",
+      "title_zh": "利用物理变量表示实现跨气候机器学习",
+      "authors": [
+        "Tom Beucler",
+        "Pierre Gentine",
+        "Janni Yuval",
+        "Ankitesh Gupta",
+        "Liran Peng",
+        "Jerry Lin",
+        "Sungduk Yu",
+        "Stephan Rasp",
+        "Fiaz Ahmed",
+        "Paul A. O’Gorman",
+        "J. David Neelin",
+        "Nicholas J. Lutsko",
+        "Michael Pritchard"
+      ],
+      "published": "2024-02-07",
+      "url": "https://doi.org/10.1126/sciadv.adj7250",
+      "pdf_url": "https://pog.mit.edu/src/beucler_climate_invariant_ml_2024.pdf",
+      "source": "Science Advances",
+      "section": "quick",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "method-backfill",
+      "summary": "Beucler、Gentine、O’Gorman、Pritchard 等研究如何利用热力学变换，让学习到的大气次网格过程参数化适用于训练时未见的气候状态。",
+      "method": "优先看图 4。比较在冷气候训练的网络，用原始和依次加入物理变换的输入预测暖气候过程倾向，再参照暖气候训练结果。代表性变换包括特定湿度改用相对湿度，以及用气块浮力表达温度剖面相关信息。",
+      "result": "多项物理变换改善了暖气候中的离线表现，图 4 的热带改善尤其明显。文中的对照也显示，基于近地湿度差的潜热通量变换在陆地上的作用较弱。",
+      "limitations": "依据正式出版版摘要、图 4 和相关方法段落选读。图 4 的证据是模拟气候之间的离线迁移，在线长期稳定性和真实跨区迁移需要独立验证。",
+      "critical_assessment": "阅读者推断。变换可以缩小某些变量的气候间分布差别。若过程对温度等原量有独立响应，或者不同地区的温湿共变关系改变，转换后的相似分布仍可能掩盖真实的过程差异。可在留区试验中按温湿条件分层，并做受控扰动检查响应方向和幅度。",
+      "relevance": "固定网络结构和训练样本，对比原始气象变量与依据过程选取的物理表示。将整地区或完整季节留出，变换和归一化只用训练集确定。先比较分条件的 Vd 误差，再比较独立站点窗口累计沉降误差。值得追问的是，哪些表示同时减少跨区误差并保留对相应物理过程的敏感性。",
+      "differences": "原文预测大气次网格倾向，主要检验气候状态变化。沉降试验还需要经过地表类型、物种和观测窗口的检验，单项离线指标只支持相应条件下的结论。"
+    }
+  ]
+}
