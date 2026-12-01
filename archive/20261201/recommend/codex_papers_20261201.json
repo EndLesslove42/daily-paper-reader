@@ -1,0 +1,114 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-01",
+  "brief": "三篇选读分别看替代模块回嵌后怎样发现长期漂移、浓度衰减能对沉降损失提供什么证据，以及非高斯集合更新如何影响联合参数判断。对应三项可操作的对照：锁定网络结构测试物理约束、扰动沉降和输送并比较不同观测的响应、用低维合成真值评估联合后验。",
+  "search_notes": "检索范围包括化学输送过程代理、耦合气候参数化、气溶胶观测约束和非线性资料同化。查阅课题组公开论文目录及期刊原文，无发表年份限制。按 DOI、讨论稿或 arXiv 版本核对去重。三篇按快速阅读标记，其中资料同化论文采用正式发表记录及作者开放稿核对。",
+  "search_sources": [
+    "https://www.samjsilva.com/publications",
+    "https://www.jmlr.org/papers/v26/24-1014.html",
+    "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024MS004618",
+    "https://acp.copernicus.org/articles/14/4313/2014/",
+    "https://acp.copernicus.org/articles/14/4313/2014/acp-14-4313-2014.pdf",
+    "https://arxiv.org/html/2310.10976v2"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.1029/2024ms004618",
+      "aliases": [
+        "arxiv:2407.00124",
+        "doi:10.48550/arxiv.2407.00124"
+      ],
+      "title": "Stable Machine-Learning Parameterization of Subgrid Processes in a Comprehensive Atmospheric Model Learned From Embedded Convection-Permitting Simulations",
+      "title_zh": "从嵌套对流模拟学习可稳定回嵌的次网格过程参数化",
+      "authors": [
+        "Zeyuan Hu",
+        "Akshay Subramaniam",
+        "Zhiming Kuang",
+        "Jerry Lin",
+        "Sungduk Yu",
+        "Walter M. Hannah",
+        "Noah D. Brenowitz",
+        "Josh Romero",
+        "Michael S. Pritchard"
+      ],
+      "published": "2025-07-10",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024MS004618",
+      "source": "Journal of Advances in Modeling Earth Systems",
+      "section": "quick",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "method-backfill",
+      "summary": "Hu、Pritchard 等把训练好的网络接入 E3SM，替换各大气柱内的高分辨率云解析模块。实验比较网络结构、额外输入和微物理约束对离线拟合以及回嵌后误差演变的影响。",
+      "method": "优先看图 5。重点对照橙线和红线：扩展输入的 U-Net 加上微物理约束前后，比较一年中气温、水汽、纬向风和总云凝结物误差。黑色虚线给出纯物理模拟重复运行时的自然差异量级。",
+      "result": "未加约束的 U-Net 可以跑满一年，但几个月后部分误差明显放大。引入液冰相约束及平流层云冰处理后，误差增长趋缓。两套受约束的权重进一步运行约五年，仍可见热带水汽和云量等系统性偏差。",
+      "limitations": "选读正式版方法、图 5–7 及长期积分讨论。作者报告所用网格较粗，且长期试验以物理模拟为参照。所测配置的时间长度、区域偏差和权重间差异见第 4.2 节。",
+      "critical_assessment": "阅读者推断。扩展配置的有约束结果同时涉及用温度分配液冰和推理时处理平流层云冰。两条曲线的差值给出组合效果，单条规则的贡献与相互作用需要额外对照。可在相同初始条件和训练预算下，分别切换两项规则，再比较异常出现时间及下游状态漂移。",
+      "relevance": "借用图 5 的在线对照，固定气象、排放、沉降替代边界和积分设置，比较原物理模块、原替代模块、加入物理约束的同架构替代模块。按周绘制分物种浓度偏差和累计干沉降差值，并记录限制器触发频率及负浓度或质量账残差。可追问哪些先兆量能在总体误差尚小时辨别异常状态反馈。",
+      "differences": "气候宿主中的云相反馈与化学输送中的地表去除反馈不同。迁移的是同条件连续积分和对照诊断，沉降的物理约束应由物种、单向通量定义和宿主质量更新决定。"
+    },
+    {
+      "id": "doi:10.5194/acp-14-4313-2014",
+      "aliases": [
+        "doi:10.5194/acpd-13-32391-2013"
+      ],
+      "title": "Interpreting aerosol lifetimes using the GEOS-Chem model and constraints from radionuclide measurements",
+      "title_zh": "结合 GEOS-Chem 与放射性示踪观测解释气溶胶寿命",
+      "authors": [
+        "B. Croft",
+        "J. R. Pierce",
+        "R. V. Martin"
+      ],
+      "published": "2014-04-30",
+      "url": "https://acp.copernicus.org/articles/14/4313/2014/",
+      "pdf_url": "https://acp.copernicus.org/articles/14/4313/2014/acp-14-4313-2014.pdf",
+      "source": "Atmospheric Chemistry and Physics",
+      "section": "quick",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "method-backfill",
+      "summary": "Croft、Pierce 和 Martin 用 GEOS-Chem 模拟福岛事故后气溶胶态铯与气态氙，以远源站点浓度比的衰减时间检验模式，并比较这一观测统计量与全局负荷和沉降收支得到的平均寿命。",
+      "method": "优先看图 3。对照四个释放条件下的瞬时寿命曲线，识别近地层早期的快速去除和高空初始释放的慢去除。表 3 的远源站点拟合窗口从释放后第 20 天或第 40 天才开始，给出了该观测统计量真正约束的时段。",
+      "result": "基准模拟的全局负荷指数衰减时间约 14 天，同一试验的六个月平均寿命为 1.8 天。初期边界层去除对平均寿命很重要。远源站总体衰减接近观测，个别站的模拟与观测仍可相差约一倍。",
+      "limitations": "选读正式版摘要、寿命定义、图 3、表 3 和结论。作者指出远源站约束受垂直混合和去除共同影响，网格代表性及将铯附着颗粒按积聚模态硫酸盐处理也会影响解释。",
+      "critical_assessment": "阅读者推断。文中说明释放清单来自另一套结合浓度及沉降测量的反演，而远源对照也来自站点放射性测量。若用于评估的站点或时段参与了清单反演，部分吻合可能受到共用数据影响。可先追溯两处使用的观测清单，再用整站留出或独立释放先验重复诊断。现有选读证据未确定具体重叠。",
+      "relevance": "做一组化学输送合成对照，分别扰动干沉降、湿清除和垂直混合，每次按真实采样窗口输出月均浓度、累计干通量和累计湿通量。比较三类输出的灵敏度向量夹角及加入独立通量后的目标参数恢复误差。可追问该团队哪些站点和时段能提供与输送调整不同的去除响应。",
+      "differences": "研究借助一次明显的脉冲释放和气态参照物凸显湿清除。常规月尺度站点需显式处理持续排放、化学生成与输送，直接迁移的是对照同一采样窗口并核查诊断量含义。"
+    },
+    {
+      "id": "doi:10.1175/jas-d-24-0171.1",
+      "aliases": [
+        "arxiv:2310.10976",
+        "doi:10.48550/arxiv.2310.10976"
+      ],
+      "title": "Exact Nonlinear State Estimation",
+      "title_zh": "借助可逆变换进行非线性状态估计",
+      "authors": [
+        "Hristo G. Chipilski"
+      ],
+      "published": "2025-04-07",
+      "url": "https://doi.org/10.1175/JAS-D-24-0171.1",
+      "pdf_url": "https://arxiv.org/pdf/2310.10976",
+      "source": "Journal of the Atmospheric Sciences",
+      "section": "quick",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "method-backfill",
+      "summary": "Chipilski 将状态和观测用可逆非线性变换映射到便于做高斯更新的空间，推导共轭变换滤波器，并用理想化、有界且强非线性相关的状态检验其集合近似。",
+      "method": "优先看作者开放稿图 6。三个面板在同一条观测下比较集合卡尔曼滤波、分位数更新加线性回归及集合共轭变换滤波。看观测方向的边际直方图，也看更新后的二维点云是否沿参考后验的弯曲形状。",
+      "result": "理想化试验中，在观测误差较小而先验变量依赖较强时，变换方法的收益最大。图 6 中一种对照方法在观测方向上更新准确，联合后验仍明显偏离数值参考。",
+      "limitations": "依据正式发表记录和摘要，以及作者开放稿第 4 节、第 5.4 节和结论。作者指出理想试验使用的固定非线性变换假定已知先验分布特征，估计变换和扩展到高维仍需检验。",
+      "critical_assessment": "阅读者推断。实际使用有限的前向集合拟合变换时，相关性可能主要反映选定的排放或气象先验。重新采样这些干扰项，如果联合后验形状和参数排序随先验明显变化，观测支持的识别程度应单独报告。可用同一算子和噪声，在多个干扰先验下重复低维试验并对照网格后验。",
+      "relevance": "选两个有实际意义的系数，例如一个沉降路径乘子和一个背景源汇乘子。在用合成站点月累计通量更新时，先用二维网格近似参考后验，再将线性集合更新与对正系数取对数的更新作对照。比较真值覆盖、参数相关性和留窗通量误差。可追问集合量较小时怎样选取可逆映射并判断变换是否过拟合。",
+      "differences": "论文检验的是理想化状态滤波。对长期过程系数的更新，要先定义月累计通量观测算子和干扰项先验，之后才能评估非线性更新是否提供独立收益。"
+    }
+  ]
+}
