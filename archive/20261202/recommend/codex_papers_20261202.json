@@ -1,0 +1,108 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-02",
+  "brief": "三篇选读分别提供三种对照：用已知机理检验特征归因，用同一输送算子比较不同气溶胶表示，以及用月尺度多源观测约束陆面模型参数。可分别借鉴来验证过程分支、拆解回嵌误差和设计留区校准实验。",
+  "search_notes": "从课题组公开出版目录和原创研究出发，检索了大气化学可解释性、物理模型中的学习闭合和输送、陆面多源校准及外推。无发表年份限制。对照论文 DOI 与对应 arXiv 记录后选入三篇，均按快速阅读标注。个别期刊页面直开受限，摘要和指定图、方法依据出版社索引正文或开放稿核对。",
+  "search_sources": [
+    "https://www.samjsilva.com/publications",
+    "https://journals.ametsoc.org/view/journals/aies/3/1/AIES-D-23-0045.1.xml",
+    "https://arxiv.org/abs/2611.36744",
+    "https://arxiv.org/html/2611.36744v1",
+    "https://www.nature.com/articles/s41467-026-73395-4",
+    "https://doi.org/10.1038/s41467-026-73395-4"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.1175/aies-d-23-0045.1",
+      "title": "Limitations of XAI Methods for Process-Level Understanding in the Atmospheric Sciences",
+      "title_zh": "可解释机器学习在大气过程归因中的局限",
+      "authors": [
+        "Sam J. Silva",
+        "Christoph A. Keller"
+      ],
+      "published": "2024-01-24",
+      "url": "https://doi.org/10.1175/AIES-D-23-0045.1",
+      "source": "Artificial Intelligence for the Earth Systems",
+      "section": "quick",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "method-backfill",
+      "summary": "Silva 与 Keller 让提升树从化学输送模拟的浓度预测一个有已知速率式的双分子反应，再考察三种解释方法能否分清真正参与反应的物种和提供相关信息的物种。",
+      "method": "优先看图 3。黑点是原始相关数据的特征重要性，红点是分别打乱各物种浓度并按同一速率式重算标签后重新训练的结果。配合图 2 可见，两组预测都很准确，但给出的归因不同。",
+      "result": "在原始数据中，三种方法都给 HO₂ 较高重要性，尽管它未进入该反应的速率式。打乱浓度之间的依赖后，重要性集中到真正的两种反应物。即使在打乱对照中，两个具有对称数学作用的反应物也会因为输入分布不同而得到不同排名。",
+      "limitations": "依据出版社索引的正式版摘要、方法及图 2–3 相关正文选读。试验使用单个模拟时刻、已知速率式、固定反应温度和提升树，直接证据限于这一设定。",
+      "critical_assessment": "阅读者推断。逐列打乱保留边际分布，却会重组大气状态。对于温度、湿度和叶片状态等共同驱动的路径，这种对照可跨出真实适用区间，误差可能来自不合理的状态组合。可在满足物理约束的合成样本内干预驱动，或在气象与地表条件相似的样本间扰动，并与已知路径响应比较。",
+      "relevance": "先用原物理方案生成一套仅改变一条沉降路径系数的合成标签。在共享相同样本和模型的条件下，对照特征归因排序与逐路径受控扰动所得的敏感性排序，再核查不同季节下最高归因能否命中真正改动的路径。可追问若过程共享驱动，归因应以哪个物理量或哪种干预作为参考。",
+      "differences": "原文的反应速率有明确参与物种与已知表达式。沉降的多个通道可共享气象驱动，总量观测会混合路径贡献。迁移时需为各路径构造物理可行的对照，合成路径恢复也只能支持该测试设定。"
+    },
+    {
+      "id": "arxiv:2611.36744",
+      "aliases": [
+        "doi:10.48550/arxiv.2611.36744"
+      ],
+      "title": "WRF-AeroMELD: Advecting a Learned Representation of Particle-Resolved Aerosol",
+      "title_zh": "在 WRF 中输送由颗粒分辨模拟学得的气溶胶表示",
+      "authors": [
+        "Jeffrey H. Curtis",
+        "Wenhan Tang",
+        "Nicole Riemer",
+        "Matthew West"
+      ],
+      "published": "2026-11-27",
+      "url": "https://arxiv.org/abs/2611.36744",
+      "pdf_url": "https://arxiv.org/pdf/2611.36744",
+      "source": "arXiv（预印本）",
+      "section": "quick",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "recent",
+      "summary": "Curtis、Riemer 等将粒子群压缩成粒子数混合比和九个学习特征，用数量加权形式接进 WRF 的通用示踪物输送，再解码粒径、云凝结核、冻结及光学性质。三个人为设定且留出的源群用来构造精确混合参照。",
+      "method": "优先看图 4。它把准确混合条件下的表示误差、采用同一 WRF 通量推进后的总误差，以及输送造成的诊断变化放在一起。第 3.2 节另核对了 WRF 内实际回嵌与复用 WRF 通量的离线推进在该试验中的一致性。",
+      "result": "12 小时后，混合格点上六项诊断的平均误差为 3.8%，对比的分段和模态表示为 11.8%–19.0%。AeroMELD 输送前后的误差差值较小，其中分物种质量粒径谱仍由 TOMAS-40 做得更准。图 5 比较示踪物数量和误差，指标是状态尺寸。",
+      "limitations": "选读预印本第 2–5 节的接口、实验和结果。作者只验证一次 12 小时理想化输送，使用同一模拟库的留出源群，只分析最低层，未包含颗粒老化和沉降。示踪物数量不能换算为整模型加速。",
+      "critical_assessment": "阅读者推断。在源群颗粒性质固定时，同一格点粒子可以按来源精确重建。选择性沉降开启后，不同粒径或组分损失率会随时间改变，原先的混合参照不再适用，解码误差也可能改变后续去除。可在双粒径箱先只开输送，再逐次打开选择性损失，用逐粒子参考检验两种误差是否放大。",
+      "relevance": "用同一套状态做两轮回嵌诊断。先固定浓度轨迹比较原物理模块和替代模块给出的累计通量，再用各自耦合得到的状态比较浓度和干沉降误差，明确区分接口输出偏差与浓度反馈的影响。可追问新增去除算子时，哪些分粒径守恒量应保留在学习表示之外。",
+      "differences": "这里嵌入的是可输送的粒子群状态。沉降速度通常作为宿主在当前状态上计算的局地系数，适合迁移的是分开核查表示、接口和反馈的实验设计。"
+    },
+    {
+      "id": "doi:10.1038/s41467-026-73395-4",
+      "aliases": [
+        "arxiv:2411.09654",
+        "doi:10.48550/arxiv.2411.09654"
+      ],
+      "title": "Differentiable land model reveals global environmental controls on latent ecological functions",
+      "title_zh": "用可微陆面模型学习环境条件与潜在生态参数的关系",
+      "authors": [
+        "Jianing Fang",
+        "Kevin Bowman",
+        "Wenli Zhao",
+        "Xu Lian",
+        "Pierre Gentine"
+      ],
+      "published": "2026-05-21",
+      "url": "https://doi.org/10.1038/s41467-026-73395-4",
+      "source": "Nature Communications",
+      "section": "quick",
+      "topics": [
+        "deposition-constraints",
+        "geospatial-surface",
+        "deposition-surrogates"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "method-backfill",
+      "summary": "Fang、Gentine 等让共享网络把植被类型、气候、林龄和土壤等空间属性映射为陆面模型参数。物理模型受气象驱动模拟碳水过程，全球格网产品与通量塔月尺度数据共同提供约束，并通过可微陆面模型更新网络。",
+      "method": "优先看图 1 的 b–e。网络输出生态参数，物理模型把参数转成可比的碳水状态和通量，误差随后反馈到参数映射。方法中的 Model training and evaluation 说明了如何用较粗观测网格组织统计支持与留出检验。",
+      "result": "加入环境变量后，多项观测量在留出网格上的平均绝对误差低于仅用植被功能型的配置。作者另报告了 17 个留出通量站的空间相关性，并用去掉通量塔约束的对照检查站点观测对光合和呼吸量级及纬向梯度的作用。",
+      "limitations": "依据出版社索引的摘要、图 1、留出结果及同化方法选读。观测融合包含卫星衍生产品、反演量和经过筛选的通量站。独立观测与衍生数据的误差性质不同，站点还存在足迹与模式网格代表性差异。",
+      "critical_assessment": "阅读者推断。观测量预测改善可以来自多组参数的协同补偿。文中随机留出粗网格块适合检验未见网格，邻近块可能仍共享环境梯度和数据产品误差。若目标是推到新气候区并解释参数变化，可留整个生态区并加空间缓冲，比较区域误差和参数图对观测来源消融的敏感性。",
+      "relevance": "保留同一原物理基线，比较单一全域乘子与由预先选定的环境变量预测的低维乘子。两者用相同的真实采样窗口和站点观测校准，并留出整个区域。同样报告区域累计通量误差和合成试验中已知参数的恢复误差。可追问作者哪些观测来源真正区分了参数组，以及移除一条观测流时哪类参数最易漂移。",
+      "differences": "原文的陆面宿主可微，数据包含广覆盖的月格网约束。仅有前向化学输送宿主时，可先用低维参数集合比较同一观测设计，浓度反馈与采样支持需在具体宿主中核查。"
+    }
+  ]
+}
