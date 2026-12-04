@@ -1,0 +1,108 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-04",
+  "brief": "三篇选读从观测驱动、过程结构和参数估计三个角度检验误差代偿。可借用的三种对照是交叉扰动土壤水分和干沉降方案，把气象强迫不确定性传入反演，以及比较固定背景、单向传递不确定性和双向联合校准。",
+  "search_notes": "检索了陆面强迫与臭氧干沉降的交互、输入不确定性下的水文反演，以及结构误差下的模块化贝叶斯推断。检索未设发表年份窗口，核对了期刊版和讨论稿身份。三篇均按关键图和方法选读。",
+  "search_sources": [
+    "https://acp.copernicus.org/articles/22/7461/2022/acp-22-7461-2022.html",
+    "https://hess.copernicus.org/articles/27/2935/2023/",
+    "https://academic.oup.com/jrsssb/article/87/4/1171/8096422",
+    "https://api.repository.cam.ac.uk/server/api/core/bitstreams/3590e163-3a71-481e-9371-4be4764cbafa/content"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.5194/acp-22-7461-2022",
+      "aliases": [
+        "doi:10.5194/acp-2021-1068"
+      ],
+      "title": "Satellite soil moisture data assimilation impacts on modeling weather variables and ozone in the southeastern US – Part 2: Sensitivity to dry-deposition parameterizations",
+      "title_zh": "卫星土壤湿度同化对天气与臭氧模拟的影响：干沉降参数化敏感性",
+      "authors": [
+        "Min Huang",
+        "James H. Crawford",
+        "G. R. Carmichael",
+        "K. W. Bowman",
+        "S. V. Kumar",
+        "C. Sweeney"
+      ],
+      "published": "2022-06-10",
+      "url": "https://acp.copernicus.org/articles/22/7461/2022/acp-22-7461-2022.html",
+      "source": "Atmospheric Chemistry and Physics",
+      "section": "quick",
+      "topics": [
+        "surface-exchange",
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "method-backfill",
+      "summary": "作者在半耦合的陆面模型和 WRF-Chem 中比较有无 SMAP 土壤水分同化，并对照 Wesely 方案、与光合作用和植被动态相连的干沉降方案及其水分胁迫函数。重点是同一类驱动变动如何经过不同物理方案传到臭氧沉降。",
+      "method": "优先看图 10 的两列。佛罗里达砂土站与弗吉尼亚壤土站采用同一时期，实线和虚线分别是无同化与有同化。把土壤水分变化、气孔导度及通量日变化连起来看，能定位两种胁迫曲线在哪些含水量范围出现不同响应。",
+      "result": "换用 CLM 型水分胁迫函数后，Vd 对土壤水分扰动的敏感性在一个站点减弱，在另一个站点增强。两处主要是森林，土壤类型和含水量所处区间不同。",
+      "limitations": "选读正式版摘要、第 3.2.2 节及图 10。作者指出图中 CASTNET 沉降基准来自多层模型估算，所用植被和气象输入可能有代表性问题。该短时个例直接比较的是模型响应，站点沉降估算不能充当独立实测通量。",
+      "critical_assessment": "阅读者推断。在线改变土壤水分同时可能改变边界层、温度和臭氧浓度。只凭总通量差异会把浓度反馈并入气孔过程响应。可先固定一套驱动与浓度做模块单独扰动，再用相同参数配置回嵌运行，比较两类响应是否一致。",
+      "relevance": "按土壤质地和含水量区间留站，对两种气象驱动分别运行同一原模块与替代模块。先比较离线 Vd 的局地灵敏度，再比较耦合后的累计干沉降和臭氧浓度。优先检查在一个站校准后，另一个土壤湿度区间中的响应方向和幅度。",
+      "differences": "原文调整陆面驱动及显式胁迫函数。对已有的学习模块，可用交叉扰动核查参数更新是否只对某一套气象有效，真实过程归因还需独立通量或路径约束。"
+    },
+    {
+      "id": "doi:10.5194/hess-27-2935-2023",
+      "aliases": [
+        "doi:10.5194/egusphere-2022-857"
+      ],
+      "title": "Bayesian parameter inference in hydrological modelling using a Hamiltonian Monte Carlo approach with a stochastic rain model",
+      "title_zh": "把降雨强迫不确定性带入水文参数的贝叶斯反演",
+      "authors": [
+        "Simone Ulzega",
+        "Carlo Albert"
+      ],
+      "published": "2023-08-09",
+      "url": "https://hess.copernicus.org/articles/27/2935/2023/",
+      "source": "Hydrology and Earth System Sciences",
+      "section": "quick",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "method-backfill",
+      "summary": "作者在瑞士小型城市集水区内，将汇水区真实降雨视为潜在随机过程，通过雨量计和径流联合反演降雨、过程系数和观测误差。低质量输入试验使用距集水区约 6 千米的 10 分钟雨量记录，附近的分钟级雨量作为比较参照。",
+      "method": "优先看图 5 的左列。用较远雨量计与 4 分钟径流观测反演，在下方面板把重建降雨峰和未用于该组反演的近场雨量对照。图 3 可继续看两种降雨资料下参数区间和滞留时间估计的变化。",
+      "result": "较差的雨量输入下，后验仍恢复了附近雨量计记录的主要降雨时段。两组径流拟合很接近，而滞留时间后验发生位移，说明相似的输出拟合可以对应不同参数估计。",
+      "limitations": "选读第 2 节、第 4 节与结论。作者只验证一场约四小时的降雨—径流记录，且假定径流观测相对准确。高维潜在轨迹的推断依赖简化水文宿主、可微实现和相应的随机先验。",
+      "critical_assessment": "阅读者推断。真实的短时径流峰提供了定位降雨的额外信息。月湿沉降主要保留积分量，若缺乏高频雨量或浓度约束，多种不同降雨时序可能得到近似相同的沉降量。可对同月总雨量生成多套合理事件时序，比较有无独立事件观测时的湿清除系数恢复率。",
+      "relevance": "在一个观测窗口先做低维前向反演。对照只用固定气象与对合理降雨强迫集合逐一积分再汇总参数不确定性，使用相同月累计目标。检验参数偏移、合成真值区间覆盖率，以及在独立时段的沉降误差。",
+      "differences": "原文通过高频径流约束潜在强迫。迁移到稀疏沉降时，先让可观测强迫提供事件时序，再检验累计沉降能给参数增加多少识别信息。"
+    },
+    {
+      "id": "doi:10.1093/jrsssb/qkaf012",
+      "aliases": [
+        "arxiv:2211.03274",
+        "doi:10.48550/arxiv.2211.03274",
+        "doi:10.17863/cam.116517"
+      ],
+      "title": "A general framework for cutting feedback within modularized Bayesian inference",
+      "title_zh": "模块化贝叶斯推断中限制统计反馈的一般框架",
+      "authors": [
+        "Yang Liu",
+        "Robert J. B. Goudie"
+      ],
+      "published": "2025-03-26",
+      "url": "https://doi.org/10.1093/jrsssb/qkaf012",
+      "source": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+      "section": "quick",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "method-backfill",
+      "summary": "作者以有向无环图定义多来源模型中的统计模块和共享参数，推导怎样让相对可信的观测估计上游量，并将其不确定性传给后续模块，同时限制疑似错设模块反向改变该估计。",
+      "method": "优先看正式版第 2.3 节的规则 3 和规则 4。规则 3 说明上游后验采用哪些数据，规则 4 把这个后验传给下游条件推断。第 3.2 节图 7 则给出带有错设转移关系的序列回归例子。",
+      "result": "作者给出满足反馈限制的联合分布，并说明其相对于完整后验的 KL 最优性。在特定高斯序列例子里，切断错设联系向早期参数的反馈可减轻估计偏差，证明依赖该例的协变量设定。",
+      "limitations": "选读正式版摘要、规则 3–4 和高斯序列例子。方案以给定依赖图、观测划分及反馈方向为前提。KL 最优性针对选定的约束，无法独立判定哪一模块更可信。",
+      "critical_assessment": "阅读者推断。若用于保护的气象或排放约束与沉降观测共享产品和误差信息，表面上单向传递也可能继承同一系统偏差。可把数据血缘列入图中，替换独立上游观测或改变约束方向，比较目标参数的区间、偏差及对留出站点的预报。",
+      "relevance": "用一个排放乘子和一个沉降路径乘子做低维合成试验。比较固定排放、仅用独立排放证据形成分布后逐样本校准沉降、以及联合更新两者三组。分别人为给浓度算子和排放先验加偏差，比较已知沉降系数的恢复率和留站累计通量。",
+      "differences": "文中的反馈指数据如何更新参数。物理前向模拟仍要保留浓度、输送和沉降的耦合，并把该耦合下的模拟输出按观测窗口积分。"
+    }
+  ]
+}

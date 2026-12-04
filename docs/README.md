@@ -1,36 +1,34 @@
-# 日报 · 2026-12-03
+# 日报 · 2026-12-04
 
-- 生成时间：2026-12-03T09:46:14+08:00
+- 生成时间：2026-12-04T09:55:21+08:00
 - 当次推荐总数：3
 - 精读区：0
 - 速读区：3
 
 ## 今日简报
-今天从校准损失、采样算子和湿沉降诊断三个环节看粗尺度观测。三篇分别检验月尺度标签能约束哪些日尺度指标、对齐采样时间后还剩多少空间代表性误差，以及降水偏差会怎样影响对清除过程的判断。
+三篇选读从观测驱动、过程结构和参数估计三个角度检验误差代偿。可借用的三种对照是交叉扰动土壤水分和干沉降方案，把气象强迫不确定性传入反演，以及比较固定背景、单向传递不确定性和双向联合校准。
 
 ## 精读区
 - 本次无合适推荐。
 
 ## 速读区
-1. [用月流量观测校准逐日降雨径流模型](/202612/03/codex-fe4c3efcf037-a-robust-approach-for-calibrating-a-daily-rainfall-runoff-model-to-monthly) — 对同一个短步长沉降模拟生成合成通量，构造短窗口监督、仅按月积分监督，以及按月监督并对难辨识的快过程保留模拟教师先验三组。保持输入和预算一致，分别比较留站月累计误差、独立高频事件峰值偏差和已知系数恢复误差。先用这组对照选择可以交给月观测更新的参数。
-2. [如何分辨观测的空间与时间代表性误差](/202612/03/codex-16da7d087814-on-the-spatio-temporal-representativeness-of-observations) — 在同一站点逐步比较完整自然月格点平均、按真实有效时段聚合、按有效时段加土地覆盖权重聚合。分别计算各组分的留站月误差与参数更新方向，并将模拟得到的采样差值作为代表性误差的一项诊断。
-3. [在区域在线耦合化学输送模式中联合模拟湿清除与液相化学](/202612/03/codex-b6b983876af3-an-advanced-scheme-for-wet-scavenging-and-liquid-phase-chemistry-in-a-regio) — 对同一湿沉降观测窗口同时诊断累计雨量、各离子累计量及同支持下的降水加权浓度。做气象方案与湿清除参数的双因素对照，按物种比较留站误差和参数恢复。沉降量与由同一采样数据计算的雨水浓度在损失中需考虑共享误差。
+1. [卫星土壤湿度同化对天气与臭氧模拟的影响：干沉降参数化敏感性](/202612/04/codex-d7e4326c54b2-satellite-soil-moisture-data-assimilation-impacts-on-modeling-weather-varia) — 按土壤质地和含水量区间留站，对两种气象驱动分别运行同一原模块与替代模块。先比较离线 Vd 的局地灵敏度，再比较耦合后的累计干沉降和臭氧浓度。优先检查在一个站校准后，另一个土壤湿度区间中的响应方向和幅度。
+2. [把降雨强迫不确定性带入水文参数的贝叶斯反演](/202612/04/codex-78e58ca9d094-bayesian-parameter-inference-in-hydrological-modelling-using-a-hamiltonian) — 在一个观测窗口先做低维前向反演。对照只用固定气象与对合理降雨强迫集合逐一积分再汇总参数不确定性，使用相同月累计目标。检验参数偏移、合成真值区间覆盖率，以及在独立时段的沉降误差。
+3. [模块化贝叶斯推断中限制统计反馈的一般框架](/202612/04/codex-bdfdddc61875-a-general-framework-for-cutting-feedback-within-modularized-bayesian-infere) — 用一个排放乘子和一个沉降路径乘子做低维合成试验。比较固定排放、仅用独立排放证据形成分布后逐样本校准沉降、以及联合更新两者三组。分别人为给浓度算子和排放先验加偏差，比较已知沉降系数的恢复率和留站累计通量。
 
 ## 检索记录
-检索了短步长模型与月尺度观测校准、气溶胶地面与遥感观测代表性，以及湿清除回嵌后与降水的联合验证。检索无发表年份限制，按 DOI 和讨论稿身份去重。水文论文采用出版商卷期日期，依据正式摘要和公开正文片段选读。
+检索了陆面强迫与臭氧干沉降的交互、输入不确定性下的水文反演，以及结构误差下的模块化贝叶斯推断。检索未设发表年份窗口，核对了期刊版和讨论稿身份。三篇均按关键图和方法选读。
 
-- [检索来源 1](https://www.sciencedirect.com/science/article/pii/S0022169420305898)
-- [检索来源 2](https://api.crossref.org/works/10.1016/j.jhydrol.2020.125129)
-- [检索来源 3](https://api.elsevier.com/content/article/doi/10.1016/j.jhydrol.2020.125129?httpAccept=application/json)
-- [检索来源 4](https://acp.copernicus.org/articles/17/9761/2017/acp-17-9761-2017.html)
-- [检索来源 5](https://acp.copernicus.org/articles/17/9761/2017/acp-17-9761-2017.pdf)
-- [检索来源 6](https://acp.copernicus.org/articles/13/1177/2013/)
-- [检索来源 7](https://acp.copernicus.org/articles/13/1177/2013/acp-13-1177-2013.pdf)
+- [检索来源 1](https://acp.copernicus.org/articles/22/7461/2022/acp-22-7461-2022.html)
+- [检索来源 2](https://hess.copernicus.org/articles/27/2935/2023/)
+- [检索来源 3](https://academic.oup.com/jrsssb/article/87/4/1171/8096422)
+- [检索来源 4](https://api.repository.cam.ac.uk/server/api/core/bitstreams/3590e163-3a71-481e-9371-4be4764cbafa/content)
 
 ---
 
 ## 历史日报
 
+- [2026-12-03](/202612/03/README)
 - [2026-12-02](/202612/02/README)
 - [2026-12-01](/202612/01/README)
 - [2026-11-30](/202611/30/README)
@@ -90,4 +88,3 @@
 - [2026-09-08](/202609/08/README)
 - [2026-09-07](/202609/07/README)
 - [2026-09-06](/202609/06/README)
-- [2026-09-05](/202609/05/README)
