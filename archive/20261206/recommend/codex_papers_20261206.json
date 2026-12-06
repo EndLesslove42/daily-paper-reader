@@ -1,0 +1,114 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-06",
+  "brief": "三篇选读分别提供多源观测的顺序对照、面向目标量的参数降维与叶片通量的物种对照。共同的实验问题是，误差降低后，能否确认观测更新了正确的参数组合，并在独立条件下保留相应的过程响应。",
+  "search_notes": "检索陆面多源观测同化、目标导向的低秩反演和叶片活性气体交换。未设发表年份窗口，核对期刊版及对应讨论稿或预印本身份。三篇均依据已核实的主要方法、证据图和结果选读。",
+  "search_sources": [
+    "https://gmd.copernicus.org/articles/9/3569/2016/",
+    "https://gmd.copernicus.org/articles/9/3569/2016/gmd-9-3569-2016.pdf",
+    "https://epubs.siam.org/doi/10.1137/16M1082123",
+    "https://kiwi.oden.utexas.edu/papers/goal-oriented-bayesian-inverse-problem.pdf",
+    "https://acp.copernicus.org/articles/20/11287/2020/"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.5194/gmd-9-3569-2016",
+      "aliases": [
+        "doi:10.5194/gmd-2016-25"
+      ],
+      "title": "Consistent assimilation of multiple data streams in a carbon cycle data assimilation system",
+      "title_zh": "如何在碳循环模型中一致地同化多源观测",
+      "authors": [
+        "Natasha MacBean",
+        "Philippe Peylin",
+        "Frédéric Chevallier",
+        "Marko Scholze",
+        "Gregor Schürmann"
+      ],
+      "published": "2016-10-04",
+      "url": "https://gmd.copernicus.org/articles/9/3569/2016/",
+      "pdf_url": "https://gmd.copernicus.org/articles/9/3569/2016/gmd-9-3569-2016.pdf",
+      "source": "Geoscientific Model Development",
+      "section": "quick",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "method-backfill",
+      "summary": "作者在简化陆面碳循环模型和非线性概念模型中使用合成观测，检验观测偏差、跨来源误差相关性以及分步或联合优化如何影响参数估计。",
+      "method": "优先看图 5 的三行对照。前两行交换两类观测的同化顺序，第三行同时使用两类观测。再用图 4 的已知参数真值检查，哪些较好的时间序列拟合同时恢复了参数。",
+      "result": "在无系统偏差的非线性例子里，先拟合第二类数据再拟合第一类数据会破坏此前对第二类数据的拟合。部分分步方案虽明显缩小参数区间，仍给出偏离真值的参数。联合方案在这个例子中恢复得更好。",
+      "limitations": "选读正式版摘要、第 3.2 节图 4–5 及相应讨论。研究用两类简化模型和合成观测展示可能的失效方式，作者说明同化顺序的结果依赖具体数据和模型。",
+      "critical_assessment": "阅读者推断。该设计中的分步与联合对照可查顺序效应。真实沉降监测的多项指标还可能由同一瓶样品或同一浓度记录派生，误设协方差时联合拟合也可能过度收紧区间。可先在已知误差相关性的合成数据上核查区间覆盖，再对真实数据做整来源消融。",
+      "relevance": "对同一套含排放扰动的合成真值，分别做浓度先、累计干通量先和两源联合三组校准。各组采用相同采样窗口、观测误差及前向运行预算。报告分来源留出误差、沉降路径系数恢复误差和区间覆盖率，再决定是否分步更新。",
+      "differences": "原文测试简化参数系统和变分优化。前向化学输送模式也可以通过低维集合试验复用诊断设计，真实月累计观测首先需要明确时间积分、空间支持与数据血缘。"
+    },
+    {
+      "id": "doi:10.1137/16m1082123",
+      "aliases": [
+        "arxiv:1607.01881",
+        "doi:10.48550/arxiv.1607.01881"
+      ],
+      "title": "Goal-Oriented Optimal Approximations of Bayesian Linear Inverse Problems",
+      "title_zh": "面向目标量的贝叶斯线性反演低秩近似",
+      "authors": [
+        "Alessio Spantini",
+        "Tiangang Cui",
+        "Karen Willcox",
+        "Luis Tenorio",
+        "Youssef Marzouk"
+      ],
+      "published": "2017-10-26",
+      "url": "https://epubs.siam.org/doi/10.1137/16M1082123",
+      "pdf_url": "https://kiwi.oden.utexas.edu/papers/goal-oriented-bayesian-inverse-problem.pdf",
+      "source": "SIAM Journal on Scientific Computing",
+      "section": "quick",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "method-backfill",
+      "summary": "在线性高斯反演中，作者将目标量后验的均值与协方差做低秩近似。方向选择同时考虑观测噪声、先验、前向算子以及研究真正关心的输出。",
+      "method": "优先看开放稿图 4.3 和 4.4。热传导算例中，按全场参数信息选出的方向突出传感器附近，按目标量选出的方向则突出关心的区域。第 2.2 节给出目标量协方差更新。",
+      "result": "同一批测量支持的全场方向与目标量方向可以明显不同。在给定秩和线性高斯假设下，作者证明目标量协方差近似的最优性，并给出热传导数值示例。",
+      "limitations": "依据期刊摘要和作者开放稿的相关方法及图选读。理论要求线性前向和目标映射及高斯先验、噪声，目标导向的最优性对应文中指定的误差度量。",
+      "critical_assessment": "阅读者推断。沉降参数在不同温湿、物种和化学背景下的局部灵敏度会变。仅在线性化点附近选方向，可能使训练条件下的后验看似准确，却在独立时段丢失关键响应。可在不同气象和排放背景计算灵敏度，并用完整非线性前向核验筛出的方向。",
+      "relevance": "对少量物理路径乘子做成对扰动。分别计算已有浓度和沉降观测对乘子的灵敏度，以及预先指定的目标量对乘子的灵敏度，目标量可取某一留出物种的区域累计干沉降。比较按观测敏感度与同时考虑目标量选出的同维参数子空间，用留区通量误差和区间覆盖率判断取舍。",
+      "differences": "原文对线性热传导问题误差有严格刻画。沉降回嵌可将其用作局部筛选思路，后续需要在实际采样窗口和有扰动的全前向模拟上核查结果。"
+    },
+    {
+      "id": "doi:10.5194/acp-20-11287-2020",
+      "aliases": [
+        "doi:10.5194/acp-2020-149"
+      ],
+      "title": "Measurement report: Leaf-scale gas exchange of atmospheric reactive trace species (NO2, NO, O3) at a northern hardwood forest in Michigan",
+      "title_zh": "密歇根森林的 NO₂、NO 和 O₃ 叶片尺度气体交换",
+      "authors": [
+        "Wei Wang",
+        "Laurens Ganzeveld",
+        "Samuel Rossabi",
+        "Jacques Hueber",
+        "Detlev Helmig"
+      ],
+      "published": "2020-10-02",
+      "url": "https://acp.copernicus.org/articles/20/11287/2020/",
+      "source": "Atmospheric Chemistry and Physics",
+      "section": "quick",
+      "topics": [
+        "surface-exchange",
+        "deposition-constraints"
+      ],
+      "evidence_level": "abstract",
+      "novelty": "method-backfill",
+      "summary": "作者用野外枝条气室和配对空白气室，在四种树种上测量 NO₂、NO 和 O₃ 交换。结合水汽交换估算的气孔导度，检验不同物种的叶面摄取能否用气孔扩散解释。",
+      "method": "优先看图 6。四个面板把叶片 NO₂ 沉降速度与水汽气孔导度放在一起，比较气孔扩散基准线、观测拟合斜率和外推到零导度时的截距。",
+      "result": "大齿杨和红橡的斜率较接近理论基准，红枫和白松斜率更低。白松的零导度外推截距显著为正，提示存在非气孔摄取路径。研究条件下未检出 NO 叶片摄取。",
+      "limitations": "选读正式版摘要及第 3 节相关方法与结果。样本来自一处森林的短期枝条观测。水汽推断的导度在清晨低梯度时精度下降，零导度截距和斜率属于间接路径证据。",
+      "critical_assessment": "阅读者推断。叶温、湿度和气孔导度共同变化时，回归截距也可能吸收环境共变或测量偏差，无法定位是哪一种非气孔路径。可按叶面干湿和温度分层，用多枝条重复，对最低导度附近实测值与外推值做一致性检验。",
+      "relevance": "在有配对气体和水汽交换观测的时段，用原物理模型和代理计算相同条件下的叶片或冠层气孔导度响应。先单独留出低导度时段，再按物种比较斜率、残余通量和区间，检验共享气孔过程的改动是否也牵动非气孔响应。",
+      "differences": "气室通量按叶面积定义，网格沉降速度还包含空气动力及边界层阻力、冠层结构与近地化学。迁移时应先明确接口中参考浓度和表面积尺度，再用相应层级的观测验证。"
+    }
+  ]
+}
