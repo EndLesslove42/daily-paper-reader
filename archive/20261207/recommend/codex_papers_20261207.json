@@ -1,0 +1,114 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-07",
+  "brief": "今天选读三篇互补的研究。Silva 等将臭氧沉降模型带到另一座森林，并更换气象驱动。Gjini 等比较如何用时间统计量无梯度地校准小型网络。Yuval 与 O’Gorman 用宿主模式积分检验不同网格的离线评分。三篇分别对应跨站观测校准、低维参数反演和回嵌验证。",
+  "search_notes": "从目标课题组的公开发表目录和作者名单检索，覆盖臭氧沉降、集合反演、亚网格参数化和粒子分辨气溶胶，未设发表年份窗口。逐篇核对已推台账及预印本和正式版。入选论文均查阅正文的方法、结果和图表。针对气象驱动替换、真实观测窗口和跨网格回嵌分别记录可复现实验。",
+  "search_sources": [
+    "https://www.samjsilva.com/publications",
+    "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018GL081049",
+    "https://climate-dynamics.org/group-publications/",
+    "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025MS005629",
+    "https://arxiv.org/abs/2511.15853",
+    "https://pog.mit.edu/publications.html",
+    "https://pog.mit.edu/src/yuval_machine_learning_climate_2020.pdf",
+    "https://arxiv.org/abs/2001.03151",
+    "https://nriemer.web.illinois.edu/pubs.html",
+    "https://arxiv.org/abs/2611.36744"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.1029/2018gl081049",
+      "title": "A Deep Learning Parameterization for Ozone Dry Deposition Velocities",
+      "title_zh": "用跨森林观测检验臭氧干沉降速度的深度学习参数化",
+      "authors": [
+        "S. J. Silva",
+        "C. L. Heald",
+        "S. Ravela",
+        "I. Mammarella",
+        "J. W. Munger"
+      ],
+      "published": "2018-12-19",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018GL081049",
+      "pdf_url": "https://harvardforest1.fas.harvard.edu/publications/pdfs/Silva_GeophysResLetters_2019.pdf",
+      "source": "Geophysical Research Letters",
+      "section": "deep",
+      "topics": [
+        "deposition-surrogates",
+        "surface-exchange",
+        "deposition-constraints"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Silva 等用芬兰 Hyytiälä 针叶林的逐小时臭氧 Vd 和气象观测拟合多层感知机，再在美国 Harvard Forest 混交林检验。论文于 2018 年 12 月在线发表，编入 2019 年卷期。",
+      "method": "优先看图 2。作者在 Harvard Forest 用相同的 2° × 2.5° MERRA 气象驱动神经网络和 GEOS-Chem 的 Wesely 沉降方案，将各月平均 Vd 与塔基观测比较。神经网络训练含风速、感热通量、温湿度、光合有效辐射和时间变量。",
+      "result": "在这一粗驱动对照中，神经网络的归一化平均偏差从 Wesely 方案的 0.30 降至 0.12，两者小时相关都约为 0.35。第 4.5 节改变训练起始月和记录长度，发现含夏季的训练窗口在这两个站点的组合中更有效。",
+      "limitations": "作者指出两个站点都属森林且气候相近，其他植被和气候带仍待检验。第 4.4 节的证据来自单站沉降诊断，比较对象包括 GEOS-Chem 的沉降方案。文中没有用该实验评估回嵌后的浓度响应或整套模式耗时。",
+      "critical_assessment": "阅读者推断。图 2 的平均偏差改善和近似不变的小时相关表明，季节均值与短时波动对驱动误差的敏感性可能不同。可用同一批同步样本，分别输入塔基和格点气象，按季节比较小时相关、观测窗口累计通量偏差及两者对驱动切换的响应。",
+      "relevance": "挑一个有独立臭氧通量且浓度配对的站点做整站留出。以原沉降方案和仅用模拟标签的网络为基线，加入观测约束后，分别用塔基气象和匹配的 WRF 气象评估同一窗口。比较累计通量偏差、配对时段的 Vd 误差和小时相关。若性能随驱动切换明显变化，可追问不同输入的站点到网格偏差是否做过逐项替换诊断。",
+      "differences": "论文用小时 Vd 直接监督单一气体。多物种场景中的月累计干沉降应在真实采样窗口内积分同期模拟通量。仅有月均浓度时，需通过宿主模式的源汇和输送响应评估沉降约束。"
+    },
+    {
+      "id": "doi:10.1029/2025ms005629",
+      "aliases": [
+        "arxiv:2511.15853",
+        "doi:10.48550/arxiv.2511.15853"
+      ],
+      "title": "The Ensemble Kalman Inversion Race",
+      "title_zh": "比较集合卡尔曼反演的计算成本与收敛可靠性",
+      "authors": [
+        "Rebecca Gjini",
+        "Matthias Morzfeld",
+        "Oliver R. A. Dunbar",
+        "Tapio Schneider"
+      ],
+      "published": "2026-09-01",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025MS005629",
+      "source": "Journal of Advances in Modeling Earth Systems",
+      "section": "deep",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Gjini 等在 Lorenz 系统中用时间统计量反演动力学参数。作者比较几种集合卡尔曼方法及一个导数法基线，记录到达预设误差需要的前向运行数和失败次数。最复杂的试验校准一个 61 参数的浅层网络。",
+      "method": "优先看图 8。弱先验下，作者对同一个 Lorenz’96 神经参数化重复试验，图中同时给出达到目标 RMSE 的前向次数、100 次试验中的失败次数及恢复的空间强迫，可区分算法成本、可靠性和恢复效果。",
+      "result": "在弱先验的神经参数化试验中，UKI 只有约 3% 的试验达到目标阈值。TEKI 和 ETKI 的计算量相近，最严格阈值下 TEKI 的失败较少。约束更强的先验提高了各集合方法的达标可靠性，具体成本仍随参数维度和先验而变。",
+      "limitations": "数据为理想化模式生成的统计量。信息较强的先验来自对真实强迫函数做平移和压缩后的预拟合，因此知道相当多的强迫结构。真实观测中还可能有代表性误差、相关误差和宿主过程偏差。",
+      "critical_assessment": "阅读者推断。图 8 和第 3.2 节表明，算法排名和强迫恢复受先验影响。若多个沉降分支对同一累计量的作用相似，换一个可收敛的算法仍可能让参数更新集中在先验允许的方向。可在合成观测中分别扰动目标分支和背景参数，同时考察真值恢复及留出表现。",
+      "relevance": "先把待校准量限制为少数机理修正系数。用真实观测的站点和采样窗口生成合成数据，在同一前向预算下比较只保留预训练模型、局部参数扫描和正则化集合反演。记录恢复的系数、留出窗口通量误差、前向次数和失败率，再加入背景过程扰动复测。可追问模拟教师在不同物理状态下系统偏离时，团队如何放宽先验并保留稳定性。",
+      "differences": "论文的合成真值和模型强迫形式可控，CMAQ 教师只提供预训练或正则参考。实际反演还需检验排放、输送或化学偏差能否产生近似相同的观测响应。"
+    },
+    {
+      "id": "doi:10.1038/s41467-020-17142-3",
+      "aliases": [
+        "arxiv:2001.03151",
+        "doi:10.48550/arxiv.2001.03151"
+      ],
+      "title": "Stable machine-learning parameterization of subgrid processes for climate modeling at a range of resolutions",
+      "title_zh": "跨网格检验亚网格参数化的离线表现与回嵌稳定性",
+      "authors": [
+        "Janni Yuval",
+        "Paul A. O’Gorman"
+      ],
+      "published": "2020-07-03",
+      "url": "https://www.nature.com/articles/s41467-020-17142-3",
+      "pdf_url": "https://pog.mit.edu/src/yuval_machine_learning_climate_2020.pdf",
+      "source": "Nature Communications",
+      "section": "deep",
+      "topics": [
+        "source-sink-coupling",
+        "deposition-surrogates"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Yuval 与 O’Gorman 从理想化三维大气模拟提取不同网格上的亚网格项，用随机森林学习闭合，再将各分辨率上训练的参数化分别接回宿主模式。96 km 网格的耦合试验稳定积分了 1000 天。",
+      "method": "优先看图 3。左侧是留出数据上非降水水分的亚网格倾向误差，右侧是回嵌后的纬向平均降水。各分辨率分别训练，最粗网格的离线倾向更易拟合，平均降水在线表现却较差。",
+      "result": "96 km 回嵌试验恢复了接近高分辨率参考的双热带辐合带和降水统计。网格越粗，论文所报的离线倾向 R² 越好，在线平均降水表现则随网格变粗而下降。文中的约 30 倍处理器时间差对应 96 km 混合配置和高分辨率参考模拟。",
+      "limitations": "试验采用理想化海洋下边界和规定海温。论文比较相应网格上分别训练的模型，也以高分辨率模拟作为参照。真实地形、新地区和同一个权重跨网格部署需要各自验证。",
+      "critical_assessment": "阅读者推断。图 3 左右比较的是瞬时倾向与长期降水两种量，因此性能背离只说明离线指标无法直接排序回嵌表现，图 3 本身无法分离误差传播的具体来源。可从同一初值做单步重放和自由积分，分开诊断局部通量残差、累计偏差和反馈后状态偏移。",
+      "relevance": "把候选沉降网络和原方案在同一 CMAQ 网格、时间步与 CPU 配置回嵌，对照离线 Vd 排名、累计干沉降、近地浓度漂移、物种收支及整模耗时。再在第二网格用匹配的观测支持重复，分别报告每网格重训及直接迁移。若离线和在线排序背离，可追问作者用于区分粗粒化误差和反馈误差的共同尺度诊断怎样推广至地表通量。",
+      "differences": "论文用高分辨率模拟学习湿物理亚网格闭合，实证所检验的是模拟一致性和宿主反馈。沉降模块的现实准确性还要用独立通量和实际采样窗口检验，提速则要和同一网格上的原沉降实现比较。"
+    }
+  ]
+}
