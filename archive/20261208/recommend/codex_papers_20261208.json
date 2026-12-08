@@ -1,0 +1,119 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-08",
+  "brief": "今天选读三篇，分别看浓度对沉降速度的敏感性、气溶胶代理模块如何实现物理约束，以及少量新工况数据下该更新哪些网络层。三项研究的诊断目标各不相同，分别提供了可用于化学输送模式的对照试验。",
+  "search_notes": "从导师及课题组的公开论文目录出发，查了臭氧沉降敏感性、气溶胶过程替代、气候参数校准和湍流闭合迁移，未限制发表年份。正式版和可核实预印本均纳入去重，三篇均核对正文的方法与图表。湍流论文采用期刊排版全文核对图号，另查了预印本。",
+  "search_sources": [
+    "https://www.samjsilva.com/publications",
+    "https://acp.copernicus.org/articles/19/14365/2019/",
+    "https://acp.copernicus.org/preprints/acp-2019-429/acp-2019-429.pdf",
+    "https://climate-analytics-lab.github.io/publications/",
+    "https://www.cambridge.org/core/journals/environmental-data-science/article/physicsinformed-learning-of-aerosol-microphysics/C468660D2AEE8E25DC3BF507517FF91A",
+    "https://arxiv.org/abs/2207.11786",
+    "https://geosci.uchicago.edu/people/pedram-hassanzadeh/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9991455/pdf/",
+    "https://arxiv.org/abs/2206.03198"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.5194/acp-19-14365-2019",
+      "aliases": [
+        "doi:10.5194/acp-2019-429"
+      ],
+      "title": "Importance of dry deposition parameterization choice in global simulations of surface ozone",
+      "title_zh": "干沉降方案选择怎样影响全球近地面臭氧模拟",
+      "authors": [
+        "Anthony Y. H. Wong",
+        "Jeffrey A. Geddes",
+        "Amos P. K. Tai",
+        "Sam J. Silva"
+      ],
+      "published": "2019-11-28",
+      "url": "https://acp.copernicus.org/articles/19/14365/2019/",
+      "pdf_url": "https://acp.copernicus.org/articles/19/14365/2019/acp-19-14365-2019.pdf",
+      "source": "Atmospheric Chemistry and Physics",
+      "section": "deep",
+      "topics": [
+        "surface-exchange",
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Wong 等在共同气象和地表输入下比较四套臭氧干沉降参数化，包括在两种阻力框架上更换气孔导度模型。作者把离线 Vd 的差异与 GEOS-Chem 的前向扰动结果结合，估算更换方案对近地臭氧的影响。各方案的站点表现随地表类型而变。",
+      "method": "优先看图 4，并对照第 2.3 节。图中是各方案相对于 W98 的 7 月近地臭氧浓度差的估计。作者先将 GEOS-Chem 的臭氧 Vd 提高 30%，由模拟响应求敏感系数，再用它和各方案的离线 Vd 差异做一阶近似。",
+      "result": "图 4 中部分热带雨林的臭氧浓度差估计可达约 5–8 ppbv。模式差异随季节和地区变化，涉及土壤水分、蒸汽压亏缺、叶面湿润和地表类型的表示。",
+      "limitations": "作者指出一阶近似难以充分反映非线性化学和非局地输送，还将基准 Vd 较小的网格排除在浓度估计之外。图 4 基于统一扰动得到的敏感系数，完整替换各方案后的浓度差并未由这张图直接检验。",
+      "critical_assessment": "阅读者推断。统一提高 Vd 时，本地和上风向的沉降会同时改变。以此得到的浓度响应可能混合两部分作用，直接用来选择约束本地 Vd 的站点会偏高估计局地信息量。可分别只扰动本站邻域和只扰动上风向，比较两组的站点浓度与沉降响应。",
+      "relevance": "先以原 CMAQ 为基线，对干沉降、排放和垂直混合分别做小扰动，并按站点真实窗口计算浓度与累计通量的响应。优先保留对沉降敏感且能与其他扰动响应区分的观测组合。在候选区域用正负扰动复核，或追问局部掩膜试验会怎样改变论文中的敏感区排名。",
+      "differences": "原文研究臭氧和全球模式，浓度响应是给定背景下的敏感性。多物种区域问题需要分物种核对观测支持，并用独立通量与背景扰动来检验实际可辨识程度。"
+    },
+    {
+      "id": "doi:10.1017/eds.2022.22",
+      "aliases": [
+        "arxiv:2207.11786",
+        "doi:10.48550/arxiv.2207.11786"
+      ],
+      "title": "Physics-informed learning of aerosol microphysics",
+      "title_zh": "气溶胶微物理代理中守恒与非负约束的权衡",
+      "authors": [
+        "Paula Harder",
+        "Duncan Watson-Parris",
+        "Philip Stier",
+        "Dominik Strassel",
+        "Nicolas R. Gauger",
+        "Janis Keuper"
+      ],
+      "published": "2022-11-28",
+      "url": "https://www.cambridge.org/core/journals/environmental-data-science/article/physicsinformed-learning-of-aerosol-microphysics/C468660D2AEE8E25DC3BF507517FF91A",
+      "source": "Environmental Data Science",
+      "section": "deep",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Harder 等用 ECHAM-HAM 的 M7 气溶胶微物理模块生成训练标签。网络主要预测单步倾向，研究比较了惩罚损失和推理阶段的硬约束，目标是在保留预测精度的同时控制质量残差和负值。",
+      "method": "优先看表 1。对比基础网络、非负修正和质量补全。非负修正将显式更新后会为负的状态截到零，质量补全用同一物种其余倾向的负和来确定一个分量。表中列出各变体的预测、负值和质量误差。",
+      "result": "非负修正在测试中消除了负值，质量偏差却增加。质量补全实现了质量守恒，个别其他误差略有变差。表 2 的单步批量计时相对于原 Fortran 模块，CPU 路径约快 2.8 倍，计入 CPU 与 GPU 双向传输的路径约快 64 倍。",
+      "limitations": "作者只做了离线评估和单步模块计时，指出需要用全球模式回嵌试验检验累计误差和整模提速。质量补全和非负修正是分别展示的方案，同时保证两条约束仍需验证。",
+      "critical_assessment": "阅读者推断。表 1 中两类硬约束修正的结果显示，它们的作用可能相互影响。若受约束的分量恰好在小浓度或强汇条件下频繁触边，误差可能集中到个别模态。可在这两类条件下分层统计修正幅度，并在连续积分中同步核查质量账、负值和各模态含量。",
+      "relevance": "在相同 CMAQ 时间步和 CPU 配置下，对比原方案、Vd 非负约束的代理，以及由有限体积更新统一给出浓度减量和沉降增量的代理。检查大气质量损失与地表累计增量的闭合残差、极端步的负值次数和整模耗时。若约束冲突，可追问预算补全分量在不同季节或模态下如何选取才稳健。",
+      "differences": "M7 的约束针对微物理模块内满足守恒的组分变化。干沉降会将质量从大气移到地表，检验应计入地表沉降增量，并按同一时步和化学计量统一口径。"
+    },
+    {
+      "id": "doi:10.1093/pnasnexus/pgad015",
+      "aliases": [
+        "arxiv:2206.03198",
+        "doi:10.48550/arxiv.2206.03198"
+      ],
+      "title": "Explaining the physics of transfer learning in data-driven turbulence modeling",
+      "title_zh": "二维湍流闭合的跨工况迁移应重训哪些网络层",
+      "authors": [
+        "Adam Subel",
+        "Yifei Guan",
+        "Ashesh Chattopadhyay",
+        "Pedram Hassanzadeh"
+      ],
+      "published": "2023-01-23",
+      "url": "https://academic.oup.com/pnasnexus/article/2/3/pgad015/6998042",
+      "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9991455/pdf/",
+      "source": "PNAS Nexus",
+      "section": "deep",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Subel 等把 CNN 亚网格闭合嵌入二维湍流的大涡模拟，用三组工况改变雷诺数或强迫尺度。作者逐层微调冻结其余层的网络，结合物理场与网络激活的傅里叶谱，分析哪些改动能够迁移到新流态。",
+      "method": "优先看图 2。对各个单独重训层使用相同数量的目标工况标签，上排比较离线亚网格项的相关系数，下排比较闭合回嵌后的动能谱与高分辨率参考。在第 2 个工况，末端层有相当的离线相关，较浅层微调仍给出更好的在线谱。",
+      "result": "三组工况中，浅层微调均是表现最好的选择之一。图 3 显示，在这些设定下，浅层微调能改变大尺度特征在深层的谱表示。使用目标工况完整训练集十分之一的微调数据，可使在线动能谱接近参考。",
+      "limitations": "三个对照是受控二维模拟。目标域微调使用可直接从粗粒化高分辨率模拟获得的亚网格项，数据稀缺由抽取样本模拟。卷积层和物理尺度的对应受架构及工况变化影响。",
+      "critical_assessment": "阅读者推断。图 2 的层选择对照固定了目标样本量，支持比较这套网络在本组工况的差异。若仅有月度沉降观测，窗口积分可掩盖多条路径之间的误差补偿。可用已知被扰动分支的合成观测检验微调是否恢复了正确分支，同时评估未参与校准的独立通量。",
+      "relevance": "在同一站点、月份和物种留出规则下，比较完全冻结、只校准输出尺度、只调整某一物理分支和全量微调。尽量让局部方案的可训练参数量接近，报告真实窗口的沉降误差、在线浓度漂移以及未观测物种的偏差。可追问只有窗口积分而缺少局地高频标签时，作者的谱诊断会选取哪些中间量。",
+      "differences": "文中的层是 CNN 表征层，参考标签是亚网格项。沉降模块中的气孔、叶面等路径各有过程定义。选择更新路径需有灵敏度或独立观测依据，并验证共用驱动和浓度反馈的影响。"
+    }
+  ]
+}

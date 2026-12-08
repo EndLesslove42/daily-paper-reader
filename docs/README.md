@@ -1,39 +1,39 @@
-# 日报 · 2026-12-07
+# 日报 · 2026-12-08
 
-- 生成时间：2026-12-07T11:06:51+08:00
+- 生成时间：2026-12-08T09:59:46+08:00
 - 当次推荐总数：3
 - 精读区：3
 - 速读区：0
 
 ## 今日简报
-今天选读三篇互补的研究。Silva 等将臭氧沉降模型带到另一座森林，并更换气象驱动。Gjini 等比较如何用时间统计量无梯度地校准小型网络。Yuval 与 O’Gorman 用宿主模式积分检验不同网格的离线评分。三篇分别对应跨站观测校准、低维参数反演和回嵌验证。
+今天选读三篇，分别看浓度对沉降速度的敏感性、气溶胶代理模块如何实现物理约束，以及少量新工况数据下该更新哪些网络层。三项研究的诊断目标各不相同，分别提供了可用于化学输送模式的对照试验。
 
 ## 精读区
-1. [用跨森林观测检验臭氧干沉降速度的深度学习参数化](/202612/07/codex-dca8213271e4-a-deep-learning-parameterization-for-ozone-dry-deposition-velocities) — 挑一个有独立臭氧通量且浓度配对的站点做整站留出。以原沉降方案和仅用模拟标签的网络为基线，加入观测约束后，分别用塔基气象和匹配的 WRF 气象评估同一窗口。比较累计通量偏差、配对时段的 Vd 误差和小时相关。若性能随驱动切换明显变化，可追问不同输入的站点到网格偏差是否做过逐项替换诊断。
-2. [比较集合卡尔曼反演的计算成本与收敛可靠性](/202612/07/codex-6ac814f76f63-the-ensemble-kalman-inversion-race) — 先把待校准量限制为少数机理修正系数。用真实观测的站点和采样窗口生成合成数据，在同一前向预算下比较只保留预训练模型、局部参数扫描和正则化集合反演。记录恢复的系数、留出窗口通量误差、前向次数和失败率，再加入背景过程扰动复测。可追问模拟教师在不同物理状态下系统偏离时，团队如何放宽先验并保留稳定性。
-3. [跨网格检验亚网格参数化的离线表现与回嵌稳定性](/202612/07/codex-fc7ccb9bc9df-stable-machine-learning-parameterization-of-subgrid-processes-for-climate-m) — 把候选沉降网络和原方案在同一 CMAQ 网格、时间步与 CPU 配置回嵌，对照离线 Vd 排名、累计干沉降、近地浓度漂移、物种收支及整模耗时。再在第二网格用匹配的观测支持重复，分别报告每网格重训及直接迁移。若离线和在线排序背离，可追问作者用于区分粗粒化误差和反馈误差的共同尺度诊断怎样推广至地表通量。
+1. [干沉降方案选择怎样影响全球近地面臭氧模拟](/202612/08/codex-6fc382237ad9-importance-of-dry-deposition-parameterization-choice-in-global-simulations) — 先以原 CMAQ 为基线，对干沉降、排放和垂直混合分别做小扰动，并按站点真实窗口计算浓度与累计通量的响应。优先保留对沉降敏感且能与其他扰动响应区分的观测组合。在候选区域用正负扰动复核，或追问局部掩膜试验会怎样改变论文中的敏感区排名。
+2. [气溶胶微物理代理中守恒与非负约束的权衡](/202612/08/codex-40a6b68993da-physics-informed-learning-of-aerosol-microphysics) — 在相同 CMAQ 时间步和 CPU 配置下，对比原方案、Vd 非负约束的代理，以及由有限体积更新统一给出浓度减量和沉降增量的代理。检查大气质量损失与地表累计增量的闭合残差、极端步的负值次数和整模耗时。若约束冲突，可追问预算补全分量在不同季节或模态下如何选取才稳健。
+3. [二维湍流闭合的跨工况迁移应重训哪些网络层](/202612/08/codex-c1047019d0e6-explaining-the-physics-of-transfer-learning-in-data-driven-turbulence-model) — 在同一站点、月份和物种留出规则下，比较完全冻结、只校准输出尺度、只调整某一物理分支和全量微调。尽量让局部方案的可训练参数量接近，报告真实窗口的沉降误差、在线浓度漂移以及未观测物种的偏差。可追问只有窗口积分而缺少局地高频标签时，作者的谱诊断会选取哪些中间量。
 
 ## 速读区
 - 本次无合适推荐。
 
 ## 检索记录
-从目标课题组的公开发表目录和作者名单检索，覆盖臭氧沉降、集合反演、亚网格参数化和粒子分辨气溶胶，未设发表年份窗口。逐篇核对已推台账及预印本和正式版。入选论文均查阅正文的方法、结果和图表。针对气象驱动替换、真实观测窗口和跨网格回嵌分别记录可复现实验。
+从导师及课题组的公开论文目录出发，查了臭氧沉降敏感性、气溶胶过程替代、气候参数校准和湍流闭合迁移，未限制发表年份。正式版和可核实预印本均纳入去重，三篇均核对正文的方法与图表。湍流论文采用期刊排版全文核对图号，另查了预印本。
 
 - [检索来源 1](https://www.samjsilva.com/publications)
-- [检索来源 2](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018GL081049)
-- [检索来源 3](https://climate-dynamics.org/group-publications/)
-- [检索来源 4](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025MS005629)
-- [检索来源 5](https://arxiv.org/abs/2511.15853)
-- [检索来源 6](https://pog.mit.edu/publications.html)
-- [检索来源 7](https://pog.mit.edu/src/yuval_machine_learning_climate_2020.pdf)
-- [检索来源 8](https://arxiv.org/abs/2001.03151)
-- [检索来源 9](https://nriemer.web.illinois.edu/pubs.html)
-- [检索来源 10](https://arxiv.org/abs/2611.36744)
+- [检索来源 2](https://acp.copernicus.org/articles/19/14365/2019/)
+- [检索来源 3](https://acp.copernicus.org/preprints/acp-2019-429/acp-2019-429.pdf)
+- [检索来源 4](https://climate-analytics-lab.github.io/publications/)
+- [检索来源 5](https://www.cambridge.org/core/journals/environmental-data-science/article/physicsinformed-learning-of-aerosol-microphysics/C468660D2AEE8E25DC3BF507517FF91A)
+- [检索来源 6](https://arxiv.org/abs/2207.11786)
+- [检索来源 7](https://geosci.uchicago.edu/people/pedram-hassanzadeh/)
+- [检索来源 8](https://pmc.ncbi.nlm.nih.gov/articles/PMC9991455/pdf/)
+- [检索来源 9](https://arxiv.org/abs/2206.03198)
 
 ---
 
 ## 历史日报
 
+- [2026-12-07](/202612/07/README)
 - [2026-12-06](/202612/06/README)
 - [2026-12-05](/202612/05/README)
 - [2026-12-04](/202612/04/README)
@@ -93,4 +93,3 @@
 - [2026-09-12](/202609/12/README)
 - [2026-09-11](/202609/11/README)
 - [2026-09-10](/202609/10/README)
-- [2026-09-09](/202609/09/README)
