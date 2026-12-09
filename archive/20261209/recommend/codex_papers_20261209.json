@@ -1,0 +1,135 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-09",
+  "brief": "三篇选读对应三个实验问题。Talvinen 等用气团降水历史解释站点颗粒物的季节差异，Grundner 等检验离线学到的公式回嵌后如何校准，Yao 等检验保留粒径和总质量时仍会丢失哪些颗粒信息。",
+  "search_notes": "从目标导师和课题组的公开论文目录检索气溶胶湿清除、参数化校准、颗粒物表征和跨条件验证，未限制发表年份。三篇均核对正文和图表，并按 DOI 及已核实的预印本身份与历史台账去重。云量论文以期刊正式排版全文核对图号。",
+  "search_sources": [
+    "https://climate-analytics-lab.github.io/publications/",
+    "https://acp.copernicus.org/articles/25/14449/2025/acp-25-14449-2025.html",
+    "https://egusphere.copernicus.org/preprints/2025/egusphere-2025-721/egusphere-2025-721.pdf",
+    "https://www.ellis-jena.ai/publications/",
+    "https://elib.dlr.de/220024/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705993/pdf/",
+    "https://arxiv.org/abs/2505.04358",
+    "https://nriemer.web.illinois.edu/pubs.html",
+    "https://acp.copernicus.org/articles/22/9265/2022/index.html",
+    "https://acp.copernicus.org/preprints/acp-2022-131/acp-2022-131.pdf"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.5194/acp-25-14449-2025",
+      "aliases": [
+        "doi:10.5194/egusphere-2025-721"
+      ],
+      "title": "Towards an improved understanding of the impact of clouds and precipitation on the representation of aerosols over the Boreal Forest in GCMs",
+      "title_zh": "沿气团轨迹检验云和降水如何影响北方森林气溶胶",
+      "authors": [
+        "Sini Talvinen",
+        "Paul Kim",
+        "Emanuele Tovazzi",
+        "Eemeli Holopainen",
+        "Roxana Cremer",
+        "Thomas Kühn",
+        "Harri Kokkola",
+        "Zak Kipling",
+        "David Neubauer",
+        "João C. Teixeira",
+        "Alistair Sellar",
+        "Duncan Watson-Parris",
+        "Yang Yang",
+        "Jialei Zhu",
+        "Srinath Krishnan",
+        "Annele Virtanen",
+        "Daniel G. Partridge"
+      ],
+      "published": "2025-11-03",
+      "url": "https://acp.copernicus.org/articles/25/14449/2025/",
+      "pdf_url": "https://acp.copernicus.org/articles/25/14449/2025/acp-25-14449-2025.pdf",
+      "source": "Atmospheric Chemistry and Physics",
+      "section": "deep",
+      "topics": [
+        "deposition-constraints",
+        "surface-exchange",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Talvinen 等将芬兰 SMEAR II 站的粒径谱和组分浓度与后向轨迹匹配，比较 UKESM1 和 ECHAM-SALSA 如何表示气团到站前的湿清除和云内处理，诊断同样的降水条件为何可能对应不同的颗粒浓度。",
+      "method": "优先看图 4。按气团到站前 96 小时沿途的累计层状地面降水分箱，绘制冬夏到站粒子质量和数浓度，并将各自的零降水中位值作为归一化基准。图中同时给出每箱轨迹数，便于识别尾部样本不足。",
+      "result": "观测和两套模式中，归一化颗粒质量均随累计降水减少，在约 10 毫米后趋缓。数浓度方面，观测和 ECHAM-SALSA 的冬季下降比夏季明显，UKESM1 没有重现同样的季节对比。作者结合尺寸分布、上升速度和活化比例讨论可能原因。",
+      "limitations": "地面降水是气团实际降水暴露的代理。附录 A 用 UKESM1 的三维液态降水作过对照，ECHAM-SALSA 缺少对应诊断。站点浓度随降水的条件曲线同时受到气团来源、输送、新粒子生成和云内化学影响。",
+      "critical_assessment": "阅读者推断。图 4 把非零降水组与零降水组作比，但两组的来源和降水前粒径谱可能不同。若直接用该曲线校准湿清除，参数可能吸收源区和气象差异。可按来向、轨迹高度和季节匹配样本，比较归一化之前之后的斜率，辅以模式内湿去除分项和独立湿沉降量核验。",
+      "relevance": "对有同步降水的站点，先以原 CMAQ 为基线。只在诊断中加入气团累计降水暴露，把它与本站降水分组所得的浓度响应并列，再比较原方案及调整湿清除系数后的窗口累计湿沉降和降水化学误差。可追问在哪些来向或高度分类下，图 4 结果最依赖三维降水资料。",
+      "differences": "论文用长时间序列的到站浓度和粒径谱诊断湿处理。稀疏月度观测适合保留原采样窗口，并让各模拟时间步的气团暴露进入同一窗口统计。年或月观测本身无法提供降水分箱后的高频去除量。"
+    },
+    {
+      "id": "doi:10.1038/s41598-025-29155-3",
+      "aliases": [
+        "arxiv:2505.04358",
+        "doi:10.48550/arxiv.2505.04358"
+      ],
+      "title": "Reduced cloud cover errors in a hybrid AI-climate model through equation discovery and automatic tuning",
+      "title_zh": "从符号回归到回嵌校准的 ICON 云量参数化",
+      "authors": [
+        "Arthur Grundner",
+        "Tom Beucler",
+        "Julien Savre",
+        "Axel Lauer",
+        "Manuel Schlund",
+        "Veronika Eyring"
+      ],
+      "published": "2025-12-13",
+      "url": "https://www.nature.com/articles/s41598-025-29155-3",
+      "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705993/pdf/",
+      "source": "Scientific Reports",
+      "section": "deep",
+      "topics": [
+        "deposition-surrogates",
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Grundner 等把此前从高分辨率模拟学得的显式云量方程接回 ICON-A，用观测统计量和无梯度优化校准云量、微物理等过程的 24 个参数，再做长期模式积分。自动调参的原 ICON-A 是论文的对照之一。",
+      "method": "优先看图 2。取调参前、短积分调参后、所有阶段结束后的三套参数，各自完成 20 年积分，比较大气顶云辐射效应和净辐射。调参按 2、7、30、365 天四级延长模拟，短积分阶段放宽观测统计目标的范围。",
+      "result": "短积分调参已经改善部分辐射量，完整流程进一步改善大气顶净辐射。图 3 的云量空间 RMSE 从自动调参原版的 11.66% 降至混合版的 9.87%。作者还做了固定参数下的 +4 K 海表温度响应试验。",
+      "limitations": "校准目标主要是全球统计量，观测来自多个产品。论文共同调整了替代的云量方程和宿主模式的其他参数，因此比较支持混合配置层面的改进，单个过程系数的可辨识性仍需专门试验。",
+      "critical_assessment": "阅读者推断。由图 2 和参数表可见，短窗和长窗改善发生在多个模块同时校准的条件下，若不同参数对目标量有接近的作用，长窗拟合也可能保留代偿。可固定宿主做一次同预算的模块单独校准，并在留出的区域和观测类别检查哪项增益依赖联合调整。",
+      "relevance": "对少数沉降系数先用短前向运行排除不稳定或收支异常的取值，然后用完整观测窗口校准。比较未校准的代理、只校准沉降和允许少数背景参数变化三组，在同一预算下报告独立站点的累计通量、浓度偏差与前向成本。可追问团队在延长窗口前如何筛除短窗得分好、长窗表现差的候选。",
+      "differences": "ICON-A 的目标包括云量和辐射气候统计。沉降的短运行可用来做稳定性筛查，月累计观测的损失仍需完整按实际时间窗计算，量纲和误差结构也需按观测来源处理。"
+    },
+    {
+      "id": "doi:10.5194/acp-22-9265-2022",
+      "aliases": [
+        "doi:10.5194/acp-2022-131"
+      ],
+      "title": "Quantifying the effects of mixing state on aerosol optical properties",
+      "title_zh": "保持粒径和总质量后，混合态简化仍会改变哪些光学量",
+      "authors": [
+        "Yu Yao",
+        "Jeffrey H. Curtis",
+        "Joseph Ching",
+        "Zhonghua Zheng",
+        "Nicole Riemer"
+      ],
+      "published": "2022-07-19",
+      "url": "https://acp.copernicus.org/articles/22/9265/2022/",
+      "pdf_url": "https://acp.copernicus.org/articles/22/9265/2022/acp-22-9265-2022.pdf",
+      "source": "Atmospheric Chemistry and Physics",
+      "section": "deep",
+      "topics": [
+        "deposition-surrogates",
+        "deposition-constraints"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Yao 等用 PartMC-MOSAIC 生成的 1800 个颗粒群体做配对实验。在保留粒径、粒子数和各组分总量的条件下，将粒径箱内的组成平均化，用同样的光学计算量化由表示简化带来的误差。",
+      "method": "优先看图 2。它展示了同一粒径箱中原先分散的黑碳质量分数在平均化后变成共同值，包覆折射率也随之变化。再用第 3 节的配对结果看这种信息损失如何传到吸收和散射。",
+      "result": "简化通常高估吸收、低估散射。从干态到文中两种湿度设置，单次散射反照率的中位相对误差绝对值不到 1%，极端个例约低估 22%。同一个总体混合态指数仍对应一段显著不同的光学误差。",
+      "limitations": "作者采用球形核壳颗粒的 Mie 计算，主要代表含黑碳的积聚模态场景。研究测量的是模拟表征对光学量的影响，粒形假设及场景范围限制了结论外推。",
+      "critical_assessment": "阅读者推断。固定总体混合态指标后误差仍有散布，说明用于光学的单个压缩量可能遗漏重要分布信息。对沉降也可能存在类似问题，但需要按通量的物理核重新检验。可保持模式平均粒径和组分质量，改变箱内粒径与吸湿性的相关结构，检查同一输入摘要对应的通量范围。",
+      "relevance": "针对颗粒物的局地过程测试，以细粒径分箱积分作参考，对比现有粗模态输入与仅多保留一个可得的粒径分布统计量。交叉改变湿度和粒径分布，报告各模态、各组分有效 Vd 及累计通量误差。可追问原作者用配对群体构造对照时，如何选择最有信息量的额外粒径或组分统计量。",
+      "differences": "论文的诊断量是光学吸收、散射与反照率。可迁移的是固定总体量后只改内部组成的配对对照。沉降应从粒径相关的过程公式和对应观测出发验证，光学上的误差量级不能外推为沉降误差。"
+    }
+  ]
+}

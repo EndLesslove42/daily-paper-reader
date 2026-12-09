@@ -1,38 +1,40 @@
-# 日报 · 2026-12-08
+# 日报 · 2026-12-09
 
-- 生成时间：2026-12-08T09:59:46+08:00
+- 生成时间：2026-12-09T09:57:14+08:00
 - 当次推荐总数：3
 - 精读区：3
 - 速读区：0
 
 ## 今日简报
-今天选读三篇，分别看浓度对沉降速度的敏感性、气溶胶代理模块如何实现物理约束，以及少量新工况数据下该更新哪些网络层。三项研究的诊断目标各不相同，分别提供了可用于化学输送模式的对照试验。
+三篇选读对应三个实验问题。Talvinen 等用气团降水历史解释站点颗粒物的季节差异，Grundner 等检验离线学到的公式回嵌后如何校准，Yao 等检验保留粒径和总质量时仍会丢失哪些颗粒信息。
 
 ## 精读区
-1. [干沉降方案选择怎样影响全球近地面臭氧模拟](/202612/08/codex-6fc382237ad9-importance-of-dry-deposition-parameterization-choice-in-global-simulations) — 先以原 CMAQ 为基线，对干沉降、排放和垂直混合分别做小扰动，并按站点真实窗口计算浓度与累计通量的响应。优先保留对沉降敏感且能与其他扰动响应区分的观测组合。在候选区域用正负扰动复核，或追问局部掩膜试验会怎样改变论文中的敏感区排名。
-2. [气溶胶微物理代理中守恒与非负约束的权衡](/202612/08/codex-40a6b68993da-physics-informed-learning-of-aerosol-microphysics) — 在相同 CMAQ 时间步和 CPU 配置下，对比原方案、Vd 非负约束的代理，以及由有限体积更新统一给出浓度减量和沉降增量的代理。检查大气质量损失与地表累计增量的闭合残差、极端步的负值次数和整模耗时。若约束冲突，可追问预算补全分量在不同季节或模态下如何选取才稳健。
-3. [二维湍流闭合的跨工况迁移应重训哪些网络层](/202612/08/codex-c1047019d0e6-explaining-the-physics-of-transfer-learning-in-data-driven-turbulence-model) — 在同一站点、月份和物种留出规则下，比较完全冻结、只校准输出尺度、只调整某一物理分支和全量微调。尽量让局部方案的可训练参数量接近，报告真实窗口的沉降误差、在线浓度漂移以及未观测物种的偏差。可追问只有窗口积分而缺少局地高频标签时，作者的谱诊断会选取哪些中间量。
+1. [沿气团轨迹检验云和降水如何影响北方森林气溶胶](/202612/09/codex-63cc3ed0ca37-towards-an-improved-understanding-of-the-impact-of-clouds-and-precipitation) — 对有同步降水的站点，先以原 CMAQ 为基线。只在诊断中加入气团累计降水暴露，把它与本站降水分组所得的浓度响应并列，再比较原方案及调整湿清除系数后的窗口累计湿沉降和降水化学误差。可追问在哪些来向或高度分类下，图 4 结果最依赖三维降水资料。
+2. [从符号回归到回嵌校准的 ICON 云量参数化](/202612/09/codex-71156a858352-reduced-cloud-cover-errors-in-a-hybrid-ai-climate-model-through-equation-di) — 对少数沉降系数先用短前向运行排除不稳定或收支异常的取值，然后用完整观测窗口校准。比较未校准的代理、只校准沉降和允许少数背景参数变化三组，在同一预算下报告独立站点的累计通量、浓度偏差与前向成本。可追问团队在延长窗口前如何筛除短窗得分好、长窗表现差的候选。
+3. [保持粒径和总质量后，混合态简化仍会改变哪些光学量](/202612/09/codex-69858de51eba-quantifying-the-effects-of-mixing-state-on-aerosol-optical-properties) — 针对颗粒物的局地过程测试，以细粒径分箱积分作参考，对比现有粗模态输入与仅多保留一个可得的粒径分布统计量。交叉改变湿度和粒径分布，报告各模态、各组分有效 Vd 及累计通量误差。可追问原作者用配对群体构造对照时，如何选择最有信息量的额外粒径或组分统计量。
 
 ## 速读区
 - 本次无合适推荐。
 
 ## 检索记录
-从导师及课题组的公开论文目录出发，查了臭氧沉降敏感性、气溶胶过程替代、气候参数校准和湍流闭合迁移，未限制发表年份。正式版和可核实预印本均纳入去重，三篇均核对正文的方法与图表。湍流论文采用期刊排版全文核对图号，另查了预印本。
+从目标导师和课题组的公开论文目录检索气溶胶湿清除、参数化校准、颗粒物表征和跨条件验证，未限制发表年份。三篇均核对正文和图表，并按 DOI 及已核实的预印本身份与历史台账去重。云量论文以期刊正式排版全文核对图号。
 
-- [检索来源 1](https://www.samjsilva.com/publications)
-- [检索来源 2](https://acp.copernicus.org/articles/19/14365/2019/)
-- [检索来源 3](https://acp.copernicus.org/preprints/acp-2019-429/acp-2019-429.pdf)
-- [检索来源 4](https://climate-analytics-lab.github.io/publications/)
-- [检索来源 5](https://www.cambridge.org/core/journals/environmental-data-science/article/physicsinformed-learning-of-aerosol-microphysics/C468660D2AEE8E25DC3BF507517FF91A)
-- [检索来源 6](https://arxiv.org/abs/2207.11786)
-- [检索来源 7](https://geosci.uchicago.edu/people/pedram-hassanzadeh/)
-- [检索来源 8](https://pmc.ncbi.nlm.nih.gov/articles/PMC9991455/pdf/)
-- [检索来源 9](https://arxiv.org/abs/2206.03198)
+- [检索来源 1](https://climate-analytics-lab.github.io/publications/)
+- [检索来源 2](https://acp.copernicus.org/articles/25/14449/2025/acp-25-14449-2025.html)
+- [检索来源 3](https://egusphere.copernicus.org/preprints/2025/egusphere-2025-721/egusphere-2025-721.pdf)
+- [检索来源 4](https://www.ellis-jena.ai/publications/)
+- [检索来源 5](https://elib.dlr.de/220024/)
+- [检索来源 6](https://pmc.ncbi.nlm.nih.gov/articles/PMC12705993/pdf/)
+- [检索来源 7](https://arxiv.org/abs/2505.04358)
+- [检索来源 8](https://nriemer.web.illinois.edu/pubs.html)
+- [检索来源 9](https://acp.copernicus.org/articles/22/9265/2022/index.html)
+- [检索来源 10](https://acp.copernicus.org/preprints/acp-2022-131/acp-2022-131.pdf)
 
 ---
 
 ## 历史日报
 
+- [2026-12-08](/202612/08/README)
 - [2026-12-07](/202612/07/README)
 - [2026-12-06](/202612/06/README)
 - [2026-12-05](/202612/05/README)
@@ -92,4 +94,3 @@
 - [2026-09-13](/202609/13/README)
 - [2026-09-12](/202609/12/README)
 - [2026-09-11](/202609/11/README)
-- [2026-09-10](/202609/10/README)
