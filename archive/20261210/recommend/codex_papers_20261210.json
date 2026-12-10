@@ -1,0 +1,115 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-10",
+  "brief": "今天的三篇都包含能帮助归因的对照。Boys 等分项替换干沉降阻力并核对通量，Wang 等比较过程标签和总状态监督，Hasan 等在相同观测强迫下比较两个动力核心的能量收支。",
+  "search_notes": "从目标导师和团队的公开发表目录出发，检索气相干沉降分支、多组分气溶胶过程建模、在线闭合校准及数值扩散，未限定年份。核对三篇正式全文、作者归属及已知预印本别名，按历史台账去重。",
+  "search_sources": [
+    "https://profiles.wustl.edu/en/publications/evaluation-of-and-updates-to-the-oxidized-reactive-nitrogen-gaseo/",
+    "https://acp.copernicus.org/articles/25/17553/2025/",
+    "https://egusphere.copernicus.org/preprints/2024/egusphere-2024-2994/",
+    "https://nriemer.web.illinois.edu/pubs.html",
+    "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022MS003252",
+    "https://orcid.org/0000-0002-1447-2127",
+    "https://gfd.umbc.edu/publications/",
+    "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021MS002897",
+    "https://orcid.org/0000-0003-3071-0487"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.5194/acp-25-17553-2025",
+      "aliases": [
+        "doi:10.5194/egusphere-2024-2994"
+      ],
+      "title": "Evaluation of and updates to the oxidized reactive nitrogen gaseous dry-deposition parameterization from the GEOS-Chem model, including a pathway for ground surface NO2 hydrolysis",
+      "title_zh": "用通量观测分项检验气相活性氮干沉降与地表二氧化氮水解",
+      "authors": [
+        "Brian L. Boys",
+        "Randall V. Martin",
+        "Trevor C. VandenBoer"
+      ],
+      "published": "2025-12-04",
+      "url": "https://acp.copernicus.org/articles/25/17553/2025/",
+      "pdf_url": "https://acp.copernicus.org/articles/25/17553/2025/acp-25-17553-2025.pdf",
+      "source": "Atmospheric Chemistry and Physics",
+      "section": "deep",
+      "topics": [
+        "surface-exchange",
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Boys 等把 GEOS-Chem 干沉降代码拆出做单点对照，依次调整观测高度、扩散率和地表阻力，评估 HNO₃、NO₂ 及氧化态活性氮总量 NOᵧ 的沉降。作者用 Harvard Forest 的涡度相关通量检验夜间非气孔吸收，并考虑土壤 NO 排放和冠层内化学。",
+      "method": "优先看图 6 和表 2。图 6 对照三个方案的 NOᵧ 日变化和模型分物种贡献。作者按各物种浓度分数加权汇总模拟 Vd，将其与经过土壤 NO 等项校正的观测推断值比较。",
+      "result": "修改分子扩散率使估算的夜间总 NOᵧ Vd 降低约 28%，引入 NO₂ 地表非均相水解使其增加约 25%。完整更新仍有约 19% 的夜间低偏差。总 Vd 的小变化掩盖了两个改动造成的较大相反响应。",
+      "limitations": "这是单点模块诊断。总 NOᵧ 与分物种浓度等量只有 19 个完全同步的小时样本，缺失组分用日变化气候态比例填补。图 6 的分物种贡献含参数化 Vd，直接观测证据来自涡度相关通量，HONO 再释放也存在不确定性。",
+      "critical_assessment": "阅读者推断。NOᵧ 的组分比例既进入模型汇总权重，又有部分由日变化气候态填补，因此总误差可能对填补假设敏感。可在完整配对小时和填补样本上分开比较误差；再扰动浓度比例与土壤 NO 校正，检查水解和扩散率调整的相对效应是否稳定。",
+      "relevance": "用相同的气象、浓度和采样窗口做基线、只更新扩散率、只更新表面路径和两者同时更新四组。看独立 NO₂ 和 NOᵧ 通量的窗口偏差、组分贡献及夜间响应；回嵌时另看 HONO、NO₂ 浓度和氮收支。可追问同时测得的组分浓度有限时，哪些观测最能区分水解增汇和扩散率修正。",
+      "differences": "论文的高频通量可支持日夜过程对照。只有月累计质量时，先在匹配物种与空间支持下逐步积分通量，再用独立的组分或短窗口通量验证过程分解。"
+    },
+    {
+      "id": "doi:10.1029/2022ms003252",
+      "aliases": [
+        "doi:10.1002/essoar.10511655.1"
+      ],
+      "title": "Learning Coagulation Processes With Combinatorial Neural Networks",
+      "title_zh": "让粒径对共享同一网络，比较过程标签和状态监督的凝并建模",
+      "authors": [
+        "Justin L. Wang",
+        "Jeffrey H. Curtis",
+        "Nicole Riemer",
+        "Matthew West"
+      ],
+      "published": "2022-11-29",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022MS003252",
+      "source": "Journal of Advances in Modeling Earth Systems",
+      "section": "deep",
+      "topics": [
+        "deposition-surrogates",
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Wang 等用粒子分辨的 PartMC 合成数据学习凝并。所有粒径箱对共用同一个核函数网络，输入描述粒径对及环境条件，物理更新负责把这些相互作用汇总到各箱。作者分别用分箱凝并事件和只有粒径谱状态的两种标签训练。",
+      "method": "优先看图 6。上图是训练中的单步状态误差，下图是凝并核误差。状态监督和过程监督优化的量不同，图中能看到状态拟合好、过程核仍有差异。可结合图 4 看差异怎样传到多步推演。",
+      "result": "两种组合网络的多步状态误差都低于全连接和 LSTM 基线，并与传统分箱模型有竞争力。仅用状态训练也能近似凝并核。第 3.3 节同时指出，图 4 的两种组合网络使用了不同的前向更新实现。",
+      "limitations": "这是合成环境中的凝并概念验证。状态监督有高频分箱谱，多个粒径对的相互作用仍可能产生相似的总变化。论文的 GPU 计时是批量网络对照，整套宿主模式的运行成本与耦合表现仍待检验。",
+      "critical_assessment": "阅读者推断。两种训练方式的多步排名同时受标签和求解更新影响，不能从图 4 单独认定哪种监督更有效。可把两套学到的核放进同一个更新器，用相同时间步和初值复测，并把状态误差和核误差分开画。",
+      "relevance": "用合成真值做三组同算子试验。分别比较只用分路径教师标签、只用按观测窗口累计的总干沉降、以及两者联合；每组都用同一前向物理更新和相近的可训练参数量。看留出窗口误差、已知路径的恢复误差和未观测物种的偏差。可追问同一个共享核遇到训练区间外的粒径或粒径对时，该怎样专门做留出。",
+      "differences": "凝并由粒径对的相互作用决定，并满足粒子总体积的收支约束。沉降的共享函数应依据同类物种与真实物理路径设计，重建的过程贡献需要用独立观测或合成真值核验。"
+    },
+    {
+      "id": "doi:10.1029/2021ms002897",
+      "aliases": [
+        "doi:10.1002/essoar.10508977.1",
+        "doi:10.1002/essoar.10509169.1"
+      ],
+      "title": "The Effects of Numerical Dissipation on Hurricane Rapid Intensification With Observational Heating",
+      "title_zh": "用同一观测加热强迫检验数值耗散对飓风增强的影响",
+      "authors": [
+        "M. B. Hasan",
+        "S. R. Guimond",
+        "M. L. Yu",
+        "S. Reddy",
+        "F. X. Giraldo"
+      ],
+      "published": "2022-08-07",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021MS002897",
+      "source": "Journal of Advances in Modeling Earth Systems",
+      "section": "deep",
+      "topics": [
+        "source-sink-coupling"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Hasan 等用机载多普勒雷达反演的潜热加热强迫驱动理想化涡旋，在相近设置下比较 WRF 和 NUMA 两种动力核心。研究检查不同数值离散怎样影响隐式耗散、涡旋动能和增强速度。",
+      "method": "优先看图 11。图中按时间比较两套模式眼墙低层的平均动能收支倾向，包括压强梯度项和输送项。压强梯度项是两个动力核心之间的主要差异来源。",
+      "result": "对照中 WRF 的时间积分平均动能比 NUMA 低约 20%。降低 WRF 的显式涡扩散率能让强度的时间曲线更接近 NUMA，收支诊断则把主要差异指向压强梯度项。两类证据合起来展示了参数补偿的可能。",
+      "limitations": "试验采用受控涡旋与一次观测推断的加热演变，真实热力反馈和更复杂的边界条件由理想化设置简化了。雷达资料用于构造共同强迫，NUMA 提供模式对照，单个敏感性结果的外推范围有限。",
+      "critical_assessment": "阅读者推断。显式扩散改变能缩小强度差，但图 11 显示两套模式的主要差异出现在另一个收支项。若只校准一个综合指标，物理参数可能承担数值偏差。可以对相同强迫分别扰动离散设置和物理系数，检查是否在相似指标下产生不同的收支轨迹。",
+      "relevance": "在同一初始条件和外部强迫下，先比较两档可用的 CMAQ 数值时间步设置，分别跑原沉降和替代沉降。跟踪窗口累计沉降、近地浓度、垂直混合与化学输送的分项变化；若校准收益随步长改动而明显漂移，补做同一轨迹上的单模块重放。可追问作者在统一网格后如何估计动能收支残差，避免把诊断离散误差误归到动力核心。",
+      "differences": "论文诊断的是动力模式动能收支。区域化学输送模式应按物种建立质量收支，把沉降增量、跨边界输送和化学转化计入相同时间窗，再判断回嵌偏差来自哪个环节。"
+    }
+  ]
+}

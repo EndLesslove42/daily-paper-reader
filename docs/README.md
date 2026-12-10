@@ -1,39 +1,39 @@
-# 日报 · 2026-12-09
+# 日报 · 2026-12-10
 
-- 生成时间：2026-12-09T09:57:14+08:00
+- 生成时间：2026-12-10T09:04:12+08:00
 - 当次推荐总数：3
 - 精读区：3
 - 速读区：0
 
 ## 今日简报
-三篇选读对应三个实验问题。Talvinen 等用气团降水历史解释站点颗粒物的季节差异，Grundner 等检验离线学到的公式回嵌后如何校准，Yao 等检验保留粒径和总质量时仍会丢失哪些颗粒信息。
+今天的三篇都包含能帮助归因的对照。Boys 等分项替换干沉降阻力并核对通量，Wang 等比较过程标签和总状态监督，Hasan 等在相同观测强迫下比较两个动力核心的能量收支。
 
 ## 精读区
-1. [沿气团轨迹检验云和降水如何影响北方森林气溶胶](/202612/09/codex-63cc3ed0ca37-towards-an-improved-understanding-of-the-impact-of-clouds-and-precipitation) — 对有同步降水的站点，先以原 CMAQ 为基线。只在诊断中加入气团累计降水暴露，把它与本站降水分组所得的浓度响应并列，再比较原方案及调整湿清除系数后的窗口累计湿沉降和降水化学误差。可追问在哪些来向或高度分类下，图 4 结果最依赖三维降水资料。
-2. [从符号回归到回嵌校准的 ICON 云量参数化](/202612/09/codex-71156a858352-reduced-cloud-cover-errors-in-a-hybrid-ai-climate-model-through-equation-di) — 对少数沉降系数先用短前向运行排除不稳定或收支异常的取值，然后用完整观测窗口校准。比较未校准的代理、只校准沉降和允许少数背景参数变化三组，在同一预算下报告独立站点的累计通量、浓度偏差与前向成本。可追问团队在延长窗口前如何筛除短窗得分好、长窗表现差的候选。
-3. [保持粒径和总质量后，混合态简化仍会改变哪些光学量](/202612/09/codex-69858de51eba-quantifying-the-effects-of-mixing-state-on-aerosol-optical-properties) — 针对颗粒物的局地过程测试，以细粒径分箱积分作参考，对比现有粗模态输入与仅多保留一个可得的粒径分布统计量。交叉改变湿度和粒径分布，报告各模态、各组分有效 Vd 及累计通量误差。可追问原作者用配对群体构造对照时，如何选择最有信息量的额外粒径或组分统计量。
+1. [用通量观测分项检验气相活性氮干沉降与地表二氧化氮水解](/202612/10/codex-48ea7f9e0e89-evaluation-of-and-updates-to-the-oxidized-reactive-nitrogen-gaseous-dry-dep) — 用相同的气象、浓度和采样窗口做基线、只更新扩散率、只更新表面路径和两者同时更新四组。看独立 NO₂ 和 NOᵧ 通量的窗口偏差、组分贡献及夜间响应；回嵌时另看 HONO、NO₂ 浓度和氮收支。可追问同时测得的组分浓度有限时，哪些观测最能区分水解增汇和扩散率修正。
+2. [让粒径对共享同一网络，比较过程标签和状态监督的凝并建模](/202612/10/codex-bc2fb9e883f0-learning-coagulation-processes-with-combinatorial-neural-networks) — 用合成真值做三组同算子试验。分别比较只用分路径教师标签、只用按观测窗口累计的总干沉降、以及两者联合；每组都用同一前向物理更新和相近的可训练参数量。看留出窗口误差、已知路径的恢复误差和未观测物种的偏差。可追问同一个共享核遇到训练区间外的粒径或粒径对时，该怎样专门做留出。
+3. [用同一观测加热强迫检验数值耗散对飓风增强的影响](/202612/10/codex-e677f7fc3c5a-the-effects-of-numerical-dissipation-on-hurricane-rapid-intensification-wit) — 在同一初始条件和外部强迫下，先比较两档可用的 CMAQ 数值时间步设置，分别跑原沉降和替代沉降。跟踪窗口累计沉降、近地浓度、垂直混合与化学输送的分项变化；若校准收益随步长改动而明显漂移，补做同一轨迹上的单模块重放。可追问作者在统一网格后如何估计动能收支残差，避免把诊断离散误差误归到动力核心。
 
 ## 速读区
 - 本次无合适推荐。
 
 ## 检索记录
-从目标导师和课题组的公开论文目录检索气溶胶湿清除、参数化校准、颗粒物表征和跨条件验证，未限制发表年份。三篇均核对正文和图表，并按 DOI 及已核实的预印本身份与历史台账去重。云量论文以期刊正式排版全文核对图号。
+从目标导师和团队的公开发表目录出发，检索气相干沉降分支、多组分气溶胶过程建模、在线闭合校准及数值扩散，未限定年份。核对三篇正式全文、作者归属及已知预印本别名，按历史台账去重。
 
-- [检索来源 1](https://climate-analytics-lab.github.io/publications/)
-- [检索来源 2](https://acp.copernicus.org/articles/25/14449/2025/acp-25-14449-2025.html)
-- [检索来源 3](https://egusphere.copernicus.org/preprints/2025/egusphere-2025-721/egusphere-2025-721.pdf)
-- [检索来源 4](https://www.ellis-jena.ai/publications/)
-- [检索来源 5](https://elib.dlr.de/220024/)
-- [检索来源 6](https://pmc.ncbi.nlm.nih.gov/articles/PMC12705993/pdf/)
-- [检索来源 7](https://arxiv.org/abs/2505.04358)
-- [检索来源 8](https://nriemer.web.illinois.edu/pubs.html)
-- [检索来源 9](https://acp.copernicus.org/articles/22/9265/2022/index.html)
-- [检索来源 10](https://acp.copernicus.org/preprints/acp-2022-131/acp-2022-131.pdf)
+- [检索来源 1](https://profiles.wustl.edu/en/publications/evaluation-of-and-updates-to-the-oxidized-reactive-nitrogen-gaseo/)
+- [检索来源 2](https://acp.copernicus.org/articles/25/17553/2025/)
+- [检索来源 3](https://egusphere.copernicus.org/preprints/2024/egusphere-2024-2994/)
+- [检索来源 4](https://nriemer.web.illinois.edu/pubs.html)
+- [检索来源 5](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022MS003252)
+- [检索来源 6](https://orcid.org/0000-0002-1447-2127)
+- [检索来源 7](https://gfd.umbc.edu/publications/)
+- [检索来源 8](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021MS002897)
+- [检索来源 9](https://orcid.org/0000-0003-3071-0487)
 
 ---
 
 ## 历史日报
 
+- [2026-12-09](/202612/09/README)
 - [2026-12-08](/202612/08/README)
 - [2026-12-07](/202612/07/README)
 - [2026-12-06](/202612/06/README)
@@ -93,4 +93,3 @@
 - [2026-09-14](/202609/14/README)
 - [2026-09-13](/202609/13/README)
 - [2026-09-12](/202609/12/README)
-- [2026-09-11](/202609/11/README)
