@@ -1,0 +1,114 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-11",
+  "brief": "三篇论文分别给出约束源项、学习闭合和跨尺度检验的例子。卫星 NO₂ 可先约束排放，再用站点湿沉降做独立评估。单柱试验用时间平均廓线校准嵌入的卷入闭合。化学场降尺度把粗细网格均值的一致性直接写进输出层。",
+  "search_notes": "从导师及团队的公开发表目录检索卫星反演、湿沉降独立评价、单柱模式在线反演和化学场降尺度，未限制年份。核对研究正文、图表及可确认的预印本，与历史台账去重。三篇分别评估模式链条、单柱耦合和离线重构，证据范围在各篇详述。",
+  "search_sources": [
+    "https://climate-dynamics.org/group-publications/",
+    "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024MS004485",
+    "https://clima.caltech.edu/wp-content/uploads/2024/05/christopoulos_et_al_james-.pdf",
+    "https://www.samjsilva.com/publications",
+    "https://gmd.copernicus.org/articles/15/6677/2022/",
+    "https://gmd.copernicus.org/preprints/gmd-2022-76/",
+    "https://acp.copernicus.org/articles/17/10071/2017/",
+    "https://acp.copernicus.org/articles/17/10071/2017/acp-17-10071-2017.pdf",
+    "https://acp.copernicus.org/preprints/acp-2016-1100/acp-2016-1100-AR1.pdf"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.1029/2024ms004485",
+      "title": "Online Learning of Entrainment Closures in a Hybrid Machine Learning Parameterization",
+      "title_zh": "用时间平均廓线在线学习单柱模式的云卷入与卷出闭合",
+      "authors": [
+        "Costa Christopoulos",
+        "Ignacio Lopez-Gomez",
+        "Tom Beucler",
+        "Yair Cohen",
+        "Charles Kawczynski",
+        "Oliver R. A. Dunbar",
+        "Tapio Schneider"
+      ],
+      "published": "2024-11-14",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024MS004485",
+      "source": "Journal of Advances in Modeling Earth Systems",
+      "section": "deep",
+      "topics": [
+        "deposition-surrogates",
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Christopoulos 等保留单柱模式的涡扩散—质量通量框架，仅用线性或神经网络表示卷入和卷出的无量纲闭合函数。含物理参数在内的模型通过集合卡尔曼反演拟合大涡模拟的统计量，训练时闭合已参与宿主积分。",
+      "method": "优先看图 2 和第 2.4 节的校准设置。图 2 将现今气候下的校准误差和五个海温升高 4 K 的验证案例并排。校准向量包括末 12 小时的平均水分、熵、相应湍流通量廓线及液水路径，并按不同案例压缩。",
+      "result": "随着校准案例从 5 个扩展至 176 个，液态水廓线和液水路径误差明显降低。暖气候验证中的多个量也优于既有 EDMF-20。图 4 展示了学得的卷入、卷出廓线及相应环境量，属于模式推断的过程诊断。",
+      "limitations": "参考数据由大涡模拟生成。作者指出稳态大尺度强迫与指定辐射倾向限制了日变化等高频现象的学习。结果来自单柱积分，三维宿主中的长期反馈仍需单独检验。",
+      "critical_assessment": "阅读者推断。液水路径是液态水廓线的积分，两者的误差相关。保留统计量的高方差方向也可能舍去对个别参数敏感的低方差方向。可用完整统计量、去除派生量、以及按响应敏感度压缩的三组校准，比较留出案例和先验扰动下闭合参数的变化。",
+      "relevance": "选少数沉降过程系数做无梯度试验。固定相同前向预算和采样窗口，比较只用累计通量、加入独立浓度、以及进一步按协方差加权三组。用整站留出检验各物种累计偏差，再用有高频数据的站点检验日变化。可追问团队在压缩统计量时如何保留低方差但对过程参数敏感的方向。",
+      "differences": "论文有大涡模拟提供的完整空间廓线，还能直接比较通量统计。月度沉降和非共址浓度需要分别匹配空间支持和采样窗口，现有前向耦合可用于集合试验，计算成本需按区域模式实测。"
+    },
+    {
+      "id": "doi:10.5194/acp-17-10071-2017",
+      "aliases": [
+        "doi:10.5194/acp-2016-1100"
+      ],
+      "title": "Global deposition of total reactive nitrogen oxides from 1996 to 2014 constrained with satellite observations of NO2 columns",
+      "title_zh": "用卫星二氧化氮约束排放，再独立检验硝酸盐湿沉降",
+      "authors": [
+        "Jeffrey A. Geddes",
+        "Randall V. Martin"
+      ],
+      "published": "2017-08-29",
+      "url": "https://acp.copernicus.org/articles/17/10071/2017/",
+      "pdf_url": "https://acp.copernicus.org/articles/17/10071/2017/acp-17-10071-2017.pdf",
+      "source": "Atmospheric Chemistry and Physics",
+      "section": "deep",
+      "topics": [
+        "deposition-constraints",
+        "surface-exchange",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Geddes 与 Martin 用三套卫星观测的对流层 NO₂ 柱量反演年度 NOₓ 排放，再由 GEOS-Chem 模拟氧化态活性氮的输送、化学和沉降。独立的地面硝酸盐湿沉降数据用于检验这条模式链。",
+      "method": "优先看第 2.1 节和图 4。先只在有卫星资料的同日比较柱量，对每月缩放系数求年度平均后调整排放，并保留先验排放的季节性。图 4 对照有长期合格年记录的站点及模式网格的硝酸盐湿沉降。",
+      "result": "长期均值在 136 个聚合后的模式—观测配对中相关系数为 0.83。区域归一化均值偏差分别为北美 +2.4%、欧洲 −32% 和东亚 −25%，说明区域偏差会在汇总统计中被弱化。",
+      "limitations": "资料主要能评估硝酸盐湿沉降。干湿分配和其他氧化态氮的组成依赖模式。第 2.2 节说明欧洲资料包含湿式和敞口两类采样，站点覆盖的区域差异也限制了比较。",
+      "critical_assessment": "阅读者推断。只用柱浓度来反演源项时，输送和化学损失误差可能进入反演排放，某些地区的沉降拟合也可能由误差抵消产生。可用同一组过境时刻，分别扰动排放、边界和湿清除，在留出站上比较浓度、降水量与雨水硝酸盐组成的联合响应。",
+      "relevance": "做排放基线与卫星约束排放，各自交叉原湿沉降与扰动后的湿沉降。对同一观测窗口计算硝酸盐湿沉降、降水量和降水浓度，按 wet-only 与 bulk 分开报告，留出一个网络作检验。可向作者追问先验季节性固定时，如何排除季节性降水误差被吸收到排放修正。",
+      "differences": "这篇论文用卫星约束排放，湿沉降属于独立模式输出的检验。用于沉降模块校准时应将源项不确定性留在敏感性设计中，再用独立干通量检验 Vd 相关路径。"
+    },
+    {
+      "id": "doi:10.5194/gmd-15-6677-2022",
+      "aliases": [
+        "doi:10.5194/gmd-2022-76"
+      ],
+      "title": "Downscaling atmospheric chemistry simulations with physically consistent deep learning",
+      "title_zh": "用可微输出层保持化学场的粗细网格一致性",
+      "authors": [
+        "Andrew Geiss",
+        "Sam J. Silva",
+        "Joseph C. Hardin"
+      ],
+      "published": "2022-09-05",
+      "url": "https://gmd.copernicus.org/articles/15/6677/2022/",
+      "pdf_url": "https://gmd.copernicus.org/articles/15/6677/2022/gmd-15-6677-2022.pdf",
+      "source": "Geoscientific Model Development",
+      "section": "deep",
+      "topics": [
+        "geospatial-surface",
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "Geiss 等以全球 GEOS-CF 化学场做合成粗细网格对照，比较静态和序列卷积网络重构多物种近地化学场，并用可微输出层约束细网格聚合结果与粗网格输入一致。",
+      "method": "优先看第 3.4–3.5 节与式 5–6。网络输出非负的细网格混合比后按粗格值与细格加权均值的比值重新缩放，纬度权重近似处理不等网格面积。该尺度条件直接作用于输出。",
+      "result": "按年划分的测试中，时序网络的格点 MAE 约为双三次插值的 39%–56%。严格施加均值条件时，多数单帧网络物种的格点 MAE 略升，臭氧有所下降，表明均值一致性与空间重构误差需分别报告。",
+      "limitations": "粗网格训练输入由同一高分辨率模式场降采样得到。低分辨率真实模式可有不同的排放、化学或混合误差。面积加权混合比一致也需要额外考虑空气质量权重才能扩展到三维物种质量预算。",
+      "critical_assessment": "阅读者推断。完整年份留出支持跨时间检验，但固定地理分布和化学气候态可能提供高频空间线索。部署到排放图变化或不同区域时，空间重构收益可能下降。可加入整区留出与独立计算的粗网格模拟，同时报告对粗场偏差的传递。",
+      "relevance": "用细格通量的面积积分作参考，比较粗格均匀分配、按地表类型分配和可微的粗格通量约束层。先在合成一致输入检验聚合残差，再用独立粗格模拟检验偏差传播。同步报告留出子格误差和月累计量。可追问团队遇到粗细模拟存在结构偏差时，如何确定应保留或放宽哪一个粗格约束。",
+      "differences": "文章重构的是化学混合比，实验为后处理。若转到干沉降，应在物种浓度与 Vd 一起决定的通量或质量移除量上定义聚合，连续回嵌的预算和耗时另行验证。"
+    }
+  ]
+}

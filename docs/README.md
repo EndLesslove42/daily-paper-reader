@@ -1,38 +1,39 @@
-# 日报 · 2026-12-10
+# 日报 · 2026-12-11
 
-- 生成时间：2026-12-10T09:04:12+08:00
+- 生成时间：2026-12-11T10:04:56+08:00
 - 当次推荐总数：3
 - 精读区：3
 - 速读区：0
 
 ## 今日简报
-今天的三篇都包含能帮助归因的对照。Boys 等分项替换干沉降阻力并核对通量，Wang 等比较过程标签和总状态监督，Hasan 等在相同观测强迫下比较两个动力核心的能量收支。
+三篇论文分别给出约束源项、学习闭合和跨尺度检验的例子。卫星 NO₂ 可先约束排放，再用站点湿沉降做独立评估。单柱试验用时间平均廓线校准嵌入的卷入闭合。化学场降尺度把粗细网格均值的一致性直接写进输出层。
 
 ## 精读区
-1. [用通量观测分项检验气相活性氮干沉降与地表二氧化氮水解](/202612/10/codex-48ea7f9e0e89-evaluation-of-and-updates-to-the-oxidized-reactive-nitrogen-gaseous-dry-dep) — 用相同的气象、浓度和采样窗口做基线、只更新扩散率、只更新表面路径和两者同时更新四组。看独立 NO₂ 和 NOᵧ 通量的窗口偏差、组分贡献及夜间响应；回嵌时另看 HONO、NO₂ 浓度和氮收支。可追问同时测得的组分浓度有限时，哪些观测最能区分水解增汇和扩散率修正。
-2. [让粒径对共享同一网络，比较过程标签和状态监督的凝并建模](/202612/10/codex-bc2fb9e883f0-learning-coagulation-processes-with-combinatorial-neural-networks) — 用合成真值做三组同算子试验。分别比较只用分路径教师标签、只用按观测窗口累计的总干沉降、以及两者联合；每组都用同一前向物理更新和相近的可训练参数量。看留出窗口误差、已知路径的恢复误差和未观测物种的偏差。可追问同一个共享核遇到训练区间外的粒径或粒径对时，该怎样专门做留出。
-3. [用同一观测加热强迫检验数值耗散对飓风增强的影响](/202612/10/codex-e677f7fc3c5a-the-effects-of-numerical-dissipation-on-hurricane-rapid-intensification-wit) — 在同一初始条件和外部强迫下，先比较两档可用的 CMAQ 数值时间步设置，分别跑原沉降和替代沉降。跟踪窗口累计沉降、近地浓度、垂直混合与化学输送的分项变化；若校准收益随步长改动而明显漂移，补做同一轨迹上的单模块重放。可追问作者在统一网格后如何估计动能收支残差，避免把诊断离散误差误归到动力核心。
+1. [用时间平均廓线在线学习单柱模式的云卷入与卷出闭合](/202612/11/codex-c5b3fb642c2d-online-learning-of-entrainment-closures-in-a-hybrid-machine-learning-parame) — 选少数沉降过程系数做无梯度试验。固定相同前向预算和采样窗口，比较只用累计通量、加入独立浓度、以及进一步按协方差加权三组。用整站留出检验各物种累计偏差，再用有高频数据的站点检验日变化。可追问团队在压缩统计量时如何保留低方差但对过程参数敏感的方向。
+2. [用卫星二氧化氮约束排放，再独立检验硝酸盐湿沉降](/202612/11/codex-8f4e86f898c5-global-deposition-of-total-reactive-nitrogen-oxides-from-1996-to-2014-const) — 做排放基线与卫星约束排放，各自交叉原湿沉降与扰动后的湿沉降。对同一观测窗口计算硝酸盐湿沉降、降水量和降水浓度，按 wet-only 与 bulk 分开报告，留出一个网络作检验。可向作者追问先验季节性固定时，如何排除季节性降水误差被吸收到排放修正。
+3. [用可微输出层保持化学场的粗细网格一致性](/202612/11/codex-034ca08a34f5-downscaling-atmospheric-chemistry-simulations-with-physically-consistent-de) — 用细格通量的面积积分作参考，比较粗格均匀分配、按地表类型分配和可微的粗格通量约束层。先在合成一致输入检验聚合残差，再用独立粗格模拟检验偏差传播。同步报告留出子格误差和月累计量。可追问团队遇到粗细模拟存在结构偏差时，如何确定应保留或放宽哪一个粗格约束。
 
 ## 速读区
 - 本次无合适推荐。
 
 ## 检索记录
-从目标导师和团队的公开发表目录出发，检索气相干沉降分支、多组分气溶胶过程建模、在线闭合校准及数值扩散，未限定年份。核对三篇正式全文、作者归属及已知预印本别名，按历史台账去重。
+从导师及团队的公开发表目录检索卫星反演、湿沉降独立评价、单柱模式在线反演和化学场降尺度，未限制年份。核对研究正文、图表及可确认的预印本，与历史台账去重。三篇分别评估模式链条、单柱耦合和离线重构，证据范围在各篇详述。
 
-- [检索来源 1](https://profiles.wustl.edu/en/publications/evaluation-of-and-updates-to-the-oxidized-reactive-nitrogen-gaseo/)
-- [检索来源 2](https://acp.copernicus.org/articles/25/17553/2025/)
-- [检索来源 3](https://egusphere.copernicus.org/preprints/2024/egusphere-2024-2994/)
-- [检索来源 4](https://nriemer.web.illinois.edu/pubs.html)
-- [检索来源 5](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022MS003252)
-- [检索来源 6](https://orcid.org/0000-0002-1447-2127)
-- [检索来源 7](https://gfd.umbc.edu/publications/)
-- [检索来源 8](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021MS002897)
-- [检索来源 9](https://orcid.org/0000-0003-3071-0487)
+- [检索来源 1](https://climate-dynamics.org/group-publications/)
+- [检索来源 2](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024MS004485)
+- [检索来源 3](https://clima.caltech.edu/wp-content/uploads/2024/05/christopoulos_et_al_james-.pdf)
+- [检索来源 4](https://www.samjsilva.com/publications)
+- [检索来源 5](https://gmd.copernicus.org/articles/15/6677/2022/)
+- [检索来源 6](https://gmd.copernicus.org/preprints/gmd-2022-76/)
+- [检索来源 7](https://acp.copernicus.org/articles/17/10071/2017/)
+- [检索来源 8](https://acp.copernicus.org/articles/17/10071/2017/acp-17-10071-2017.pdf)
+- [检索来源 9](https://acp.copernicus.org/preprints/acp-2016-1100/acp-2016-1100-AR1.pdf)
 
 ---
 
 ## 历史日报
 
+- [2026-12-10](/202612/10/README)
 - [2026-12-09](/202612/09/README)
 - [2026-12-08](/202612/08/README)
 - [2026-12-07](/202612/07/README)
@@ -92,4 +93,3 @@
 - [2026-09-15](/202609/15/README)
 - [2026-09-14](/202609/14/README)
 - [2026-09-13](/202609/13/README)
-- [2026-09-12](/202609/12/README)
