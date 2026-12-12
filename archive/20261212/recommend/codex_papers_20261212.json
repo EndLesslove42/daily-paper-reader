@@ -1,0 +1,116 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-12",
+  "brief": "今天读三组对照。硫循环试验展示了改变干沉降后气相与颗粒相的联动。水文校准试验用留域验证检查第二种观测能否帮助识别过程。大气化学代理试验给出了低维稀疏结构的CPU计时和多日积分证据。",
+  "search_notes": "围绕硫循环源汇与沉降误差归因、时空异质数据的联合校准、化学模块的低维代理与CPU开销检索。检索不限发表年份，入选论文正式发表在2021至2025年，均核读期刊全文。以已发布台账检查题名、DOI与可核对的预印本身份。入选的硫循环试验提供了模式扰动证据，代理试验的速度数据来自箱式模型。",
+  "search_sources": [
+    "https://acp.copernicus.org/articles/21/18465/2021/",
+    "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022WR034193",
+    "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2025JH000731"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.5194/acp-21-18465-2021",
+      "aliases": [
+        "doi:10.5194/acp-2021-238"
+      ],
+      "title": "Evaluation of SO₂, SO₄²⁻ and an updated SO₂ dry deposition parameterization in the United Kingdom Earth System Model",
+      "title_zh": "更新二氧化硫干沉降后，近地面硫酸盐为何也会变化",
+      "authors": [
+        "Catherine Hardacre",
+        "Jane P. Mulcahy",
+        "Richard J. Pope",
+        "Colin G. Jones",
+        "Steven T. Rumbold",
+        "Can Li",
+        "Colin Johnson",
+        "Steven T. Turnock"
+      ],
+      "published": "2021-12-20",
+      "url": "https://acp.copernicus.org/articles/21/18465/2021/",
+      "source": "Atmospheric Chemistry and Physics",
+      "section": "deep",
+      "topics": [
+        "surface-exchange",
+        "source-sink-coupling",
+        "deposition-constraints"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "作者用欧美地面网络检验UKESM1对1987至2014年SO₂和硫酸盐浓度的模拟，再改动SO₂干沉降阻力，追踪气相去除、硫酸盐生成及硫收支的变化。",
+      "method": "更新地表湿润条件下的沉降阻力处理和海面阻力。优先看图11，同一组模式对照并排展示SO₂干沉降通量、近地面SO₂和硫酸盐的响应，可结合附录表C1追踪全球硫收支。",
+      "result": "更新后模拟的全球SO₂干沉降通量增加约45%，SO₂寿命缩短约25%。地表SO₂的高偏差普遍减轻，部分区域的硫酸盐低偏差仍存在，前体物更快被地表去除也会影响硫酸盐生成。",
+      "limitations": "文中讨论了排放、氧化和模式分辨率作为硫偏差的其他来源。图11和表C1的干沉降变化来自模式对照，地面浓度观测支持对浓度响应的评价。",
+      "critical_assessment": "阅读者推断。图11证明改变干沉降可以同时影响两种浓度，但增强氧化也可能压低SO₂。只用SO₂浓度拟合，干沉降可能吸收氧化误差。对干沉降和液相氧化分别扰动，比较两种浓度、硫酸盐湿沉降及硫收支的响应，检查观测能否区分两类误差。",
+      "relevance": "在同一CMAQ个例做干沉降系数与液相氧化强度的2×2对照，并把浓度、硫酸盐湿沉降分别对齐各自的采样窗口。先看加入第二类观测后两组敏感性是否更易区分，再用留站误差检验联合约束。",
+      "differences": "UKESM1研究使用规定的物理参数化更新和长期区域评估。迁移到区域CMAQ时，边界输送、降水及站点代表性会影响对浓度变化的归因。实际采样窗口的干通量可进一步检验近地面去除。"
+    },
+    {
+      "id": "doi:10.1029/2022wr034193",
+      "aliases": [
+        "doi:10.22541/essoar.169290547.74870875/v1",
+        "doi:10.22541/essoar.15005507/v1"
+      ],
+      "title": "Tradeoffs Between Temporal and Spatial Pattern Calibration and Their Impacts on Robustness and Transferability of Hydrologic Model Parameters to Ungauged Basins",
+      "title_zh": "联合时序和空间格局校准能否改善未测流域的预测",
+      "authors": [
+        "M. C. Demirel",
+        "J. Koch",
+        "O. Rakovec",
+        "R. Kumar",
+        "J. Mai",
+        "S. Müller",
+        "S. Thober",
+        "L. Samaniego",
+        "S. Stisen"
+      ],
+      "published": "2024-01-08",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022WR034193",
+      "source": "Water Resources Research",
+      "section": "deep",
+      "topics": [
+        "deposition-constraints",
+        "geospatial-surface"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "研究用中欧六个流域检验，在出口流量时序之外加入遥感估算的实际蒸散空间格局，能否约束流域内部过程并改善向未测流域的参数迁移。",
+      "method": "在mHM中比较流量单目标与流量和蒸散空间格局的联合目标，分别用单流域或多流域校准，再向留出的流域迁移。优先看图6，比较46个流域内部测站在全年和夏季的绝对流量偏差变化。",
+      "result": "加入蒸散空间格局总体提高了对该格局的再现。图6的留域检验同时出现流量偏差改善与变差的站点，迁移效果取决于地点、季节及评分目标。",
+      "limitations": "蒸散参考来自MODIS驱动的双源能量平衡估计。蒸散格局评分弱化了均值偏差，因此格局吻合所提供的信息主要是相对空间分布。",
+      "critical_assessment": "阅读者推断。流量时序和季节蒸散格局分别约束不同尺度，但格局评分对整体偏差不敏感，若某类地表的蒸散估计存在一致误差，校准可能把该误差写进区域化参数。可替换空间参考、扰动其偏差并比较留域预测及参数分散程度。",
+      "relevance": "比较仅用站点采样窗口累计量的校准，以及在同一损失中额外加入有可追溯误差的独立空间资料。按区域留出，分别检查累计量偏差、站点误差和可接受参数组的离散程度，检验空间资料实际提供了多少新增约束。",
+      "differences": "文中的流域出口流量有明确定义的上游汇水区，沉降站点的空间代表性则取决于采样方法和天气。迁移时应为每类观测建立自己的空间支持与时间窗口，累计量与高频过程的检验分开。"
+    },
+    {
+      "id": "doi:10.1029/2025jh000731",
+      "aliases": [
+        "doi:10.22541/essoar.174534373.33273911/v1"
+      ],
+      "title": "Atmospheric Chemistry Surrogate Modeling With Sparse Identification of Mass Action Dynamics",
+      "title_zh": "用稀疏质量作用动力学构造可积分的大气化学代理",
+      "authors": [
+        "Xiaokai Yang",
+        "Lin Guo",
+        "Christopher W. Tessum"
+      ],
+      "published": "2025-11-27",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2025JH000731",
+      "source": "Journal of Geophysical Research: Machine Learning and Computation",
+      "section": "deep",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "summary": "研究把近显式大气化学机理压缩到低维状态，在隐空间学习稀疏反应网络，以箱式模型检验运行成本和多日积分时的稳定性。",
+      "method": "以线性自编码器把5838个化学物种压缩到6个隐变量，再用稀疏的质量作用动力学推进。优先看图4，沿隐状态维度与稀疏度对照精度和计时，观察增加自由度后的边际收益。",
+      "result": "六维代理在论文的单线程CPU箱式基准中相对近显式机理约快5304倍。原测试集10天臭氧浓度的均方根误差约为参考浓度均方根的24.98%。作者也报告了测试轨迹的有界性。",
+      "limitations": "速度基准针对近显式MCM和箱式模型。论文讨论了较高隐状态维度出现相关性、增维未必降低误差等问题。回嵌后完整宿主的耗时与误差传播需另行测量。",
+      "critical_assessment": "阅读者推断。多日箱式有界性支持数值可积性。宿主中，输送和排放会持续改变模块输入，偏小但有方向的损失项误差也可能逐步累积。可用多情景连续积分测量逐步与累计的源汇误差，并和浓度漂移一起评估。",
+      "relevance": "在同一CPU和MPI配置下比较原物理模块、小型MLP和保留物理骨架的稀疏修正。逐项计时输入准备、调用与更新，同时报告完整CMAQ耗时、多日沉降通量误差和关键物种浓度漂移。",
+      "differences": "原文替换的是多物种反应动力学，基准本身成本高，干沉降子模块的运算规模和调用频率不同。可迁移的是有界结构、维度与开销的对照，以及箱式到宿主验证的顺序。"
+    }
+  ]
+}
