@@ -1,0 +1,109 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-14",
+  "brief": "月累计量拟合得更好，哪些结论还能成立？今天从三个角度检验。第一篇把降水订正和湿沉降偏差订正分开，第二篇固定积分步长再改变数据分辨率，第三篇用同一细网格场估计单站与模式网格之间的空间采样误差。",
+  "search_notes": "本期围绕CMAQ湿沉降与降水偏差、长窗口约束下的参数迁移、点位与网格代表性检索，不限发表年份。核读三篇正式论文的方法、图表与结果，按题名、DOI及核实的讨论稿身份去重。第二篇有小时流量可做检验，第三篇使用模拟采样实验。两者为月尺度沉降研究提供试验设计，实际误差幅度仍需本地估计。",
+  "search_sources": [
+    "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018JD029051",
+    "https://acp.copernicus.org/articles/16/6335/2016/",
+    "https://hess.copernicus.org/articles/29/2633/2025/",
+    "https://acp.copernicus.org/articles/16/6335/2016/acp-16-6335-2016.pdf",
+    "https://egusphere.copernicus.org/preprints/2024/egusphere-2024-2966/"
+  ],
+  "papers": [
+    {
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "id": "doi:10.1029/2018jd029051",
+      "title": "A Measurement-Model Fusion Approach for Improved Wet Deposition Maps and Trends",
+      "title_zh": "用观测与模式融合改进湿沉降分布和趋势估计",
+      "authors": [
+        "Yuqiang Zhang",
+        "Kristen M. Foley",
+        "Donna B. Schwede",
+        "Jesse O. Bash",
+        "Joseph P. Pinto",
+        "Robin L. Dennis"
+      ],
+      "published": "2019-03-04",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018JD029051",
+      "source": "Journal of Geophysical Research: Atmospheres",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "summary": "美国本土2002至2012年的硝酸盐、铵盐和硫酸盐年湿沉降偏差，有多少可通过订正降水来减小？作者把CMAQ、PRISM降水与183个NADP/NTN站点的湿沉降资料结合，比较五种制图方案。",
+      "method": "优先看表2。先比较原始CMAQ和只调整降水的结果，再看仅按站点沉降偏差订正、两种订正联合使用，以及由降水加权浓度插值制图的结果。第3.2.1节解释了为什么先平滑局地偏差再做克里金插值。",
+      "result": "表2的交叉验证中，硝酸盐年湿沉降的均方根误差由原始模式的2.19降至联合订正的1.53 kg/ha，相关系数平方由0.76升至0.86。三种离子的联合订正结果均比单独订正的总体偏差更小。",
+      "limitations": "论文评估的是年累计湿沉降地图。作者说明局地排放和个别降雨过程会影响单站偏差，且采用了放宽的资料完整性条件。不同站点和年份的采样覆盖需要单独核查。",
+      "critical_assessment": "阅读者推断。降水订正后的残差仍可能来自前体物浓度、云内化学及清除效率。若直接用残差更新清除参数，模型可能吸收排放误差。可在相同降水窗口交叉扰动排放和清除参数，检查两者对空气浓度与降水化学的响应能否分开。",
+      "relevance": "在留出的站点逐月比较原始CMAQ、只订正降水量、只调整清除参数三组。分别报告降水量、雨水离子浓度和湿沉降累计量的偏差，并标出漏报降雨的窗口。可追问，控制降水量以后，清除参数能否同时改善空气和雨水浓度？",
+      "differences": "文中直接订正输出场。过程校准需让参数变化反馈到宿主浓度，按实际采样起止累积湿沉降。由同一降水量与雨水浓度算出的累计量和原始两列共享信息，融合图也不能再充当独立验证资料。"
+    },
+    {
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "id": "doi:10.5194/hess-29-2633-2025",
+      "aliases": [
+        "doi:10.5194/egusphere-2024-2966"
+      ],
+      "title": "Assessing the value of high-resolution data and parameter transferability across temporal scales in hydrological modeling: a case study in northern China",
+      "title_zh": "数据分辨率和积分步长怎样影响水文参数的跨尺度迁移",
+      "authors": [
+        "Mahmut Tudaji",
+        "Yi Nan",
+        "Fuqiang Tian"
+      ],
+      "published": "2025-06-26",
+      "url": "https://hess.copernicus.org/articles/29/2633/2025/",
+      "source": "Hydrology and Earth System Sciences",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "summary": "作者在中国北方七个流域用同一水文模型考察两个问题。改变输入与校准数据的时间分辨率时，参数能否复用？改变模型每次积分的时长时，原参数又能否复用？",
+      "method": "优先看图7。矩阵的行是校准时的计算步长，列是迁移后的计算步长，对角线是各步长分别校准的基准。再对照图6，后者固定一小时计算步长，只改变数据分辨率。作者另用原始小时流量检查聚合校准后的小时表现。",
+      "result": "图7中各步长单独校准的对角线平均纳什效率系数为0.88，直接换步长后部分组合降到零以下。固定一小时步长时，跨数据分辨率的迁移总体更稳定，但有些流域的峰值时间仍受粗化降雨影响。",
+      "limitations": "实验覆盖1至24小时，使用七个流域和特定的产汇流结构。小时模拟试验中降雨输入和校准流量的分辨率同步变化，作者也讨论了将粗降雨均匀分配到各小时带来的平滑效应。",
+      "critical_assessment": "阅读者推断。联合粗化驱动和标签会同时削弱事件峰值与监督信号，难以从一次性能下降确定损失来自哪一端。可将驱动分辨率与观测汇总窗口交叉设置，固定积分步长和测试期，检查峰值误差及参数恢复率。",
+      "relevance": "先让CMAQ始终按原步长运行，用一段有独立高频通量的记录构造日、月累计校准组。固定气象驱动，按采样窗积分模拟通量后拟合，在未参与校准的连续时段同时比较累计偏差、昼夜差和峰值时刻。可追问，哪些参数在月尺度约束下仍能恢复？",
+      "differences": "原文从小时到日，迁移到月累计沉降需要额外验证。在仅有月量的站点，可用合成真值检查参数恢复，高频过程的实测检验仍需另找有高频通量的站点。"
+    },
+    {
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill",
+      "id": "doi:10.5194/acp-16-6335-2016",
+      "aliases": [
+        "doi:10.5194/acp-2015-973"
+      ],
+      "title": "Will a perfect model agree with perfect observations? The impact of spatial sampling",
+      "title_zh": "即使模式和观测都无偏，空间采样差异能造成多大误差？",
+      "authors": [
+        "Nick A. J. Schutgens",
+        "Edward Gryspeerdt",
+        "Natalie Weigum",
+        "Svetlana Tsyro",
+        "Daisuke Goto",
+        "Michael Schulz",
+        "Philip Stier"
+      ],
+      "published": "2016-05-24",
+      "url": "https://acp.copernicus.org/articles/16/6335/2016/",
+      "source": "Atmospheric Chemistry and Physics",
+      "topics": [
+        "deposition-constraints",
+        "geospatial-surface"
+      ],
+      "summary": "研究用同一套高分辨率气溶胶模拟构造两种空间平均。一种代表约200公里的大网格，另一种代表较小的观测范围。这样可以单独估计空间采样差异对模式与观测比较的影响。",
+      "method": "优先看图5。横轴是平均时长，纵轴是相对空间采样误差。对照不同气溶胶量的曲线，可以检验延长时间窗口能减少多少空间差异，以及误差衰减是否符合独立噪声的预期。",
+      "result": "该模拟实验中，不同气溶胶量的瞬时相对均方根差异约为30%至160%，月平均后仍约为10%至75%。排放分布和气流的持续性使相邻时刻的偏差相互关联，延长平均窗口带来的改善因变量而异。",
+      "limitations": "实验以约10公里分辨率模拟生成细尺度参照，未覆盖真实仪器的全部时间缺测和更小尺度的变化。作者明确指出实际时间采样会影响月平均误差估计。",
+      "critical_assessment": "阅读者推断。若站点长期位于排放源附近或特殊地表上，月平均仍可能保留方向稳定的站点偏差。直接将这种残差用于过程训练，可能让参数依赖站点位置。可在细网格内移动虚拟站点，检查残差符号及参数更新方向是否随位置改变。",
+      "relevance": "在有嵌套细网格的区域做同场对照。按真实采样时段分别取站点邻域和整个粗网格的通量积分，再与简单单格匹配比较。按地表异质度报告月累计差异和留站误差。可追问，加入估计的代表性误差后，哪些站点仍稳定支持同一方向的参数修正？",
+      "differences": "研究对象包括气溶胶光学厚度与近地浓度。沉降通量还受下垫面与采样足迹影响，需重新估计空间权重和误差范围。只有粗网格时，可用邻格扰动做敏感性检查，格内异质性仍属未知。"
+    }
+  ]
+}
