@@ -817,6 +817,96 @@ body.sidebar-resizing .sidebar::after {
 }
 
 /* 侧边栏论文条目：整行可点击 + 标题/链接/评分与标签同行展示 */
+.sidebar-nav .dpr-archive-hidden,
+.sidebar-nav .dpr-categories [hidden] {
+  display: none !important;
+}
+
+.dpr-category-controls {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: var(--sidebar-background, #fff);
+  padding: 1px 0;
+}
+
+.dpr-category-controls > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));
+  gap: 5px;
+  margin: 8px 8px 10px 0;
+}
+
+.dpr-categories button,
+.dpr-categories select {
+  border: 1px solid #dce5e1;
+  border-radius: 7px;
+  background: transparent;
+  padding: 7px 9px;
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.dpr-categories button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dpr-categories button span {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  opacity: .8;
+}
+
+.dpr-categories button:hover,
+.dpr-categories button[aria-pressed="true"] {
+  color: #137754;
+  border-color: #a1d7bd;
+  background: #e8f7ef;
+}
+
+.dpr-categories select {
+  width: calc(100% - 8px);
+  margin-bottom: 8px;
+}
+
+.sidebar-nav .dpr-category-papers {
+  padding-left: 0;
+  margin: 0;
+}
+
+.sidebar-nav .dpr-category-papers .dpr-sidebar-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.sidebar-nav .dpr-category-papers .dpr-sidebar-link-line {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dpr-discipline {
+  display: inline-block;
+  flex: none;
+  color: #365785;
+  background: #eef3fb;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.dpr-paper-discipline {
+  font-size: 13px;
+  margin: 6px 0;
+}
+
 .sidebar-nav .dpr-sidebar-item-link {
   display: block;
   width: 100%;

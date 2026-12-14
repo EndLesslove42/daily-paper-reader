@@ -110,6 +110,12 @@ def validate(payload, repo):
             raise ValueError('authors must be a list of names')
         if not isinstance(paper['topics'], list) or not 1 <= len(paper['topics']) <= 3 or set(paper['topics']) - TOPICS.keys():
             raise ValueError('Use one to three known topic tags')
+        category = paper.get('category')
+        if category is not None or run_date >= date(2026, 12, 15):
+            if (not isinstance(category, str) or not category.strip() or len(category) > 20
+                    or category != category.strip() or category == '其他学科'
+                    or any(char in category for char in '<>\r\n')):
+                raise ValueError('Use 关注课题组, 环境与大气模型 or a short discipline for category')
         published = date.fromisoformat(paper['published'])
         if published > run_date:
             raise ValueError('Cannot recommend a future publication')
@@ -201,6 +207,8 @@ def sidebar_block(payload, daypath):
                     'score': str(paper.get('score', 8)),
                     'tags': [{'kind': 'query', 'label': t} for t in paper['topics']],
                     'evidence': paper['relevance']}
+            if paper.get('category'):
+                meta['category'] = paper['category']
             attr = html.escape(json.dumps(meta, ensure_ascii=False), quote=True)
             title = html.escape(paper['title'])
             lines.append(f'      * <a class="dpr-sidebar-item-link dpr-sidebar-item-structured" href="#/{daypath}/{slug(paper)}" data-sidebar-item="{attr}">{title}</a>')
@@ -238,7 +246,7 @@ def output_files(payload, repo):
                          'tags': ', '.join('query:' + t for t in paper['topics']),
                          'source': paper['source'], 'selection_source': 'codex-subscription',
                          'evidence_level': paper['evidence_level'], 'abstract_en': ''})
-        for field in ('critical_assessment', 'differences'):
+        for field in ('critical_assessment', 'differences', 'category'):
             if paper.get(field):
                 metadata[-1][field] = paper[field]
     outputs[f'docs/{daypath}/papers.meta.json'] = json_text(

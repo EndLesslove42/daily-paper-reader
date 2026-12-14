@@ -2758,6 +2758,7 @@ window.$docsify = {
             `${scoreHtml}` +
             `<span class="dpr-sidebar-meta-tags">${tagsHtml || '<span class="dpr-sidebar-tag dpr-sidebar-tag-other">-</span>'}</span>` +
             `</div>`;
+          window.DPRCategories?.classify(a, payload);
           a.dataset.sidebarStructuredHydrated = '1';
         });
       };
@@ -3238,7 +3239,8 @@ window.$docsify = {
       const collectPaperHrefsFromSidebar = () => {
         const nav = document.querySelector('.sidebar-nav');
         if (!nav) return [];
-        const links = Array.from(nav.querySelectorAll('a[href]'));
+        const scope = nav.querySelector('.dpr-category-papers:not([hidden])') || nav;
+        const links = Array.from(scope.querySelectorAll('a[href]'));
         const out = [];
         const seen = new Set();
         links.forEach((a) => {
@@ -4550,11 +4552,7 @@ window.$docsify = {
         applyPaperTitleBar();
         bindPdfPreviewToggle();
 
-        // 论文页左右切换：更新导航列表并绑定事件（只绑定一次）
-        updateNavState();
-        ensureNavHandlers();
-        // 预取相邻论文的 Markdown（利用浏览器 cache，让切换更丝滑）
-        prefetchAdjacent();
+        window.DPRCategories?.reset();
 
         // 页面入场动画：根据上一跳的方向做滑入
         const animEl = getPageAnimEl();
@@ -4602,6 +4600,16 @@ window.$docsify = {
         setupCollapsibleSidebarByDay();
         setupCollapsibleConferenceSidebar();
         hydrateStructuredSidebarItems();
+        window.DPRCategories?.mount(paperId, (changed) => {
+          if (!changed) return;
+          const sidebar = getSidebarScrollEl();
+          if (sidebar) sidebar.scrollTop = 0;
+          updateNavState();
+          syncSidebarActiveIndicator({ animate: false });
+        });
+        updateNavState();
+        ensureNavHandlers();
+        prefetchAdjacent();
         bindSidebarVirtualHashLinks();
         neutralizeSidebarNoactiveLinks();
 

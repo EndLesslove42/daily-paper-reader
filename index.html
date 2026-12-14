@@ -174,7 +174,7 @@
         if (!useCdn) return false;
         // KaTeX CSS 会继续请求 fonts/*.woff2。EdgeOne Pages 当前未给字体返回
         // Access-Control-Allow-Origin，本地/GitHub Pages 跨域引用会被浏览器拦截。
-        return !/\/katex\.min\.css$/i.test(normalizePath(path));
+        return !/(?:\/katex\.min|^app\/app)\.css$/i.test(normalizePath(path));
       }
 
       function appendStylesheet(path, useCdn) {
@@ -218,8 +218,8 @@
       }
 
       function shouldLoadScriptFromCdn(path, useCdn) {
-        // Provider configuration belongs to this repository, not the shared CDN copy.
-        return useCdn && !/^app\/(llm-config-utils|secret\.session)\.js$/i.test(normalizePath(path));
+        // Keep the reader and its archive categories on the same release as the site.
+        return useCdn && !/^app\/(llm-config-utils|secret\.session|paper-categories|docsify-plugin)\.js$/i.test(normalizePath(path));
       }
 
       function preloadScript(path, useCdn) {
@@ -386,6 +386,7 @@
       { type: 'script', path: 'app/gist-share-utils.js' },
       { type: 'script', path: 'app/zotero-meta-utils.js' },
       { type: 'script', path: 'app/zotero-chat-utils.js' },
+      { type: 'script', path: 'app/paper-categories.js' },
       { type: 'script', path: 'app/docsify-plugin.js' },
       { type: 'script', path: 'app/vendor/docsify/4/lib/docsify.min.js' },
     ]).then(function () {
