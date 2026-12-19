@@ -1,0 +1,107 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-19",
+  "brief": "一个月只有一个观测值，该保留哪些差异？先比较分季与全年统计量，再把通量参数的时间分辨率和观测窗口分开考察，最后估计排放与混合也能解释的那部分信号。三个实验都能在有已知真值的模拟上先做。",
+  "search_notes": "不限年份，检索气候参数的季节性校准、大气反演的时间聚合误差及天文统计中的干扰参数处理。已核对近期归档、三篇原文的方法和结果。两篇 arXiv 论文按首次提交日期列示，图表与公式依预印本。未见这三篇直接验证用月沉降量恢复逐时沉降速度。",
+  "search_sources": [
+    "https://arxiv.org/abs/2108.00827",
+    "https://arxiv.org/abs/1903.01473",
+    "https://acp.copernicus.org/articles/11/3443/2011/",
+    "https://arxiv.org/pdf/2108.00827",
+    "https://arxiv.org/pdf/1903.01473",
+    "https://acp.copernicus.org/articles/11/3443/2011/acp-11-3443-2011.pdf"
+  ],
+  "papers": [
+    {
+      "category": "关注课题组",
+      "id": "arxiv:2108.00827",
+      "aliases": [
+        "doi:10.1029/2021MS002735"
+      ],
+      "title": "Parameter uncertainty quantification in an idealized GCM with a seasonal cycle",
+      "title_zh": "保留季节变化，能否用同一批观测更好地约束对流参数？",
+      "authors": [
+        "Michael F. Howland",
+        "Oliver R. A. Dunbar",
+        "Tapio Schneider"
+      ],
+      "published": "2021-07-22",
+      "url": "https://arxiv.org/abs/2108.00827",
+      "pdf_url": "https://arxiv.org/pdf/2108.00827",
+      "source": "arXiv 首发 · Journal of Advances in Modeling Earth Systems",
+      "topics": [
+        "deposition-constraints",
+        "deposition-surrogates"
+      ],
+      "summary": "作者在理想化大气环流模式中生成模拟观测，再反推对流方案的参考相对湿度和松弛时间尺度。核心问题是全年平均时被抹掉的季节差异，是否恰好能区分两组参数。",
+      "method": "优先看图 7 的 C 组。作者按季节依次使用数据，让每次处理的向量与全年方案同为 64 维，以检查改善是否仅来自向量变长。图 8 展示集合卡尔曼反演、模拟器拟合与后验采样得到的参数分布。",
+      "result": "仅用降水率和地面风速时，360 天平均方案中包围 75% 后验概率的二维凸包面积约为 90 天方案的 5 倍。两者差别描述的是参数不确定性，不能换算成预测误差改善倍数。",
+      "limitations": "生成观测与反演使用同一种模式，真实参数已知。每次输入维度相同仍允许分季方案使用多个时段的信息。",
+      "critical_assessment": "阅读者推断｜现场各季节可用的站点可能不同，所谓季节反差可能部分来自站点构成变化。可先限定四季覆盖完整的站点，再按真实缺测模式删减模拟观测，比较参数偏移与区间覆盖率。",
+      "relevance": "选取完整站年，在相同站点和采样窗上比较年累计、分季累计、原始月累计三种校准。先用合成真值检查参数恢复，再在独立站年检查通量误差。哪一季一旦拿掉，两组参数就难以区分？",
+      "differences": "实际累计量须按采样窗积分，平均量须按有效时长加权。只有年总量的站点无法凭气象资料构造季节标签。各尺度方案应分开比较，避免同一观测重复计权。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "category": "环境与大气模型",
+      "id": "doi:10.5194/acp-11-3443-2011",
+      "title": "A Bayesian inversion estimate of N₂O emissions for western and central Europe and the assessment of aggregation errors",
+      "title_zh": "反演月通量时，要不要把高频浓度也平均到月尺度？",
+      "authors": [
+        "R. L. Thompson",
+        "C. Gerbig",
+        "C. Rödenbeck"
+      ],
+      "published": "2011-04-13",
+      "url": "https://acp.copernicus.org/articles/11/3443/2011/",
+      "pdf_url": "https://acp.copernicus.org/articles/11/3443/2011/acp-11-3443-2011.pdf",
+      "source": "Atmospheric Chemistry and Physics",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "summary": "研究西欧和中欧 N₂O 排放时，作者分别改变待估通量的时间分辨率和浓度观测的平均窗口。一个问题是粗分辨率通量遗漏的波动会造成多大误差，另一个是平均浓度会丢掉多少空间定位信息。",
+      "method": "优先看第 3.1.4 节图 5。固定七天通量分辨率，逐步把浓度平均窗口延长至 240 小时。回看图 4a、b，比较误差预算是否计入未解析的通量变化。",
+      "result": "在无输送误差的合成试验里，最高时间分辨率的观测给出最低反演均方根误差。平均至 168 小时出现次低点。时间平均减弱了未解析波动的影响，也使站点对应的上游影响区域变得更分散。",
+      "limitations": "作者明确限定了无输送误差的条件。真实气象中的风向、混合层和输送时刻误差都可能改变高频数据的收益。",
+      "critical_assessment": "阅读者推断｜若按独立样本处理相邻小时，更多记录可能给同一输送事件过高权重。可在相同观测窗内比较独立误差和具有时间相关性的误差模型，检查留出事件误差与区间覆盖率。",
+      "relevance": "保持待估沉降系数按月变化，在有高频浓度的站点分别使用原始浓度和月均浓度，两组都保留同一批独立月累计干沉降。通过宿主计算浓度响应，再扰动风场或混合强度。高频浓度的优势在多大驱动误差下消失？",
+      "differences": "排放反演研究的是源。干沉降通量随近地浓度变化并会反馈到浓度，需重新计算耦合响应。没有高频实测时不能把月均值复制成逐时证据。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "category": "统计学",
+      "id": "arxiv:1903.01473",
+      "aliases": [
+        "doi:10.1093/mnras/stz1900"
+      ],
+      "title": "Nuisance hardened data compression for fast likelihood-free inference",
+      "title_zh": "压缩观测时，怎样削弱干扰参数对目标参数估计的影响？",
+      "authors": [
+        "Justin Alsing",
+        "Benjamin Wandelt"
+      ],
+      "published": "2019-03-04",
+      "url": "https://arxiv.org/abs/1903.01473",
+      "pdf_url": "https://arxiv.org/pdf/1903.01473",
+      "source": "arXiv 首发 · Monthly Notices of the Royal Astronomical Society",
+      "topics": [
+        "deposition-constraints"
+      ],
+      "summary": "作者在宇宙学推断中研究如何保留目标参数的信息，同时减少统计量对校准等干扰参数的敏感性。做法是先在参数参考点附近估计观测响应，再用模拟学习压缩统计量的概率分布。",
+      "method": "优先看式（11）。先计算对数似然分别对目标参数和干扰参数的导数，再利用 Fisher 信息矩阵的交叉项和干扰参数块，从目标导数中扣除可由干扰方向解释的部分。图 1 用完整推断作对照。",
+      "result": "在 Ia 型超新星验证案例中，压缩后得到的目标参数后验与对完整六参数似然做马尔可夫链蒙特卡洛采样、再积分掉干扰参数所得的边际后验吻合。",
+      "limitations": "作者指出，参数空间中似然近似高斯时投影有明确保证。若存在强非线性退化或参考点偏离高概率区域，压缩可能损失信息。",
+      "critical_assessment": "阅读者推断｜若沉降与排放变化产生几乎相同的观测响应，投影也会去掉大部分沉降信号。可报告投影前后目标响应的长度比，换几个参考点复算，再检查已知扰动能否恢复。",
+      "relevance": "先选少量沉降、排放和混合系数，用正负小扰动得到站月浓度与窗口通量的响应，按观测误差协方差白化。比较仅用浓度、加入独立干通量两组在扣除干扰方向后剩余的沉降响应。哪个站月真正增加了可辨识信息？",
+      "differences": "上述有限差分试验只借用局部投影做诊断。要复现原文的边际后验，还需指定干扰参数分布并进行模拟采样。投影无法排除未纳入的过程误差，湿沉降需另建降水和清除参数的响应。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    }
+  ]
+}
