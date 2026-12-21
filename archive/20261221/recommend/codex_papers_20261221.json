@@ -1,0 +1,118 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-21",
+  "brief": "模拟预训练后，少量观测应该更新哪些参数？先看陆面模型在新站点和新年份的实测结果，再看海洋湍流中单层更新如何影响后续各层，最后用已知误差位置的实验检验选层依据。",
+  "search_notes": "不限年份检索模拟预训练与通量塔校准、海洋次网格过程迁移、分布变化下的选择性微调。核对近七日及历史归档，查阅三篇原文。两篇预印本按 arXiv 首发日列示，图号依所链接版本。未发现可直接按单一气象变量确定应更新哪个物理分支的证据。",
+  "search_sources": [
+    "https://gmd.copernicus.org/articles/19/10763/2026/",
+    "https://arxiv.org/abs/2504.15487",
+    "https://arxiv.org/pdf/2504.15487",
+    "https://arxiv.org/abs/2210.11466",
+    "https://arxiv.org/pdf/2210.11466",
+    "https://arxiv.org/abs/2202.10054"
+  ],
+  "papers": [
+    {
+      "category": "环境与大气模型",
+      "id": "doi:10.5194/gmd-19-10763-2026",
+      "title": "aiLand v1: physics-based land surface emulator with observational fine-tuning",
+      "title_zh": "aiLand 如何用通量塔观测微调陆面模拟器，并检验未见站点和年份？",
+      "authors": [
+        "Nina Raoult",
+        "Ewan Pinnington",
+        "Mario Santa Cruz",
+        "Florian Pinault",
+        "Baudouin Raoult",
+        "Natalie Zelenka",
+        "Gabriele Arduini",
+        "Gianpaolo Balsamo",
+        "Souhail Boussetta",
+        "Matthew Chantry",
+        "Patricia de Rosnay",
+        "Peter Dueben",
+        "Christoph Rüdiger"
+      ],
+      "published": "2026-11-12",
+      "url": "https://gmd.copernicus.org/articles/19/10763/2026/",
+      "source": "Geoscientific Model Development",
+      "topics": [
+        "deposition-surrogates",
+        "surface-exchange",
+        "deposition-constraints"
+      ],
+      "summary": "作者先用 ecLand 模拟训练陆面状态演变和通量预测，再利用 FLUXNET 观测修正潜热与感热通量。五种策略改变了输出层容量、主干是否更新和学习率，便于检查观测修正能否迁移到其他站点。",
+      "method": "优先看图 8。S4 先只更新诊断输出层，再以 10⁻⁶ 的学习率解冻全网。每个点代表一个站，横纵轴分别是潜热和感热日均值的 RMSE 相对预训练模型的变化。左下象限表示两者同时改善。",
+      "result": "2020–2023 年有有效数据的 17 个留出站中，S4 分别在 14 个站改善潜热、14 个站改善感热，两项同时改善的有 11 个。加深输出层的 S2 训练误差最低，却有最大的潜热训练站与验证站误差差距。",
+      "limitations": "微调阶段划出 42 个验证站，后续年份的表 7 和图 8 只有 17 个验证站可评估。结论适用于这一子集及日均通量。",
+      "critical_assessment": "阅读者推断｜若持续提供观测的站点集中于某类地表，跨年表现会受站点构成影响。可固定这 17 站重算早期指标，再按植被与气候比较其余站点，分离时间变化和样本变化。",
+      "relevance": "从同一预训练模型出发，比较只调输出层、先调输出层再低学习率解冻、直接全网微调。固定站点和连续时段留出，横轴画独立窗口通量误差变化，纵轴画未参与校准物种的模拟参考误差变化。多少站能兼顾观测改善和原有技能？",
+      "differences": "原文有直接的水热通量监督。沉降速度需要先通过宿主和真实采样窗转换为可比观测。未观测物种的模拟误差只能衡量遗忘，不能证明实测精度。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "category": "关注课题组",
+      "id": "arxiv:2504.15487",
+      "title": "Fourier analysis of the physics of transfer learning for data-driven subgrid-scale models of ocean turbulence",
+      "title_zh": "只重训一层，为什么能改变海洋湍流参数化的输出谱？",
+      "authors": [
+        "Moein Darman",
+        "Pedram Hassanzadeh",
+        "Laure Zanna",
+        "Ashesh Chattopadhyay"
+      ],
+      "published": "2025-04-21",
+      "url": "https://arxiv.org/abs/2504.15487",
+      "pdf_url": "https://arxiv.org/pdf/2504.15487",
+      "source": "arXiv 预印本",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "summary": "研究用九层卷积网络估计双层准地转海洋模型的次网格强迫。面对新的流动条件，作者逐层检查不同空间尺度的信号，追踪单层微调造成的变化。",
+      "method": "优先看图 5。比较原模型在分布外输入下的激活谱、只重训第二隐藏层后的激活谱及输出谱，再用图 4 的耦合积分结果检查离线诊断。",
+      "result": "原网络在新条件下低估多个尺度的谱强度。只更新第二隐藏层后，该层的变化沿后续冻结层传播，最终输出谱更接近滤波后的高分辨率参考解。",
+      "limitations": "这一结果来自特定卷积模型和准地转系统。谱幅值接近仍可能伴随空间位置误差，层号也没有普遍的物理含义。",
+      "critical_assessment": "阅读者推断｜冻结权重时下游激活仍会变化，因此局部更新可能同时改动多条输出路径。可对同一批输入记录更新前后各层输出，再逐一恢复原激活，检查哪些输出随之恢复。",
+      "relevance": "在留出区域比较单层微调、仅调末层和不调三组。用同一批逐时模拟输入记录各物种 Vd 的日变化幅度、峰值时刻和回嵌后的累计通量。目标物种改善时，其他物种是否出现系统漂移？",
+      "differences": "规则空间场能做波数分析。稀疏月累计数据缺少逐时谱信息，日变化诊断只适用于连续模拟或独立高频观测。逐层响应也不能直接解释为沉降路径贡献。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "category": "计算机与 AI",
+      "id": "arxiv:2210.11466",
+      "title": "Surgical Fine-Tuning Improves Adaptation to Distribution Shifts",
+      "title_zh": "选择性微调能否找回人为扰动的网络块？",
+      "authors": [
+        "Yoonho Lee",
+        "Annie S. Chen",
+        "Fahim Tajwar",
+        "Ananya Kumar",
+        "Huaxiu Yao",
+        "Percy Liang",
+        "Chelsea Finn"
+      ],
+      "published": "2022-10-20",
+      "url": "https://arxiv.org/abs/2210.11466",
+      "pdf_url": "https://arxiv.org/pdf/2210.11466",
+      "source": "arXiv 首发 · ICLR 2023",
+      "topics": [
+        "deposition-surrogates",
+        "deposition-constraints"
+      ],
+      "summary": "作者研究当数据分布改变时，更新局部参数能否优于全网更新。最值得借鉴的实验把误差来源预先设定好，因而能检验选中的更新位置是否符合已知扰动。",
+      "method": "优先看第 3.3 节图 5。研究者在预训练 ResNet-26 的三个网络块或末层中选一处加入噪声，逐次只开放一个块训练，再与全网微调比较。",
+      "result": "在这组人为构造的局部扰动中，更新受扰动的块优于更新其他块，也优于全网更新。这个结果给出了检验选择性微调的正对照。",
+      "limitations": "合成试验预先把误差集中在单一位置。真实观测偏差可能来自多个过程、输入误差或测量误差，无法直接从某个条件下的残差推出受影响的参数块。",
+      "critical_assessment": "阅读者推断｜在同一种网络内注入并修复误差，可能高估真实条件下的定位能力。应加入只扰动外部驱动、两处同时扰动和无扰动三类对照，检查方法能否在没有内部错误时放弃更新。",
+      "relevance": "用已知过程参数生成合成站月观测，对照随机选块、按验证误差选块与全网更新。保留独立测试站，报告正确定位率、外部驱动出错时的误更新率和短窗通量误差。月累计拟合相近时，选块结果能否跨初值重复？",
+      "differences": "图像分类有逐样本标签。沉降应在真实窗口积分后比较，合成实验还要保留输送与浓度反馈。若多组参数都能解释同一观测，应报告不可区分的组合。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    }
+  ]
+}
