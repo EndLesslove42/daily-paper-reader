@@ -1,0 +1,105 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-22",
+  "brief": "再增加一份观测，选更远的站、更短的采样窗，还是同站另一种测量？先查采样方式和时间平均是否造成表面相似，再估计已有资料之外的增量，最后按干、湿沉降两个目标分别排序。",
+  "search_notes": "不限年份检索大气监测网络聚类、后向输送足迹、目标导向贝叶斯实验设计及气候模式观测选取。对照近七天和历史归档，剔除已推荐的气候实验设计论文。本期核对两篇 ACP 正文和一篇数学方法预印本，澳大利亚研究使用期刊 PDF。未直接估计任何实际沉降站点的价值。",
+  "search_sources": [
+    "https://acp.copernicus.org/articles/18/6543/2018/acp-18-6543-2018.html",
+    "https://acp.copernicus.org/articles/14/9363/2014/acp-14-9363-2014.pdf",
+    "https://arxiv.org/abs/1802.06517",
+    "https://arxiv.org/pdf/1802.06517"
+  ],
+  "papers": [
+    {
+      "category": "环境与大气模型",
+      "id": "doi:10.5194/acp-18-6543-2018",
+      "title": "The use of hierarchical clustering for the design of optimized monitoring networks",
+      "title_zh": "相邻站点的数据能互相替代吗？先看采样方式和时间尺度",
+      "authors": [
+        "Joana Soares",
+        "Paul Andrew Makar",
+        "Yayne Aklilu",
+        "Ayodeji Akingunola"
+      ],
+      "published": "2018-05-08",
+      "url": "https://acp.copernicus.org/articles/18/6543/2018/acp-18-6543-2018.html",
+      "source": "Atmospheric Chemistry and Physics",
+      "topics": [
+        "deposition-constraints",
+        "geospatial-surface"
+      ],
+      "summary": "作者用层次聚类比较 NO₂ 和 SO₂ 站点的浓度序列，并把空气质量模式网格当作候选站点，检验污染物种类、采样方法和平均窗口如何影响站点分组。",
+      "method": "优先看图 5。作者把连续与被动采样的 NO₂ 数据放到相同的双月平均尺度，再改变聚类阈值。读图时区分两种距离，1−R 侧重是否同步变化，欧氏距离还对数值水平敏感。",
+      "result": "在较严格的相关性要求下，有些同址的连续和被动监测仪也分到不同组。研究还发现，识别局地源的许多信息存在于小时至日尺度，长时间平均可能只留下相似的季节变化。",
+      "limitations": "聚类受时间尺度、指标和阈值影响。用模式网格补充没有监测的区域时，得到的代表范围依赖该模式的空间结构。",
+      "critical_assessment": "阅读者推断｜若两个站只在同一季节有数据，共同的季节周期可能把它们归到一起。可限定重叠采样窗，分别对原值和去季节异常聚类，再按年份重抽样检查分组稳定性。",
+      "relevance": "先在同物种、同单位、相同采样定义内比较站点。对稳定同组的站，分别做保留全部与每组只留一站的校准，比较独立区域的窗口偏差。有高频资料时，再检查月均相似的站能否互相预测短时峰值。",
+      "differences": "浓度序列相似不能证明两站对沉降参数的响应相同。湿沉降专用采样、混合收集和浓度推算的干沉降应先分开，避免把方法差异当成空间差异。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "category": "环境与大气模型",
+      "id": "doi:10.5194/acp-14-9363-2014",
+      "title": "Greenhouse gas network design using backward Lagrangian particle dispersion modelling – Part 1: Methodology and Australian test case",
+      "title_zh": "已有六个站，再加哪一个？用后向输送足迹估计新增观测的价值",
+      "authors": [
+        "T. Ziehn",
+        "A. Nickless",
+        "P. J. Rayner",
+        "R. M. Law",
+        "G. Roff",
+        "P. Fraser"
+      ],
+      "published": "2014-09-10",
+      "url": "https://acp.copernicus.org/articles/14/9363/2014/acp-14-9363-2014.pdf",
+      "source": "Atmospheric Chemistry and Physics",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "summary": "研究者利用澳大利亚站点的后向粒子输送模拟，估计逐小时 CO₂ 浓度对不同区域地表通量的敏感性。在已有六个站的基础上，从 59 个候选位置逐步选出能进一步减少通量不确定性的站点。",
+      "method": "优先看表 5 和图 5a–c。对比南半球一月、七月和两个月共同选站的结果。每加入一个站，都要根据更新后的网络重新评估其余候选站。",
+      "result": "在论文设定的先验和误差条件下，原有六站使通量估计不确定性下降约 30%。把降幅提高到约 50% 需要将站数增至约两倍。不同季节优先增设的位置有差异。",
+      "limitations": "一月和七月仅代表两种季节情景。等观测误差假设会影响排序，报告的降幅是反演系统估算的不确定性变化，不能当成实测误差降幅。",
+      "critical_assessment": "阅读者推断｜若两个站共享同类输送误差，把它们视作独立证据可能高估第二站的收益。可分别用独立误差和分天气过程相关的误差重排，观察前几名是否改变。",
+      "relevance": "在固定现有资料后，比较新增一站月浓度、同站独立短窗干通量和增加一个季节覆盖三种选择。用同一组合成真值，逐项加入并重算留区累计干沉降误差。哪些数据只在某一主导风向下有帮助？",
+      "differences": "CO₂ 地表源的足迹不能直接代替沉降速度敏感性。干沉降改变近地浓度，需通过宿主扰动重算反馈。湿沉降还要单独处理降水事件及清除过程。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "category": "数学与科学计算",
+      "id": "arxiv:1802.06517",
+      "aliases": [
+        "doi:10.1088/1361-6420/aad210"
+      ],
+      "title": "Goal-Oriented Optimal Design of Experiments for Large-Scale Bayesian Linear Inverse Problems",
+      "title_zh": "如果只关心某个区域的累计量，观测应该怎样选？",
+      "authors": [
+        "Ahmed Attia",
+        "Alen Alexanderian",
+        "Arvind K. Saibaba"
+      ],
+      "published": "2018-02-19",
+      "url": "https://arxiv.org/abs/1802.06517",
+      "pdf_url": "https://arxiv.org/pdf/1802.06517",
+      "source": "arXiv 首发 · Inverse Problems",
+      "topics": [
+        "deposition-constraints"
+      ],
+      "summary": "当反演参数很多、最终只关心少数预测量时，作者将实验设计的评分对象改为目标量的后验不确定性。这样可以直接问一组传感器对特定预测有多少帮助。",
+      "method": "优先看图 7 和图 12。作者在 22 个候选位置中选 5 个，穷举 26334 种组合得到参照，再检验稀疏优化方案。阅读时注意不同预测算子代表不同问题，比较时须固定传感器预算。",
+      "result": "在线性高斯设定下，目标导向 A 准则对应目标量的期望平方误差风险，D 准则对应期望信息增益。论文用穷举结果检查近似方案相对最优设计的位置。",
+      "limitations": "理论针对线性反演及线性目标。预印本的算例对照借助已知穷举最优解选择近优惩罚参数，大规模应用时未必有这个参照。",
+      "critical_assessment": "阅读者推断｜若目标只取全区年总量，空间上正负相抵的错误可能几乎不影响评分。可把目标改成分区分季累计量，在相同预算下对比首选观测和最差区域误差。",
+      "relevance": "先用少量参数的正负扰动建立局部响应矩阵。固定资料获取成本，分别按干沉降、湿沉降和两者合计的后验方差缩减给候选数据排序，再用独立模拟检验误差。只优化总量时，哪类数据失去了优先级？",
+      "differences": "这一试验只需要局部前向响应。应在多组排放、降水和混合背景下复算。若目标换成识别瞬时 Vd，就要另设评价量，累计预测更准无法替代这项验证。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    }
+  ]
+}
