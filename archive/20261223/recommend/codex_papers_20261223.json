@@ -1,0 +1,117 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-23",
+  "brief": "给观测定权重前，先问三个问题。它对目标过程敏感吗？换一个参照来源，误差估计还稳定吗？一批记录若共享误差，统一降权会丢掉哪些有用差异？今天从气溶胶廓线、土壤水分和海洋测高三个案例找检验办法。",
+  "search_notes": "不限年份检索气溶胶垂直分布与清除过程、三重配准误差估计及相关观测误差同化。核对最近七天和历史归档，查阅两篇期刊全文及一篇作者预印本。测高论文日期和图号对应 arXiv 版本，已关联期刊 DOI。文中数值不作为沉降资料的默认权重。",
+  "search_sources": [
+    "https://acp.copernicus.org/articles/19/11765/2019/acp-19-11765-2019.html",
+    "https://arxiv.org/abs/2503.09140",
+    "https://hess.copernicus.org/articles/14/2605/2010/",
+    "https://arxiv.org/pdf/2503.09140",
+    "https://hess.copernicus.org/articles/14/2605/2010/hess-14-2605-2010.pdf"
+  ],
+  "papers": [
+    {
+      "category": "关注课题组",
+      "id": "doi:10.5194/acp-19-11765-2019",
+      "title": "In situ constraints on the vertical distribution of global aerosol",
+      "title_zh": "飞机测得的粒子数廓线，能区分干沉降和湿清除吗？",
+      "authors": [
+        "Duncan Watson-Parris",
+        "Nick Schutgens",
+        "Carly Reddington",
+        "Kirsty J. Pringle",
+        "Dantong Liu",
+        "James D. Allan",
+        "Hugh Coe",
+        "Ken S. Carslaw",
+        "Philip Stier"
+      ],
+      "published": "2019-09-23",
+      "url": "https://acp.copernicus.org/articles/19/11765/2019/acp-19-11765-2019.html",
+      "source": "Atmospheric Chemistry and Physics",
+      "topics": [
+        "surface-exchange",
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "summary": "Watson-Parris 等沿飞机采样位置提取 ECHAM-HAM 模拟结果，按高度、纬度和粒径下限比较粒子数偏差，再逐项改变清除、凝并和增长等过程参数，检验哪些变化能解释实测廓线。",
+      "method": "优先看第 4.2.5 节和附图 C1–C4。作者分别调整艾特肯模态和积聚模态的干沉降速率，检查各高度的粒子数偏差。再对照图 B1 的其他过程扰动，比较同一观测量对不同机制的响应。",
+      "result": "在该模式和航迹采样条件下，调整干沉降速率没有显著改变与飞机观测对比的粒子数分布。湿沉降扰动则提示清除可能过强，尤其在南半球热带外地区。",
+      "limitations": "作者提出，干沉降作为垂直扩散下边界的处理可能影响结果。逐项扰动适合初筛，不能排除多个过程联合变化产生相似响应。",
+      "critical_assessment": "阅读者推断｜若低层敏感时段在航迹中占比很低，汇总廓线可能掩盖近地响应。可在同一次扰动中分别统计全时段底层、真实采样时刻底层和采样高度的差异，定位信号在哪一步减弱。",
+      "relevance": "对同一颗粒物模态分别扰动干沉降速度与湿清除效率，保持其他设置一致。对比站点月均浓度、独立累计干通量及仅降水期间收集的湿沉降量，按各自误差尺度标准化响应。加入哪项观测后，两种扰动最容易区分？",
+      "differences": "飞机粒子数与地面组分质量具有不同粒径和空间支持。迁移时应先匹配粒径与组分，并让浓度随宿主过程更新。该案例不能据以判定地面干沉降不重要。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "category": "水文学",
+      "id": "doi:10.5194/hess-14-2605-2010",
+      "title": "Error characterisation of global active and passive microwave soil moisture datasets",
+      "title_zh": "没有公认真值时，三份资料能否互相估计误差？",
+      "authors": [
+        "W. A. Dorigo",
+        "K. Scipal",
+        "R. M. Parinussa",
+        "Y. Y. Liu",
+        "W. Wagner",
+        "R. A. M. de Jeu",
+        "V. Naeimi"
+      ],
+      "published": "2010-12-16",
+      "url": "https://hess.copernicus.org/articles/14/2605/2010/",
+      "pdf_url": "https://hess.copernicus.org/articles/14/2605/2010/hess-14-2605-2010.pdf",
+      "source": "Hydrology and Earth System Sciences",
+      "topics": [
+        "deposition-constraints",
+        "geospatial-surface"
+      ],
+      "summary": "Dorigo 等将主动微波、被动微波和模式土壤水分组成三套同步记录。通过统一尺度和比较三者的协方差，估计各自随机误差，再检验结果对第三份资料的依赖。",
+      "method": "优先看图 3。保留 ASCAT 和 AMSR-E C 波段产品，把第三个来源从 ERA-Interim 换成 GLDAS-NOAH。并排看误差图、两次估计之差和三者同时可用的样本数。",
+      "result": "多数地区的误差空间格局相似，差异较大的区域往往共同样本较少。作者屏蔽了不足 100 组三元配对的区域，也指出达到这一数量仍可能不够。",
+      "limitations": "三套资料须测量可比的同一变量，经典方法还假设来源间误差不相关。共用输入、残留系统偏差和不同空间代表范围都会影响解释。",
+      "critical_assessment": "阅读者推断｜替换第三方产品时，可用日期也可能随之改变。若误差排名反转，可限定四份资料都有效的共同日期再比较，并按季节分块重采样，区分来源依赖与抽样波动。",
+      "relevance": "先挑一种有多套独立同窗浓度记录的物种，对照等权和由训练站估计的误差权重，检查留站偏差与权重排名稳定性。若仅更换参照就改变最可信来源，应暂缓采用固定精度排序。",
+      "differences": "浓度、累计沉降和 Vd 不是同一个量，无法直接组成三元配对。由同一浓度乘参数化 Vd 得到的沉降也不提供独立误差证据。资料不足时应直接报告缺口。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "category": "海洋科学",
+      "id": "arxiv:2503.09140",
+      "aliases": [
+        "doi:10.1002/qj.5026"
+      ],
+      "title": "On the impact of observation error correlations in data assimilation, with application to along-track altimeter data",
+      "title_zh": "观测误差彼此相关时，把整批观测统一降权够吗？",
+      "authors": [
+        "Olivier Goux",
+        "Anthony T. Weaver",
+        "Selime Gürol",
+        "Oliver Guillet",
+        "Andrea Piacentini"
+      ],
+      "published": "2025-03-12",
+      "url": "https://arxiv.org/abs/2503.09140",
+      "pdf_url": "https://arxiv.org/pdf/2503.09140",
+      "source": "arXiv 版本 · Quarterly Journal of the Royal Meteorological Society",
+      "topics": [
+        "deposition-constraints",
+        "source-sink-coupling"
+      ],
+      "summary": "作者先分析不同空间尺度上的误差，再用全球海洋模式同化带有已知相关误差的模拟卫星测高数据，比较只放大观测方差与显式描述误差相关性两种办法。",
+      "method": "优先看图 8。沿横轴改变方差放大系数，分别寻找海面高度和纬向流速分析误差的最低点，再对照非对角误差协方差方案。流速对高度的空间差异敏感，因此两项指标可能偏好不同的权重。",
+      "result": "观测误差相关尺度较短时，放大方差可弥补大部分损失。在图 8b 的 450 千米情景中，海面高度和纬向流速各自最优的放大系数为 4 和 1.5，仍不及显式处理相关误差的结果。",
+      "limitations": "研究使用模拟沿轨观测，误差结构可控。作者指出相关尺度较长时需关注优化问题的条件数，协方差设定会影响收敛。",
+      "critical_assessment": "阅读者推断｜同批样品的共同偏差可能主要影响绝对水平，而样品间差值仍较可靠。统一降权会连同这些差异一起削弱。可注入已知批次偏移和独立噪声，分别检验均值及站间差值恢复。",
+      "relevance": "把同仪器批次或存在重叠窗口的记录分组，比较独立误差、按组统一降权和组内相关误差三种损失。整批留出，分别评价窗口总量、站间梯度与区间覆盖率。改进能否延续到另一批仪器？",
+      "differences": "沿轨空间相关长度不能直接移植为采样时间相关长度。需先从重复测量或质控记录估计误差相关，不能把天气引起的真实浓度共变都算进误差。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    }
+  ]
+}
