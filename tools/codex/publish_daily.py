@@ -116,6 +116,13 @@ def validate(payload, repo):
                     or category != category.strip() or category == '其他学科'
                     or any(char in category for char in '<>\r\n')):
                 raise ValueError('Use 关注课题组, 环境与大气模型 or a short discipline for category')
+        names = paper.get('group_authors')
+        if names is not None or (category == '关注课题组' and run_date >= date(2026, 12, 25)):
+            if (category != '关注课题组' or not isinstance(names, list) or not names
+                    or any(not isinstance(n, str) or not n.strip() or n.strip() != n
+                           or len(n) > 100 or any(c in n for c in '<>\r\n') for n in names)
+                    or len(set(names)) != len(names)):
+                raise ValueError('Provide distinct public researcher names in group_authors for 关注课题组 only')
         published = date.fromisoformat(paper['published'])
         if published > run_date:
             raise ValueError('Cannot recommend a future publication')
@@ -209,6 +216,8 @@ def sidebar_block(payload, daypath):
                     'evidence': paper['relevance']}
             if paper.get('category'):
                 meta['category'] = paper['category']
+            if paper.get('group_authors'):
+                meta['group_authors'] = paper['group_authors']
             attr = html.escape(json.dumps(meta, ensure_ascii=False), quote=True)
             title = html.escape(paper['title'])
             lines.append(f'      * <a class="dpr-sidebar-item-link dpr-sidebar-item-structured" href="#/{daypath}/{slug(paper)}" data-sidebar-item="{attr}">{title}</a>')
@@ -246,7 +255,7 @@ def output_files(payload, repo):
                          'tags': ', '.join('query:' + t for t in paper['topics']),
                          'source': paper['source'], 'selection_source': 'codex-subscription',
                          'evidence_level': paper['evidence_level'], 'abstract_en': ''})
-        for field in ('critical_assessment', 'differences', 'category'):
+        for field in ('critical_assessment', 'differences', 'category', 'group_authors'):
             if paper.get(field):
                 metadata[-1][field] = paper[field]
     outputs[f'docs/{daypath}/papers.meta.json'] = json_text(

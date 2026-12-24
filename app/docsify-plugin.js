@@ -4606,7 +4606,7 @@ window.$docsify = {
           if (sidebar) sidebar.scrollTop = 0;
           updateNavState();
           syncSidebarActiveIndicator({ animate: false });
-        });
+        }, loadReadState(), !isLandingLikePage);
         updateNavState();
         ensureNavHandlers();
         prefetchAdjacent();

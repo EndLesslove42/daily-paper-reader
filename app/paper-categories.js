@@ -116,6 +116,64 @@ window.DPRCategories = (() => {
   }
 
   const groups = '关注课题组';
+  // Public paper bylines, normalized across spelling variants and arXiv revisions.
+  const archiveResearchers = {
+    '2606.10642': ['Veronika Eyring', 'Pierre Gentine'],
+    '2606.19642': ["Pedram Hassanzadeh"],
+    '2606.23829': ["Veronika Eyring"],
+    '2606.28264': ["Hristo Chipilski"],
+    '2606.31248': ["Michael S. Pritchard"],
+    '2607.11073': ["Nicole Riemer"],
+    'codex-d3758020b2c7': ["Paul A. O’Gorman"],
+    'codex-ce8cc2a18d67': ["Tapio Schneider"],
+    'codex-a6000c3ce840': ["Sam J. Silva","Pierre Gentine"],
+    'codex-edf9a8126da8': ["Michael S. Pritchard","Tom Beucler","Pierre Gentine"],
+    'codex-7bfac0c59eff': ["Randall V. Martin"],
+    'codex-788d6b5aa5e1': ["Tapio Schneider"],
+    'codex-1287744db43a': ["Paul A. O’Gorman"],
+    'codex-c0e78c850746': ["Sam J. Silva"],
+    'codex-0733198ce2f7': ["Sam J. Silva"],
+    'codex-bbd56e6c9ff7': ["Sam J. Silva"],
+    'codex-e31e75c2bc72': ["Tapio Schneider"],
+    'codex-907bd8f768d9': ["Nicole Riemer"],
+    'codex-8da32a9de666': ["Michael S. Pritchard","Tom Beucler","Pierre Gentine"],
+    'codex-5295795eba50': ["Laure Zanna"],
+    'codex-577f4f69d66a': ["Meilin Yu"],
+    'codex-00056bfa40de': ["Tapio Schneider"],
+    'codex-f0e35d862aa6': ["Nicole Riemer"],
+    'codex-0bb100fd5fbd': ["Michael S. Pritchard","Paul A. O’Gorman","Tom Beucler","Pierre Gentine"],
+    'codex-0c895b004731': ["Michael S. Pritchard"],
+    'codex-6a6e683dceb0': ["Randall V. Martin"],
+    'codex-c90e67b98379': ["Hristo Chipilski"],
+    'codex-48d1c3c6b633': ["Sam J. Silva"],
+    'codex-834b548e3d34': ["Nicole Riemer"],
+    'codex-38c26a37b91d': ["Pierre Gentine"],
+    'codex-dca8213271e4': ["Sam J. Silva"],
+    'codex-6ac814f76f63': ["Tapio Schneider"],
+    'codex-fc7ccb9bc9df': ["Paul A. O’Gorman"],
+    'codex-6fc382237ad9': ["Sam J. Silva"],
+    'codex-40a6b68993da': ["Duncan Watson-Parris"],
+    'codex-c1047019d0e6': ["Pedram Hassanzadeh"],
+    'codex-63cc3ed0ca37': ["Duncan Watson-Parris"],
+    'codex-71156a858352': ["Tom Beucler","Veronika Eyring"],
+    'codex-69858de51eba': ["Nicole Riemer"],
+    'codex-48ea7f9e0e89': ["Randall V. Martin"],
+    'codex-bc2fb9e883f0': ["Nicole Riemer"],
+    'codex-e677f7fc3c5a': ["Meilin Yu"],
+    'codex-c5b3fb642c2d': ["Tapio Schneider","Tom Beucler"],
+    'codex-8f4e86f898c5': ["Randall V. Martin"],
+    'codex-034ca08a34f5': ["Sam J. Silva"],
+    'codex-774f6fc4819f': ["Duncan Watson-Parris"],
+    'codex-339e806b5151': ["Randall V. Martin"],
+    'codex-451a86545d97': ["Paris Perdikaris"],
+    'codex-b97ee7505878': ["Nils Thuerey"],
+    'codex-cf791807e0cc': ["Tapio Schneider"],
+    'codex-4487313ca7cb': ["Sam J. Silva"],
+    'codex-2703529fb856': ["Pedram Hassanzadeh","Laure Zanna"],
+    'codex-785951b146ba': ["Duncan Watson-Parris"],
+  };
+  const researchers = new WeakMap();
+  let researcher = '';
   const environment = '环境与大气模型';
   const other = '其他学科';
   let selected = '';
@@ -129,6 +187,16 @@ window.DPRCategories = (() => {
     if (!field) return;
     const category = field === groups || field === environment ? field : other;
     link.dataset.category = category;
+    if (category === groups) {
+      const names = payload.group_authors || archiveResearchers[key] || [];
+      researchers.set(link, names);
+      if (names.length) {
+        const label = document.createElement('div');
+        label.className = 'dpr-group-byline';
+        label.textContent = names.join(' · ');
+        link.prepend(label);
+      }
+    }
     if (category === other) {
       link.dataset.discipline = field;
       const badge = document.createElement('span');
@@ -138,7 +206,15 @@ window.DPRCategories = (() => {
     }
   }
 
-  function mount(paperId, onChange) {
+  const statusKey = 'dpr_paper_status_v1';
+  const labels = { unread: '未读', read: '已阅未下载', downloaded: '已下载' };
+  let statusFilter = '';
+  function loadStatuses() {
+    try {
+      return JSON.parse(localStorage.getItem(statusKey)) || {};
+    } catch { return {}; }
+  }
+  function mount(paperId, onChange, priorReads, autoRead) {
     const nav = document.querySelector('.sidebar-nav');
     if (!nav) return;
     const links = Array.from(nav.querySelectorAll('a.dpr-sidebar-item-link[data-category]'));
@@ -148,6 +224,55 @@ window.DPRCategories = (() => {
     if (!archiveRow) return;
 
     const current = links.find(link => link.hash === '#/' + paperId);
+    const overrides = loadStatuses();
+    const ids = new Map(links.map(link => [link, link.hash.slice(2)]));
+    const states = new Map();
+    const badges = new Map();
+    const editors = new Map();
+    const statusMenu = document.createElement('select');
+    statusMenu.setAttribute('aria-label', '按阅读状态筛选');
+    function updateState(link, value) {
+      states.set(link, value);
+      const badge = badges.get(link);
+      badge.textContent = labels[value];
+      badge.dataset.status = value;
+      const editor = editors.get(link);
+      if (editor) editor.value = value;
+    }
+    for (const link of links) {
+      const id = ids.get(link);
+      const badge = link.querySelector('.dpr-read-badge') || document.createElement('span');
+      badge.className = 'dpr-read-badge';
+      link.querySelector('.dpr-sidebar-meta-line').prepend(badge);
+      badges.set(link, badge);
+      const fallback = priorReads[id] || (link === current && autoRead) ? 'read' : 'unread';
+      updateState(link, Object.hasOwn(labels, overrides[id]) ? overrides[id] : fallback);
+    }
+    function addEditor(anchor, link) {
+      if (!link) return;
+      const editor = document.createElement('select');
+      editor.className = 'dpr-read-editor';
+      editor.title = '手动设置阅读状态，保存在此浏览器';
+      editor.setAttribute('aria-label', '设置论文阅读状态');
+      for (const [key, label] of Object.entries(labels)) editor.add(new Option(label, key));
+      editor.value = states.get(link);
+      editors.set(link, editor);
+      editor.onchange = () => {
+        const next = editor.value;
+        try {
+          const latest = loadStatuses();
+          latest[ids.get(link)] = next;
+          localStorage.setItem(statusKey, JSON.stringify(latest));
+        } catch {
+          editor.value = states.get(link);
+          window.alert('浏览器无法保存阅读状态，请检查本地存储设置。');
+          return;
+        }
+        updateState(link, next);
+        show();
+      };
+      anchor.before(editor);
+    }
     const title = document.querySelector('.markdown-section .dpr-title-bar');
     if (current?.dataset.discipline && title) {
       const tag = current.querySelector('.dpr-discipline').cloneNode(true);
@@ -164,8 +289,15 @@ window.DPRCategories = (() => {
     select.setAttribute('aria-label', '筛选学科');
     select.add(new Option('全部学科', ''));
     const counts = new Map();
+    const totals = new Map();
+    const people = document.createElement('select');
+    people.setAttribute('aria-label', '按老师筛选论文');
+    people.add(new Option('全部老师', ''));
     const fields = new Map();
     for (const link of links) {
+      for (const name of researchers.get(link) || []) {
+        totals.set(name, (totals.get(name) || 0) + 1);
+      }
       const { category, discipline: field } = link.dataset;
       counts.set(category, (counts.get(category) || 0) + 1);
       if (field) fields.set(field, (fields.get(field) || 0) + 1);
@@ -176,13 +308,22 @@ window.DPRCategories = (() => {
     if (!counts.has(selected)) selected = '';
     if (!fields.has(discipline)) discipline = '';
     select.value = discipline;
+    for (const name of [...totals.keys()].sort((a, b) => a.localeCompare(b, 'en'))) {
+      people.add(new Option(name + ' · ' + totals.get(name) + ' 篇', name));
+    }
+    if (!totals.has(researcher)) researcher = '';
+    people.value = researcher;
     const list = document.createElement('ul');
     list.className = 'dpr-category-papers';
     const controls = document.createElement('div');
     controls.className = 'dpr-category-controls';
     // Docsify closes the mobile drawer on bubbling clicks. Filters stay in the drawer.
     controls.addEventListener('click', event => event.stopPropagation());
-    controls.append(buttons, select);
+    controls.append(buttons, select, people, statusMenu);
+    statusMenu.onchange = () => {
+      statusFilter = statusMenu.value;
+      show();
+    };
     panel.append(controls, list);
     archiveRow.before(panel);
 
@@ -203,17 +344,32 @@ window.DPRCategories = (() => {
         button.setAttribute('aria-pressed', String(button.value === selected));
       }
       select.hidden = selected !== other;
-      list.hidden = !selected;
-      if (selected) {
+      people.hidden = selected !== groups;
+      const matches = links.filter(link =>
+        (!selected || link.dataset.category === selected) &&
+        (selected !== groups || !researcher || researchers.get(link)?.includes(researcher)) &&
+        (selected !== other || !discipline || link.dataset.discipline === discipline));
+      statusMenu.replaceChildren(new Option('全部状态 · ' + matches.length, ''));
+      for (const [key, label] of Object.entries(labels)) {
+        statusMenu.add(new Option(label + ' · ' + matches.filter(link => states.get(link) === key).length, key));
+      }
+      statusMenu.value = statusFilter;
+      list.hidden = !selected && !statusFilter;
+      list.replaceChildren();
+      if (!list.hidden) {
         archiveRow.classList.add('dpr-archive-hidden');
-        for (const link of links) {
-          if (link.dataset.category !== selected) continue;
-          if (selected === other && discipline && link.dataset.discipline !== discipline) continue;
+        for (const link of matches) {
+          if (statusFilter && states.get(link) !== statusFilter) continue;
           const item = link.closest('li');
           const placeholder = document.createComment('paper');
           positions.set(item, placeholder);
           item.replaceWith(placeholder);
           list.append(item);
+        }
+        if (!positions.size) {
+          const empty = document.createElement('li');
+          empty.textContent = '没有匹配的论文，可切换到全部状态';
+          list.append(empty);
         }
       } else {
         for (const day of archiveRow.querySelectorAll('li:not(.sidebar-day-collapsed) > ul.sidebar-day-content')) {
@@ -234,6 +390,7 @@ window.DPRCategories = (() => {
       button.onclick = () => {
         if (selected !== category) {
           selected = category;
+          researcher = people.value = '';
           discipline = '';
           select.value = '';
           show();
@@ -245,6 +402,47 @@ window.DPRCategories = (() => {
       discipline = select.value;
       show();
     };
+    function filterBy(name) {
+      selected = groups;
+      researcher = people.value = name;
+      show();
+    }
+    people.onchange = () => filterBy(people.value);
+    // Keep filters outside the paper anchor so keyboard navigation remains accessible.
+    function addByline(anchor, names) {
+      if (!names?.length) return;
+      const row = document.createElement('div');
+      row.className = 'dpr-group-row';
+      row.append('关注课题组');
+      for (const name of names) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.textContent = name + ' · ' + totals.get(name) + ' 篇';
+        chip.title = '在左栏查看 ' + name + ' 的相关论文';
+        chip.onclick = event => {
+          event.stopPropagation();
+          filterBy(name);
+          const sidebar = nav.closest('.sidebar');
+          if (sidebar && sidebar.getBoundingClientRect().left < -1) {
+            document.querySelector('.sidebar-toggle')?.click();
+          }
+          controls.scrollIntoView({block: 'nearest'});
+        };
+        row.append(chip);
+      }
+      anchor.before(row);
+    }
+    document.querySelectorAll('.markdown-section .dpr-group-row, .markdown-section .dpr-read-editor').forEach(row => row.remove());
+    if (title && current) addByline(title, researchers.get(current));
+    if (title && current) addEditor(title, current);
+    if (!current) {
+      const byHash = new Map(links.map(link => [link.hash, link]));
+      for (const a of document.querySelectorAll('.markdown-section li > a[href^="#/"]')) {
+        const link = byHash.get(a.hash);
+        addByline(a, researchers.get(link));
+        addEditor(a, link);
+      }
+    }
     show(false);
   }
   return { classify, mount, reset: () => restore() };
