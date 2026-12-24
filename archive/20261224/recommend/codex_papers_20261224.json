@@ -1,0 +1,144 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-24",
+  "brief": "替代模块跑得慢，先分清时间花在哪里。今天从 WRF 辐射驱动、Fortran 与 Python 接口、硬件实测选型和公平基线四个角度，设计一次能判断是否值得扩大替代范围的计时试验。",
+  "search_notes": "不限年份检索大气模式在线耦合、CPU 与 GPU 推理、目标设备上的网络压缩及科学计算加速基线，核对近期及历史归档。两篇 GMD 阅读期刊正文，另两篇按 arXiv 首发日及原文版本记录。没有将移动设备延迟或辐射模块倍率外推为 CMAQ 整机收益。",
+  "search_sources": [
+    "https://gmd.copernicus.org/articles/18/1917/2025/gmd-18-1917-2025.html",
+    "https://gmd.copernicus.org/articles/16/199/2023/",
+    "https://arxiv.org/abs/1804.03230",
+    "https://arxiv.org/abs/2407.07218",
+    "https://arxiv.org/pdf/1804.03230",
+    "https://arxiv.org/pdf/2407.07218"
+  ],
+  "papers": [
+    {
+      "category": "环境与大气模型",
+      "id": "doi:10.5194/gmd-16-199-2023",
+      "title": "WRF–ML v1.0: a bridge between WRF v4.3 and machine learning parameterizations and its application to atmospheric radiative transfer",
+      "title_zh": "WRF–ML 如何分别计量网络推理与回嵌后的辐射驱动耗时？",
+      "authors": [
+        "Xiaohui Zhong",
+        "Zhijian Ma",
+        "Yichen Yao",
+        "Lifei Xu",
+        "Yuan Wu",
+        "Zhibin Wang"
+      ],
+      "published": "2023-01-06",
+      "url": "https://gmd.copernicus.org/articles/16/199/2023/",
+      "source": "Geoscientific Model Development",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "summary": "作者将全连接网络和双向长短期记忆网络接入 WRF 辐射驱动。模型选型同时考察独立推理、接入后的驱动耗时，以及三天预报中近地气温和风速相对原模式的偏离。",
+      "method": "优先对照图 6 和表 3。图 6 在 Xeon Platinum 8269CY 与 Tesla T4 上量推理时间，表 3 用 WRF 内部计时函数量整个辐射驱动。比较参数量相近的 B、E 两个模型，能看出运算结构对延迟的影响。",
+      "result": "原 RRTMG 辐射驱动在该配置下约需 1441 毫秒。GPU 推理时，除 E 外的代理方案在驱动层面至少快 3 倍。E 推理最慢，却在近地气温和风速对照中表现最好。",
+      "limitations": "作者明确指出硬件升级和算法替代的贡献难以分开。计时边界是辐射驱动，三天原模式对照也不能证明长期稳定或实测精度。",
+      "critical_assessment": "阅读者推断｜若沉降模块占总耗时很小，放大推理倍率的实际价值有限。先测原模块在关键路径上的占比 f，其他耗时不变且替代成本趋零时，理论加速上限为 1/(1−f)。可用同一算例实测检验这一假设。",
+      "relevance": "固定网格、进程数和输出频率，对原方案、CPU 轻量网络及 GPU 版本分别量纯推理、含打包传输的沉降调用和整段模拟墙钟时间。同时检查逐物种累计干沉降与浓度偏差。哪个版本真正缩短完成一个模拟日的时间？",
+      "differences": "辐射和地表沉降的输入形状、调用频率及每次计算量不同。扩大边界前先记录相邻过程共享哪些中间量，避免重复计算抵消收益。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "category": "环境与大气模型",
+      "id": "doi:10.5194/gmd-18-1917-2025",
+      "title": "A Fortran–Python interface for integrating machine learning parameterization into earth system models",
+      "title_zh": "单进程运行顺畅，为什么一上多进程耦合开销就变大？",
+      "authors": [
+        "Tao Zhang",
+        "Cyril Morcrette",
+        "Meng Zhang",
+        "Wuyin Lin",
+        "Shaocheng Xie",
+        "Ye Liu",
+        "Kwinten Van Weverberg",
+        "Joana Rodrigues"
+      ],
+      "published": "2025-03-24",
+      "url": "https://gmd.copernicus.org/articles/18/1917/2025/gmd-18-1917-2025.html",
+      "source": "Geoscientific Model Development",
+      "topics": [
+        "source-sink-coupling",
+        "deposition-surrogates"
+      ],
+      "summary": "作者为 Fortran 地球系统模式接入 Python 参数化，用对流触发和野火模型检验接口。对部署最有价值的是他们同时记录内存、网络复杂度和进程布局。",
+      "method": "优先看图 10。把各配置下引入机器学习后的表现与本配置对照组比较。单柱用一个进程，ne4 用单节点 64 个进程，ne30 用十个节点、每节点 128 个进程。",
+      "result": "论文报告的计算开销在三种配置下分别约为 9%、23% 和 28%。作者将开销上升主要归因于节点内资源竞争，也指出每步多次跨语言调用会加重负担。",
+      "limitations": "这些数字涵盖参数化运行开销，无法单独给出语言接口成本。文中接口未使用 GPU，不能用它估计主机与显卡间的数据搬运时间。",
+      "critical_assessment": "阅读者推断｜三种配置同时改变了分辨率和并行布局，进程数效应仍需单独测量。可固定全域网格和总进程数，仅改变每节点进程密度，查看最慢进程耗时和峰值内存。",
+      "relevance": "在独立计时程序中回放同一批输入，对比纯打包、跨语言原样返回、完整推理三种路径。再固定每进程推理线程数，比较逐物种调用与合并调用的总时间和峰值内存。批量增大后，节省的是调用次数还是计算时间？",
+      "differences": "空调用只用于测量，不能用来推进物理状态。实际回嵌需恢复完整计算，并核对合并前后的物种顺序、单位和数值一致性。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "category": "计算机与 AI",
+      "id": "arxiv:1804.03230",
+      "title": "NetAdapt: Platform-Aware Neural Network Adaptation for Mobile Applications",
+      "title_zh": "NetAdapt 如何用目标设备的实测延迟选择网络宽度？",
+      "authors": [
+        "Tien-Ju Yang",
+        "Andrew Howard",
+        "Bo Chen",
+        "Xiao Zhang",
+        "Alec Go",
+        "Mark Sandler",
+        "Vivienne Sze",
+        "Hartwig Adam"
+      ],
+      "published": "2018-04-09",
+      "url": "https://arxiv.org/abs/1804.03230",
+      "pdf_url": "https://arxiv.org/pdf/1804.03230",
+      "source": "arXiv 首发 · ECCV 2018",
+      "topics": [
+        "deposition-surrogates"
+      ],
+      "summary": "给定预训练网络和部署设备，作者逐轮收紧延迟预算，比较压缩不同层的候选方案。候选先短暂微调以恢复精度，最终方案再充分训练。",
+      "method": "优先看图 4。作者在目标 CPU 上预先测量分层延迟，用查表估算整网延迟，再与真实运行时间对照。表 1 展示了按运算量选择网络可能出现的排序错误。",
+      "result": "文中一组移动端网络比较中，乘加运算少 19% 的方案实际延迟反而长 29%。在所测 Pixel 1 单大核配置中，查表估计与实测延迟高度相关。",
+      "limitations": "结果基于移动端卷积网络和特定运行库。原文没有提供服务器上注意力模块、跨进程竞争或 Fortran 接口的延迟预测。",
+      "critical_assessment": "阅读者推断｜若推理后端会融合相邻算子，分层计时求和可能排错候选。可先选少量宽度和批量组合，比较查表预测与完整调用的排序，误差大时直接实测入围模型。",
+      "relevance": "在实际部署 CPU 上，固定线程和生产批量，对比缩窄隐藏层、减少层数和轻量全连接基线。令各方案达到同一留区误差门槛，再按回嵌延迟中位数与高分位数选型。最快结构是否随每进程网格数改变？",
+      "differences": "原任务以分类准确率筛选。过程代理还要设置少见物种误差、非负性和在线累计量门槛，防止只保住平均精度。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "category": "数学与科学计算",
+      "id": "arxiv:2407.07218",
+      "aliases": [
+        "doi:10.1038/s42256-024-00897-5"
+      ],
+      "title": "Weak baselines and reporting biases lead to overoptimism in machine learning for fluid-related partial differential equations",
+      "title_zh": "流体机器学习的加速结论，经得住更强的数值基线吗？",
+      "authors": [
+        "Nick McGreivy",
+        "Ammar Hakim"
+      ],
+      "published": "2024-07-09",
+      "url": "https://arxiv.org/abs/2407.07218",
+      "pdf_url": "https://arxiv.org/pdf/2407.07218",
+      "source": "arXiv 首发 · Nature Machine Intelligence",
+      "topics": [
+        "source-sink-coupling",
+        "deposition-surrogates"
+      ],
+      "summary": "作者系统审查流体相关偏微分方程求解论文，考察声称优于传统方法的研究是否比较了相当精度下的成本，以及传统对照是否足够高效。",
+      "method": "优先看第 6.1.5 节和表 2。跟踪作者如何为具体案例重新选择数值对照，再用等精度比时间、等时间比精度两条规则检查结论。",
+      "result": "按作者的判据，声称胜过传统数值方法的 76 篇中有 60 篇使用了较弱的比较基线。该比例描述特定筛选样本，不能换算成新方法失败的概率。",
+      "limitations": "研究对象是流体方程求解。优质对照随问题、硬件和容许误差变化，审查结果不能直接判断某个参数化模块能否加速。",
+      "critical_assessment": "阅读者推断｜若原模块存在可消除的重复计算，代理相对原版的优势可能来自实现优化。应增加保持原公式、只复用公共量的版本，复测代理还能节省多少时间。",
+      "relevance": "同一套输入下比较原版、优化后的原公式和代理，报告相对两条基线的整模式墙钟时间与累计沉降误差。若代理仅胜过原版，扩大替代边界后能否超过优化基线？",
+      "differences": "这里保留化学输送宿主。分辨率、积分步长和输出设置应先固定，若另做降频调用试验，单列其数值影响和耗时。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    }
+  ]
+}
