@@ -1,0 +1,106 @@
+{
+  "generator": "codex-subscription",
+  "date": "2026-12-25",
+  "brief": "同一组月累计量能容纳多少套过程解释？今天先看如何画出相容参数范围，再看湿沉降地图的偏差从哪里被修正，最后用跨环境学习的反例设计留区检验。",
+  "search_notes": "不限年份。检索地球系统代理校准、硫氮湿沉降降水偏差与跨环境泛化，结合近七天归档去重。前两篇核读期刊全文，第三篇按 arXiv 首发日期收录，仅核对摘要与版本。三篇均未独立验证分钟级干沉降速度。",
+  "search_sources": [
+    "https://gmd.copernicus.org/articles/14/7659/2021/",
+    "https://acp.copernicus.org/articles/22/12749/2022/",
+    "https://arxiv.org/abs/2010.05761"
+  ],
+  "papers": [
+    {
+      "category": "关注课题组",
+      "group_authors": [
+        "Duncan Watson-Parris"
+      ],
+      "id": "doi:10.5194/gmd-14-7659-2021",
+      "aliases": [],
+      "title": "Model calibration using ESEm v1.1.0 – an open, scalable Earth system emulator",
+      "title_zh": "用 ESEm 校准地球系统模型，一个目标能容纳多少种参数组合？",
+      "authors": [
+        "D. Watson-Parris",
+        "A. Williams",
+        "L. Deaconu",
+        "P. Stier"
+      ],
+      "published": "2021-12-20",
+      "source": "Geoscientific Model Development",
+      "topics": [
+        "deposition-constraints",
+        "deposition-surrogates"
+      ],
+      "summary": "昂贵模式只能运行有限次，怎样探索与观测相容的参数范围？ESEm 将集合输出与采样位置和时间匹配，学习输入到模式响应的映射，再在代理上采样。",
+      "method": "优先看图 6。固定相对基准期升温 1.2 K 的目标，作者用马尔可夫链蒙特卡洛采样，展示气溶胶光学厚度变化和累计二氧化碳排放变化的联合分布。",
+      "result": "气溶胶冷却作用减弱时，同一升温目标下剩余碳预算随之缩小。图中可直接看到两个输入之间的权衡。",
+      "limitations": "作者提醒气溶胶寿命短，影响越过阈值的时间，长期稳定温度仍要求二氧化碳净零排放。",
+      "critical_assessment": "阅读者推断：若代理只在集合整体上表现良好，在满足观测的狭窄区域仍可能误判哪些组合可行。沿联合分布长轴和两侧边界抽点回跑宿主，检查接受与拒绝结论是否翻转。",
+      "relevance": "先用前向模拟分别扰动排放倍率与干沉降强度，按实际采样窗积分通量。比较只用月干沉降量和追加独立浓度后的可行区宽度与留站误差。浓度经过输送与化学反馈后，能否排除同样匹配累计量的高排放组合？",
+      "differences": "图中是气候情景的低维反推。迁移时先检验少数过程系数，不能由此假定全部网络权重可辨识或宿主已有梯度。",
+      "url": "https://gmd.copernicus.org/articles/14/7659/2021/",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "category": "环境与大气模型",
+      "id": "doi:10.5194/acp-22-12749-2022",
+      "title": "Long-term regional trends of nitrogen and sulfur deposition in the United States from 2002 to 2017",
+      "title_zh": "美国氮硫沉降长期趋势中，降水订正和站点订正各改变了什么？",
+      "authors": [
+        "S. E. Benish",
+        "J. O. Bash",
+        "K. M. Foley",
+        "K. W. Appel",
+        "C. Hogrefe",
+        "R. Gilliam",
+        "G. Pouliot"
+      ],
+      "published": "2022-09-30",
+      "source": "Atmospheric Chemistry and Physics",
+      "topics": [
+        "deposition-constraints",
+        "surface-exchange"
+      ],
+      "summary": "研究使用美国 EQUATES 模拟与监测网络分析 2002—2017 年氮硫沉降。值得关注的是如何分步处理降水输入偏差和湿沉降残余偏差。",
+      "method": "优先看式（1）和（2）。先按 PRISM 与 WRF 年降水量之比调整模拟湿沉降，再由符合完整性要求的 NTN 站点估算偏差并空间插值，按偏差场做第二次调整。",
+      "result": "融合后的湿沉降相对未调整结果偏差减小、相关性提高。作者指出美国西部等区域仍需补充监测，复杂地形的降水估计也需要改进。",
+      "limitations": "正文采用年度订正，并引用早期 CMAQ 版本的交叉验证。年尺度表现无法说明每场降水的清除效率。",
+      "critical_assessment": "阅读者推断：相同年雨量可来自污染积累前或积累后的降雨，年比值订正会保留这种时序误差。可在总雨量近似的月份按降雨时序偏差分组，看残差是否仍有系统差异。",
+      "relevance": "按站点整组留出，比较原模拟、只订正雨量、再加训练站偏差场三种结果，分别报告湿沉降量与降水加权离子浓度偏差。若只有累计量改善，雨水化学是否仍然偏低？",
+      "differences": "这是输出场订正，无法直接定位清除参数。湿沉降不能作为干沉降速度标签，同一样品派生出的量与浓度也不能重复计作独立证据。",
+      "url": "https://acp.copernicus.org/articles/22/12749/2022/",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "category": "计算机与 AI",
+      "id": "arxiv:2010.05761",
+      "title": "The Risks of Invariant Risk Minimization",
+      "title_zh": "多个环境都适用的预测规则，为什么换个区域仍可能失效？",
+      "authors": [
+        "Elan Rosenfeld",
+        "Pradeep Ravikumar",
+        "Andrej Risteski"
+      ],
+      "published": "2020-10-12",
+      "source": "arXiv",
+      "topics": [
+        "geospatial-surface",
+        "deposition-constraints"
+      ],
+      "summary": "作者研究不变风险最小化（IRM）在分类任务中何时能找回跨环境稳定的预测规则。这里的关键是训练环境提供了哪些足以分辨伪相关的变化。",
+      "method": "优先看线性分类下最优解能否恢复不变预测器的条件，再对照非线性失效构造。本条仅按摘要导读，未核对定理细节。",
+      "result": "在作者设定下，线性情形存在成功和失败条件，非线性情形中训练与测试分布差异较大时可能严重失效。",
+      "limitations": "仅核读摘要，首发于 2020 年，页面列出 2021 年 3 月修订。不能从摘要推定实际站网所需的区域数量。",
+      "critical_assessment": "阅读者推断：如果各训练区的温度和植被覆盖始终同步变化，按行政区分组可能无法暴露模型对植被的依赖。可专门留出两者相关方向改变的区域，与普通留区对比。",
+      "relevance": "在相同训练样本和模型容量下比较合并训练与按区域加入不变性约束，按整站留出并剔除重叠窗口。分别看共同气象范围内的最差区域误差与范围外误差。收益是否只出现在与训练区相似的站点？",
+      "differences": "原文研究分类目标。连续通量受采样窗口和空间代表性影响，需先统一观测算子。跨区稳定也不足以证明某条物理路径的贡献。",
+      "url": "https://arxiv.org/abs/2010.05761",
+      "section": "quick",
+      "evidence_level": "abstract",
+      "novelty": "method-backfill"
+    }
+  ]
+}
