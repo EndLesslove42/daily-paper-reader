@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-27",
+  "generator": "codex-subscription",
+  "brief": "多份资料一起训练时，先拆开三个问题。模拟偏差是否随环境改变？加入一个统计量，究竟排除了哪些错误参数？复杂的任务加权能否胜过调好正则化的简单基线？",
+  "search_notes": "不限年份检索多保真融合、陆面通量多指标校准与多任务优化对照，排除已推多数据流同化和任务分组研究。三篇核读全文。首篇按期刊卷期日期，第三篇按预印本首发日收录。没有一篇直接验证由稀疏月沉降量恢复瞬时沉降速度。",
+  "search_sources": [
+    "https://gmd.copernicus.org/articles/17/5779/2024/",
+    "https://arxiv.org/abs/2201.04122",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5332612/",
+    "https://arxiv.org/pdf/2201.04122"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.1098/rspa.2016.0751",
+      "title": "Nonlinear information fusion algorithms for data-efficient multi-fidelity modelling",
+      "title_zh": "同一个模拟值，能否对应不同的实测修正？",
+      "authors": [
+        "P. Perdikaris",
+        "M. Raissi",
+        "A. Damianou",
+        "N. D. Lawrence",
+        "G. E. Karniadakis"
+      ],
+      "group_authors": [
+        "Paris Perdikaris"
+      ],
+      "category": "关注课题组",
+      "published": "2017-02-01",
+      "source": "Proceedings of the Royal Society A",
+      "topics": [
+        "deposition-constraints",
+        "deposition-surrogates"
+      ],
+      "summary": "当低成本模拟与高精度结果之间的关系随输入改变时，固定比例校正可能漏掉重要差异。作者将原始输入和低保真模型预测一起送入下一层高斯过程，学习条件化的修正关系。",
+      "method": "优先看图 3b 和图 4。前者固定 50 个低保真点，把高保真点从 6 个增至 30 个，每种规模随机重复 100 次。后者解释了为什么加入原始输入后，相同低保真输出也能得到不同修正。",
+      "result": "在这个构造算例里，非线性自回归高斯过程用较少高保真样本就能较好恢复目标曲线，线性自回归方法未能同样利用低保真数据。",
+      "limitations": "文中算法流程假设样本位置逐层嵌套且观测无噪声。稀疏站点的测量误差和采样缺口需要另行处理。",
+      "critical_assessment": "阅读者推断：若某种气象条件只出现在一套仪器上，输入依赖的修正可能学到仪器偏差。先限定到不同来源共同覆盖的环境范围，再整套留出一个来源，检查修正方向是否稳定。",
+      "relevance": "把模式干沉降通量按真实采样时段积分，在独立干沉降观测上比较统一比例、仅用模拟累计量的非线性校正、再加入窗口气象统计量三组。看留站误差与分季偏差。气象信息能否解释模拟累计量接近却观测不同的样本？",
+      "differences": "先把两侧变成同一观测量。模拟 Vd 与月沉降量量纲不同，不能直接视为同一变量的两档精度。输出校正的收益仍需通过宿主反馈试验才能归因到过程。",
+      "url": "https://doi.org/10.1098/rspa.2016.0751",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "id": "doi:10.5194/gmd-17-5779-2024",
+      "category": "环境与大气模型",
+      "title": "Exploring the potential of history matching for land surface model calibration",
+      "title_zh": "季节斜率能排除哪些靠全年误差分不出的参数组合？",
+      "authors": [
+        "N. Raoult",
+        "S. Beylat",
+        "J. M. Salter",
+        "F. Hourdin",
+        "V. Bastrikov",
+        "C. Ottlé",
+        "P. Peylin"
+      ],
+      "source": "Geoscientific Model Development",
+      "published": "2024-08-01",
+      "topics": [
+        "surface-exchange",
+        "deposition-constraints"
+      ],
+      "summary": "作者用 ORCHIDEE 默认参数生成净生态系统交换和潜热通量伪观测并加噪声，比较变分同化与逐轮排除不相容参数组合的历史匹配法。已知真值让他们能检查拟合改善后是否仍保留正确参数。",
+      "method": "优先看图 7b、7c，再看图 8。分别以春、秋斜率筛选，比较哪些参数范围收窄。最后把多个指标合用，检查真值是否仍在保留区域。",
+      "result": "秋季斜率为叶龄和根系深度等参数增加了约束。多指标联合后，未被排除的空间仅占原来的 0.01%，仍包含真值。部分变分试验虽贴合通量，却未能在所得参数分布中保留真值。",
+      "limitations": "该试验用真实气象驱动同一个陆面模型生成和拟合伪观测。保留空间比例依赖参数范围、误差设定和判别阈值，不能解释为后验概率。",
+      "critical_assessment": "阅读者推断：季节斜率和全年误差源于同一条序列，缺测可能让多个指标同时偏移。对同一真值反复施加连续缺测与驱动偏差，同时报告误排真值的频率和剩余参数范围。",
+      "relevance": "在合成试验里先只用完整采样窗的月累计误差，再加跨月季节斜率，最后加独立浓度。同步扰动排放和混合，比较干沉降参数真值保留率与留年误差。斜率究竟缩小了哪一组参数的不确定性？",
+      "differences": "月尺度须有连续可比月份才能计算斜率。单个月量不能拆出月内温度分箱通量，新增统计量也没有增加独立样本数。",
+      "url": "https://gmd.copernicus.org/articles/17/5779/2024/",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "id": "arxiv:2201.04122",
+      "category": "计算机与 AI",
+      "title": "In Defense of the Unitary Scalarization for Deep Multi-Task Learning",
+      "title_zh": "多任务损失直接相加，和复杂梯度算法相比差多少？",
+      "authors": [
+        "Vitaly Kurin",
+        "Alessandro De Palma",
+        "Ilya Kostrikov",
+        "Shimon Whiteson",
+        "M. Pawan Kumar"
+      ],
+      "published": "2022-01-11",
+      "source": "arXiv",
+      "pdf_url": "https://arxiv.org/pdf/2201.04122",
+      "topics": [
+        "deposition-surrogates",
+        "deposition-constraints"
+      ],
+      "summary": "多任务优化的改善，究竟来自专门处理任务冲突，还是来自对共享网络的正则化？作者给直接相加的任务损失配上常规正则化，再与多种梯度调整方法对照。",
+      "method": "优先看图 2。对照 CelebA 上的预测表现与训练耗时，检查更复杂的更新规则能否抵消额外开销。再对照第 6 节的调参预算说明。",
+      "result": "在该图的实验条件下，专用多任务方法耗时更长，表现没有超过直接相加基线。论文并未证明所有任务都适合等权。",
+      "limitations": "作者说明网格搜索受算力限制，额外调参可能使部分方法获益。本条核读 2023 年 3 月修订版。",
+      "critical_assessment": "阅读者推断：多来源实测数据中，若稀疏任务很少进入批次，即使名义上等权，训练仍会偏向常出现的来源。固定每个来源参与更新的次数，再比较梯度算法，才能区分采样和优化的贡献。",
+      "relevance": "固定模拟预训练起点与批次顺序，先按各观测误差尺度无量纲化并在来源内取平均。以等权和加常规正则为基线，对照梯度投影。分别记录最差留站误差、未观测物种相对模拟参考的退化和训练耗时。哪项收益只靠均衡采样就能得到？",
+      "differences": "视觉任务基准不覆盖异步观测及长窗口积分。需先为每种资料建立观测算子，避免重复计算同源派生量。模拟技能保持和自然过程验证分开报告。",
+      "url": "https://arxiv.org/abs/2201.04122",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    }
+  ]
+}
