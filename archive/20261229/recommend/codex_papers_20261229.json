@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-29",
+  "generator": "codex-subscription",
+  "brief": "观测稀疏时，如何判断一次校准确实改善了目标过程？今天看三种检验。用独立示踪信息区分机制，按实际采样时刻重算模式统计量，再检查选择性缺测会不会颠倒模型排名。",
+  "search_notes": "不限年份检索硫酸盐路径示踪、气溶胶观测的时间配对、选择性缺测下的评估。核对近期归档，避开已推的时空代表性研究。第一、三篇核读全文，第二篇期刊 PDF 未能访问，仅按出版社摘要导读。各篇提供检验思路，均未直接识别分钟级干沉降速度。",
+  "search_sources": [
+    "https://acp.copernicus.org/articles/19/6107/2019/",
+    "https://acp.copernicus.org/articles/16/1065/2016/",
+    "https://arxiv.org/abs/1602.05352",
+    "https://arxiv.org/pdf/1602.05352"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.5194/acp-19-6107-2019",
+      "title": "Heterogeneous sulfate aerosol formation mechanisms during wintertime Chinese haze events: air quality model assessment using observations of sulfate oxygen isotopes in Beijing",
+      "title_zh": "硫酸盐浓度改善了，氧同位素是否支持同一条生成路径？",
+      "authors": [
+        "Jingyuan Shao",
+        "Qianjie Chen",
+        "Yuxuan Wang",
+        "Xiao Lu",
+        "Pengzhen He",
+        "Yele Sun",
+        "Viral Shah",
+        "Randall V. Martin",
+        "Sajeev Philip",
+        "Shaojie Song",
+        "Yue Zhao",
+        "Zhouqing Xie",
+        "Lin Zhang",
+        "Becky Alexander"
+      ],
+      "group_authors": [
+        "Randall V. Martin"
+      ],
+      "category": "关注课题组",
+      "published": "2019-05-08",
+      "source": "Atmospheric Chemistry and Physics",
+      "topics": [
+        "source-sink-coupling",
+        "deposition-constraints"
+      ],
+      "summary": "北京冬季硫酸盐偏低，可能有多种生成机制解释。作者在区域化学输送模型中加入四条气溶胶非均相氧化路径，用 2014—2015 年冬季的硫酸盐浓度检验总量，再用氧同位素异常 Δ¹⁷O 检验不同路径的相对贡献。",
+      "method": "优先看图 5。沿气溶胶 pH 轴同时看堆叠的路径贡献、总浓度和黑三角代表的同位素模拟值。先找能接近实测浓度的组合，再看它们能否同时靠近同位素观测。",
+      "result": "模型估计，清洁和污染条件下约两成硫酸盐生成来自气溶胶非均相过程，浓度低估得到部分缓解。同位素对照支持过渡金属离子催化氧化在这些非均相路径中占主导。",
+      "limitations": "作者讨论了内部混合假设和碱性沙尘等因素。图中 pH 扰动是敏感性试验，路径份额仍依赖模型设定。",
+      "critical_assessment": "阅读者推断：同一 pH 改变多条路径。若只比较重污染期平均值，不同事件中的偏差可能彼此抵消。可按事件留出，在同等浓度误差下检查同位素残差是否仍支持同一种路径排序。",
+      "relevance": "先筛出多组同样能拟合站点浓度的排放与干沉降参数，再用未参与拟合的直接通量按采样窗积分检验。加入混合强度扰动后，通量还能排除多少组错误的沉降参数？可在合成真值试验中统计误排和漏排比例。",
+      "differences": "氧同位素对生成路径有特定化学响应。直接通量有助约束总交换，但区分气孔和非气孔贡献仍需额外证据。用浓度乘参数化 Vd 得到的推算量不宜承担独立检验。",
+      "url": "https://acp.copernicus.org/articles/19/6107/2019/",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "id": "doi:10.5194/acp-16-1065-2016",
+      "title": "The importance of temporal collocation for the evaluation of aerosol models with observations",
+      "title_zh": "同样叫月均，观测和模拟究竟平均了哪些时刻？",
+      "authors": [
+        "N. A. J. Schutgens",
+        "D. G. Partridge",
+        "P. Stier"
+      ],
+      "category": "环境与大气模型",
+      "published": "2016-01-29",
+      "source": "Atmospheric Chemistry and Physics",
+      "topics": [
+        "deposition-constraints",
+        "geospatial-surface"
+      ],
+      "summary": "把模拟和观测都平均到月或年，能否消除采样时刻不同带来的偏差？作者利用三套全球气溶胶模型，在同一条模拟序列上改变采样时刻，隔离时间采样本身的影响。",
+      "method": "优先看摘要中的配对实验。保留一份完整模拟，另一份只取 MODIS 或 AERONET 有观测的时刻，再分别计算月均和年均。两者之差不需要借助实测数值就能估算。",
+      "result": "研究中气溶胶光学厚度的采样误差在部分情形下可达 100%。误差还可能跨区域相关，造成清洁与污染区域的表观差异。这个上限不能当作典型误差。",
+      "limitations": "仅核读出版社摘要。作者提示模型本身可能低估采样误差。摘要不足以确定不同站点和月份的误差分位数。",
+      "critical_assessment": "阅读者推断：若实测缺口集中在模式未能再现的短时峰值，按模拟估算的采样偏差会偏小。可在覆盖完整的独立站点人为施加其他站的缺测模式，比较实测和模拟各自的均值移动量。",
+      "relevance": "对有逐时有效标志的浓度资料，固定模式输出，分别用全月均值和按有效时长加权的配对均值评价。报告各站月偏差变化及两个方案排名翻转次数。原先归因于沉降的偏差，有多少在时间配对后消失？",
+      "differences": "连续收集的月累计沉降应覆盖真实收集窗，不能套用浓度仪器的缺测时刻。若只有月报且缺少有效时段记录，只能做采样情景分析。",
+      "url": "https://acp.copernicus.org/articles/16/1065/2016/",
+      "section": "quick",
+      "evidence_level": "abstract",
+      "novelty": "method-backfill"
+    },
+    {
+      "id": "arxiv:1602.05352",
+      "title": "Recommendations as Treatments: Debiasing Learning and Evaluation",
+      "title_zh": "只评估有记录的样本，会把两个模型的排名排反吗？",
+      "authors": [
+        "Tobias Schnabel",
+        "Adith Swaminathan",
+        "Ashudeep Singh",
+        "Navin Chandak",
+        "Thorsten Joachims"
+      ],
+      "category": "计算机与 AI",
+      "published": "2016-02-17",
+      "source": "arXiv",
+      "pdf_url": "https://arxiv.org/pdf/1602.05352",
+      "topics": [
+        "deposition-constraints"
+      ],
+      "summary": "用户更愿意给某些物品评分。只用已评分样本计算误差，是否还能判断哪个模型更好？作者用样本被记录概率的倒数加权，并比较自归一化版本。",
+      "method": "优先看表 1 和第 3.4 节。作者在已知完整评分的半合成数据上模拟选择性记录，重复抽样 50 次，对照直接平均、逆概率加权和自归一化加权的估计值与波动。",
+      "result": "直接平均误排了部分预测方案。该实验中逆概率估计的平均结果接近完整数据结果。自归一化降低了平均绝对误差估计的波动，但在另一项排序指标上没有同样收益。",
+      "limitations": "论文给出的无偏性依赖正确的记录概率和非零覆盖。自归一化会引入偏差。本文按预印本首发日收录，核读修订版。",
+      "critical_assessment": "阅读者推断：若仪器失效与未记录的极端浓度本身相关，只用可见气象量估计记录概率可能漏掉关键因素。可在完整序列上分别按气象和按浓度峰值制造缺测，检验权重在哪种情况下失效。",
+      "relevance": "先在高覆盖站固定两套模型，记录完整窗口下的误差排名。再施加选择性缺测，比较直接平均与逆概率加权的排名恢复率，并报告有效样本量。少数极端权重是否左右了优劣判断？",
+      "differences": "评分矩阵有明确候选集合。站网外从未被采样的区域没有可估的正覆盖概率，不能靠加权补齐。优先在已知运行日历的站内检验，空间泛化另做整区留出。",
+      "url": "https://arxiv.org/abs/1602.05352",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    }
+  ]
+}
