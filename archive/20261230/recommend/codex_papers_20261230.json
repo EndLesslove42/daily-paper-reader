@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-30",
+  "generator": "codex-subscription",
+  "brief": "模块回嵌后连续运行，怎样判断它保留了真实的过程响应？今天先看一个预报偏差大却能运行更久的网络，再把模块内部步长、宿主交换频率和训练时的离散方法分开检验。",
+  "search_notes": "跨年份检索气候参数化在线失稳、EAM 过程耦合和神经微分方程的换求解器测试。剔除已推的沙尘过程顺序与求解器入环训练论文。前两篇核读期刊全文，第三篇 PDF 未能打开，仅按原文摘要导读。没有把气候模式的稳定时长或成本直接外推到空气质量模式。",
+  "search_sources": [
+    "https://arxiv.org/abs/2402.03079",
+    "https://elib.dlr.de/213814/1/J%20Adv%20Model%20Earth%20Syst%20-%202025%20-%20Behrens%20-%20Simulating%20Atmospheric%20Processes%20in%20Earth%20System%20Models%20and%20Quantifying-1.pdf",
+    "https://gmd.copernicus.org/articles/14/1921/2021/",
+    "https://arxiv.org/abs/2007.15386"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.1029/2024ms004272",
+      "aliases": [
+        "arxiv:2402.03079"
+      ],
+      "title": "Simulating Atmospheric Processes in Earth System Models and Quantifying Uncertainties With Deep Learning Multi-Member and Stochastic Parameterizations",
+      "title_zh": "回嵌后能跑得更久，可能恰恰因为网络抹平了变化吗？",
+      "authors": [
+        "Gunnar Behrens",
+        "Tom Beucler",
+        "Fernando Iglesias-Suarez",
+        "Sungduk Yu",
+        "Pierre Gentine",
+        "Michael Pritchard",
+        "Mierk Schwabe",
+        "Veronika Eyring"
+      ],
+      "group_authors": [
+        "Tom Beucler",
+        "Pierre Gentine",
+        "Michael S. Pritchard",
+        "Veronika Eyring"
+      ],
+      "category": "关注课题组",
+      "published": "2025-04-13",
+      "url": "https://doi.org/10.1029/2024MS004272",
+      "pdf_url": "https://elib.dlr.de/213814/1/J%20Adv%20Model%20Earth%20Syst%20-%202025%20-%20Behrens%20-%20Simulating%20Atmospheric%20Processes%20in%20Earth%20System%20Models%20and%20Quantifying-1.pdf",
+      "source": "Journal of Advances in Modeling Earth Systems",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "summary": "作者比较多种随机神经参数化，再将候选方案接入 CESM2。完整回嵌很快失稳后，作者让原超参数化方案继续计算云冰和云液水倾向，其余预测量由代理提供。",
+      "method": "优先看第 5 节中保留原凝结物计算的单网络对照。七个网络中六个在前五天内崩溃，另一个将许多情形预测成近乎持续的毛毛雨，离线误差最大却维持得更久。再看移除该成员后集合失稳的试验。",
+      "result": "多成员方案配合部分耦合可运行超过五个月，但热力场和降水分布仍有偏差。保留并行运行的原物理方案也降低了计算效率。",
+      "limitations": "作者指出成员数量影响稳定性和成本。该试验既没有给出任意时长的稳定保证，也没有证明简单平滑就能改善过程模拟。",
+      "critical_assessment": "阅读者推断：去掉异常成员同时改变了集合规模和输出分布，难以单独判断平滑作用。可保持成员数固定，分别换入正常成员和可控平滑版本，跟踪极值衰减与失稳时间。",
+      "relevance": "把原物理、原代理和保持日均值的平滑代理放在同一段离线驱动上回放，再用相同初值短期回嵌。比较通量高分位、浓度日振幅、质量收支和整模式耗时。若平滑组漂移更小，是否同时漏掉了强交换事件？",
+      "differences": "云凝结物有直接状态反馈，单向沉降速度通过宿主移除项影响浓度。应在相同强迫下比较响应，再用独立通量检验，不能仅凭更接近模拟教师判断物理更真。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "id": "doi:10.5194/gmd-14-1921-2021",
+      "title": "Quantifying and attributing time step sensitivities in present-day climate simulations conducted with EAMv1",
+      "title_zh": "模块内部步长不变，只改宿主传入增量的时机，会改变什么？",
+      "authors": [
+        "H. Wan",
+        "S. Zhang",
+        "P. J. Rasch",
+        "V. E. Larson",
+        "X. Zeng",
+        "H. Yan"
+      ],
+      "category": "环境与大气模型",
+      "published": "2021-04-12",
+      "url": "https://gmd.copernicus.org/articles/14/1921/2021/",
+      "source": "Geoscientific Model Development",
+      "topics": [
+        "source-sink-coupling"
+      ],
+      "summary": "整体缩短时间步后，EAMv1 的副热带低云与云辐射效应发生明显变化。作者逐组改变过程步长和耦合方式，追查变化来自云过程内部还是其他过程对它的影响。",
+      "method": "优先看图 15 和图 16。v1_Dribble 保持各组件默认步长，把此前过程产生的增量分批传给云子循环。图 16 左列对比默认方案，右列进一步分离其他参数化步长调整的影响。",
+      "result": "副热带海洋层积云对云子循环与宿主之间的耦合方式敏感。只缩短云子循环本身的步长，无法解释整体缩步带来的主要变化。",
+      "limitations": "作者指出同一主步长控制多个过程的调用和耦合，进一步归因受限。不同地区和云型的主导因素也不同。",
+      "critical_assessment": "阅读者推断：分批传入已有倾向与每个子步重算倾向代表不同近似。若过程对状态高度非线性，两者可能分歧。可增加逐子步重算组，比较分批方案与该组的差距。",
+      "relevance": "用单柱算例固定气象和排放，交叉改变沉降通量更新间隔与混合子步。对原物理和代理都跑相同组合，报告最低层浓度、累计移除量和墙钟时间。减少网络调用的收益在哪种混合条件下开始伴随系统偏差？",
+      "differences": "云模式中的增量分配不可直接照搬。即使复用上一步沉降速度，也应按当前浓度和实际子步计算移除量，并检查非负性。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "id": "arxiv:2007.15386",
+      "title": "ResNet After All? Neural ODEs and Their Numerical Solution",
+      "title_zh": "换一个更精确的求解器，学到的动力学还能成立吗？",
+      "authors": [
+        "Katharina Ott",
+        "Prateek Katiyar",
+        "Philipp Hennig",
+        "Michael Tiemann"
+      ],
+      "category": "数学与科学计算",
+      "published": "2020-07-30",
+      "url": "https://arxiv.org/abs/2007.15386",
+      "source": "arXiv",
+      "topics": [
+        "source-sink-coupling",
+        "deposition-surrogates"
+      ],
+      "summary": "作者检验神经常微分方程学到的向量场是否能脱离训练时的离散算法使用。关键问题是数值方法与学习参数是否共同承担了预测任务。",
+      "method": "优先看摘要里的换求解器实验。冻结训练后的向量场，测试时换成数值误差相当或更小的方法，观察预测性能是否保持。",
+      "result": "在训练离散过粗的情形下，换求解器可能导致准确率骤降。作者据此提出在训练中监测求解器行为并调整步长。",
+      "limitations": "仅核读摘要。按预印本首发时间收录，页面列出 2023 年修订版。不能从摘要得到适合具体宿主的步长阈值。",
+      "critical_assessment": "阅读者推断：换算法后性能下降也可能包含宿主自身的步长敏感性。让原物理同步换算法，并以更细步长的收敛结果作参照，可检查额外误差是否集中于代理。",
+      "relevance": "不重训网络，在同一物理时长内分别用默认、半步和四分之一步运行简化宿主。画出每种步长下代理与原物理的累计移除量差。差值随步长缩小而收敛，还是只在默认设置附近很小？",
+      "differences": "直接预测速度系数与学习连续向量场不同。这里借用换步长做诊断，不能据此断言网络学到了离散误差，也不能把数值收敛当成实测验证。",
+      "section": "quick",
+      "evidence_level": "abstract",
+      "novelty": "method-backfill"
+    }
+  ]
+}
