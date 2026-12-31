@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-31",
+  "generator": "codex-subscription",
+  "brief": "把颗粒物压成一个均值，会丢掉什么？今天从三处检查信息损失。分粒径误差能相互抵消，筛掉向上通量会改变统计对象，过窄的集合表征也可能让不同样本无法区分。雪面观测一文的摘要与表 2 数字不一致，使用前请先核对统计口径。",
+  "search_notes": "不限年份检索粒子混合态、分粒径干沉降通量及无序集合的压缩极限。排除已推的油砂区森林沉降和混合态光学研究。三篇均核读全文，另核对雪面论文 PDF 表 2。未找到能解释摘要与表格差异的勘误，未用这些数值构造训练标签。",
+  "search_sources": [
+    "https://acp.copernicus.org/articles/26/10647/2026/",
+    "https://acp.copernicus.org/articles/25/18129/2025/",
+    "https://acp.copernicus.org/articles/25/18129/2025/acp-25-18129-2025.pdf",
+    "https://arxiv.org/abs/2107.01959",
+    "https://arxiv.org/pdf/2107.01959"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.5194/acp-26-10647-2026",
+      "title": "Compensating biases in CCN predictions from composition averaging and neglected surfactant effects",
+      "title_zh": "粒子成分取平均后，哪些相反的活化偏差被总数掩盖了？",
+      "authors": [
+        "Xiaotian Xu",
+        "Jeffrey H. Curtis",
+        "Matthew West",
+        "Nicole Riemer"
+      ],
+      "group_authors": [
+        "Nicole Riemer"
+      ],
+      "category": "关注课题组",
+      "published": "2026-07-30",
+      "url": "https://acp.copernicus.org/articles/26/10647/2026/",
+      "source": "Atmospheric Chemistry and Physics",
+      "topics": [
+        "deposition-surrogates",
+        "source-sink-coupling"
+      ],
+      "summary": "作者在 WRF-PartMC 中交叉改变两项假设，一项是保留单粒子组成或对组成取平均，另一项是采用固定或有效表面张力。这样可以拆开两种简化对云凝结核活化的贡献。",
+      "method": "优先看图 4。横纵轴分别表示吸湿性和表面张力对临界过饱和度对数变化的贡献。先看同一粒子的两项贡献是否反向，再按粒径检查哪些粒子跨过活化阈值。",
+      "result": "以逐粒子、有效表面张力的模拟为参照，成分平均加固定表面张力使云凝结核数平均低估约 19%。改用有效表面张力后，区域平均差异约 6%，但爱根核模态活化偏多、积聚模态偏少。",
+      "limitations": "参照来自模型内部对照。区域平均差异小，不能证明单粒子的组成或表面张力已由观测独立验证。",
+      "critical_assessment": "阅读者推断：若训练区域恰好具有能抵消误差的粒径谱，换地区后总量偏差可能反弹。固定各粒径段响应，只替换粒径谱权重，检查总偏差是否变号。",
+      "relevance": "在同一批颗粒物模拟样本上比较逐粒径计算后汇总与先平均物性再计算。按统一质量基准分别报告各段通量误差绝对值之和、汇总后误差绝对值。总量改善有多少来自粒径间抵消？",
+      "differences": "云滴活化受阈值控制，干沉降还涉及扩散、拦截和重力沉降。可借用交叉消融和分段核算方法，不能移植活化偏差的方向或数值。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "id": "doi:10.5194/acp-25-18129-2025",
+      "title": "Aerosol dry deposition fluxes on snow during the ALPACA campaign in Fairbanks, Alaska",
+      "title_zh": "只保留向下交换时段后，雪面颗粒物沉降速度代表什么？",
+      "authors": [
+        "A. Donateo",
+        "G. Pappaccogli",
+        "F. Scoto",
+        "M. Busetto",
+        "F. L. Lovisco",
+        "N. Brett",
+        "D. Keller",
+        "B. Barret",
+        "E. Dieudonné",
+        "R. Pohorsky",
+        "A. Baccarini",
+        "S. Bekki",
+        "J.-C. Raut",
+        "J. Schmale",
+        "K. S. Law",
+        "S. R. Arnold",
+        "J. G. Fochesatto",
+        "W. R. Simpson",
+        "S. Decesari"
+      ],
+      "category": "环境与大气模型",
+      "published": "2025-12-10",
+      "url": "https://acp.copernicus.org/articles/25/18129/2025/",
+      "pdf_url": "https://acp.copernicus.org/articles/25/18129/2025/acp-25-18129-2025.pdf",
+      "source": "Atmospheric Chemistry and Physics",
+      "topics": [
+        "surface-exchange",
+        "deposition-constraints"
+      ],
+      "summary": "研究在费尔班克斯郊区雪地开展涡度协方差观测，测量不同粒径段的粒子数通量。超细粒子整体以向上排放为主，但各粒径段都有向下交换时段。",
+      "method": "优先看图 6 和表 2。图 6 用有正有负的净通量计算日变化。表 2 只统计按文中约定交换速度大于零的沉降样本。图 8a 再按摩擦速度分箱，展示条件中位数和四分位距。",
+      "result": "正文和 PDF 表 2 一致，超细、积聚、准粗粒子的条件中位沉降速度依次为 0.61、0.39、2.56 mm/s。摘要后两项写作 0.04 和 8.73，其中 8.73 在表 2 属于第 90 百分位。",
+      "limitations": "以上差异是原文内部的数字冲突，原因未确认。这里按表 2 解读，未经原始数据复算。观测只覆盖 2022 年 1 月 26 日至 2 月 17 日的单个雪地站点。",
+      "critical_assessment": "阅读者推断：弱湍流下接近零的噪声可能改变通量符号。只保留沉降方向，可能使低摩擦速度箱的条件中位数偏移。按测量不确定度改变筛选阈值，同时报告每箱保留比例和中位数变化。",
+      "relevance": "先在有符号高频通量上分别计算全窗净交换、向下时段累计量与向下时段占比。按摩擦速度分箱后，检查条件沉降速度的变化是否伴随保留比例大幅变化。将这项诊断放在拟合之前。",
+      "differences": "粒子数通量和化学组分质量通量需要不同权重。向下净交换也可能受排放与输送影响，不能直接充当纯单向沉降标签，更不能将条件中位数乘整月时长。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "id": "arxiv:2107.01959",
+      "title": "Universal Approximation of Functions on Sets",
+      "title_zh": "把一组数据压成几个数，哪些函数再也学不出来？",
+      "authors": [
+        "Edward Wagstaff",
+        "Fabian B. Fuchs",
+        "Martin Engelcke",
+        "Michael A. Osborne",
+        "Ingmar Posner"
+      ],
+      "category": "计算机与 AI",
+      "published": "2021-07-05",
+      "url": "https://arxiv.org/abs/2107.01959",
+      "pdf_url": "https://arxiv.org/pdf/2107.01959",
+      "source": "arXiv",
+      "topics": [
+        "deposition-constraints",
+        "geospatial-surface"
+      ],
+      "summary": "研究考察 Deep Sets 的连续求和结构。每个元素先单独编码，向量求和后交给另一个函数预测。压缩后的维数如何限制这种结构能表示的目标？",
+      "method": "优先看第 4 节式（8）和定理 19。最大值可以用一维指数求和再取对数来逼近。但对含 M 个标量的输入，若汇总向量仅有 N 维且 N 小于 M，存在不能被这类连续结构任意逼近的对称函数。",
+      "result": "作者构造了最坏情形下误差不优于常数预测的目标。结合最大值例子可见，某个特定统计量容易学习，仍不足以保证压缩能保留其他目标所需信息。",
+      "limitations": "这是针对连续求和分解的最坏情形结论。它没有给出特定观测分布下的最佳维数，也没有证明每个低维摘要都会失败。",
+      "critical_assessment": "阅读者推断：若窗口响应依赖先后顺序，扩大无序向量也无法恢复已经删去的时序。可让两条序列包含完全相同的驱动组合，仅交换顺序，用带状态记忆的宿主计算两者差异。",
+      "relevance": "构造温度均值相同的配对窗口。第一组改变温度与浓度的配对，第二组保留逐时联合样本但改变顺序。比较温度直方图、联合统计量和时序输入对累计通量差的恢复能力。是哪一次压缩让两窗无法区分？",
+      "differences": "测试顺序效应时必须重跑有反馈的宿主。若只把已经算好的逐时通量连同时长一起重排，积分天然不变。月观测只提供窗口约束，配对试验应先用模拟真值完成。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    }
+  ]
+}
