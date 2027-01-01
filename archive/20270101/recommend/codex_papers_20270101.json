@@ -1,0 +1,114 @@
+{
+  "date": "2027-01-01",
+  "generator": "codex-subscription",
+  "brief": "按气象变量分箱后，一条漂亮的响应曲线能否告诉我们该更新哪条物理路径？今天先看没有植物的盐滩为何也出现类似气孔调节的曲线，再看土壤水分如何改变臭氧沉降，最后检验打乱单个输入是否制造了现实中罕见的天气组合。",
+  "search_notes": "不限年份检索陆气交换的机制排除实验、土壤水分与臭氧干沉降敏感性、相关输入下的变量重要性。三篇均核读全文。首篇核读作者公开的论文 PDF，第三篇按预印本首发日期收录并关联期刊 DOI。没有将蒸散导度当作臭氧沉降速度，也未将气象相关性直接当成参数归因。",
+  "search_sources": [
+    "https://www.kaighin.org/wp-content/uploads/2023/11/VZMNatureWater2023.pdf",
+    "https://acp.copernicus.org/articles/18/5747/2018/",
+    "https://arxiv.org/abs/1905.03151",
+    "https://arxiv.org/pdf/1905.03151"
+  ],
+  "papers": [
+    {
+      "id": "doi:10.1038/s44221-023-00147-9",
+      "title": "Apparent surface conductance sensitivity to vapour pressure deficit in the absence of plants",
+      "title_zh": "没有植物的盐滩，为什么也能拟合出类似气孔关闭的曲线？",
+      "authors": [
+        "Lucas R. Vargas Zeppetello",
+        "Kaighin A. McColl",
+        "Jeremiah A. Bernau",
+        "Brenda B. Bowen",
+        "Lois I. Tang",
+        "N. Michele Holbrook",
+        "Pierre Gentine",
+        "Peter Huybers"
+      ],
+      "group_authors": [
+        "Pierre Gentine"
+      ],
+      "category": "关注课题组",
+      "published": "2023-10-16",
+      "url": "https://www.nature.com/articles/s44221-023-00147-9",
+      "pdf_url": "https://www.kaighin.org/wp-content/uploads/2023/11/VZMNatureWater2023.pdf",
+      "source": "Nature Water",
+      "topics": [
+        "surface-exchange",
+        "deposition-constraints"
+      ],
+      "summary": "研究者选择仍有水分交换却没有植物的盐滩，检验地表导度随饱和水汽压差（VPD）下降的关系，是否必须依赖气孔关闭才能出现。",
+      "method": "优先看图 2 和图 3。图 2 用三个盐滩站筛选后的半小时观测拟合常用于描述气孔响应的 Oren 曲线。图 3 再用不含植物的边界层模型检验能否重现类似关系。",
+      "result": "盐滩观测和无植物模型均出现类似响应。仅凭曲线形状无法把生态系统尺度的导度变化归因于气孔调节。作者据此提醒，观测研究可能高估大气干燥的作用，低估地表水分变化的作用。",
+      "limitations": "无植被条件能排除当地气孔关闭这一解释，仍无法量化森林中气孔调节贡献。研究对象是由水热交换估计的整体导度。",
+      "critical_assessment": "阅读者推断：若计算导度和划分气象条件时复用了同一批气象量，误差也可能同时影响横纵轴。可向原始观测注入有记录依据的测量误差，重新计算导度，并与直接通量的响应对照。",
+      "relevance": "先在可控模拟中关闭气孔通路，保留其余交换过程，对同一批气象输入重画 VPD 分箱曲线，并在相近土壤水分、辐射和湍流条件下复算。关闭后若斜率仍在，哪条路径或哪项共同驱动足以产生它？",
+      "differences": "盐滩蒸散无法提供臭氧 Vd 标签。可迁移的是先构造目标机制缺席的对照，再判断统计量是否足以区分机制。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "id": "doi:10.5194/acp-18-5747-2018",
+      "title": "Sensitivity of stomatal conductance to soil moisture: implications for tropospheric ozone",
+      "title_zh": "根系从哪一层取水，会改变多少臭氧干沉降？",
+      "authors": [
+        "A. Anav",
+        "C. Proietti",
+        "L. Menut",
+        "S. Carnicelli",
+        "A. De Marco",
+        "E. Paoletti"
+      ],
+      "category": "环境与大气模型",
+      "published": "2018-04-25",
+      "url": "https://acp.copernicus.org/articles/18/5747/2018/",
+      "source": "Atmospheric Chemistry and Physics",
+      "topics": [
+        "surface-exchange",
+        "source-sink-coupling"
+      ],
+      "summary": "作者在 CHIMERE 中改变植物利用根区水分的假设，追踪土壤干旱如何经气孔导度影响臭氧移除量和大气浓度。",
+      "method": "优先看图 3 的分气候区季节移除总量，再对照图 4 的地表浓度变化和图 5 的垂直异常。三张图分别展示沉降收支、近地面响应和混合后的影响范围。",
+      "result": "在欧洲模拟中，不限制气孔取水时年干沉降移除约 8.5 Tg 臭氧。允许植物动态选择有利取水层并受水分限制后约为 7.7 Tg，降幅约一成。半干旱地区尤其敏感。",
+      "limitations": "作者指出根深假设会影响沉降估计。上述差值来自模式方案对照，不能据此判定哪种根区定义最接近实测。",
+      "critical_assessment": "阅读者推断：若不同取水假设在湿润月份给出相似结果，全年平均误差可能掩盖干旱期的分歧。可按独立土壤水分记录划分干旱发生、持续和恢复期，比较各阶段的通量残差。",
+      "relevance": "固定气象与排放，分别用表层和根区土壤水分驱动同一气孔方案。先在固定浓度下比较导度，再回嵌比较真实采样窗累计干沉降和留站臭氧浓度。若浓度变好而独立通量变差，是否存在混合或排放误差补偿？",
+      "differences": "文中比较过程方案，未从月观测反演神经网络参数。若只有月累计量，应按原窗积分，干旱分期只用于描述窗口组成，不能切出新的观测标签。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    },
+    {
+      "id": "arxiv:1905.03151",
+      "aliases": [
+        "doi:10.1007/s11222-021-10057-z"
+      ],
+      "title": "Unrestricted Permutation forces Extrapolation: Variable Importance Requires at least One More Model, or There Is No Free Variable Importance",
+      "title_zh": "打乱温度后误差变大，模型依赖温度还是被迫外推？",
+      "authors": [
+        "Giles Hooker",
+        "Lucas Mentch",
+        "Siyu Zhou"
+      ],
+      "category": "统计学",
+      "published": "2019-05-01",
+      "url": "https://arxiv.org/abs/1905.03151",
+      "pdf_url": "https://arxiv.org/pdf/1905.03151",
+      "source": "arXiv",
+      "topics": [
+        "deposition-constraints",
+        "geospatial-surface"
+      ],
+      "summary": "当两个特征相关时，随机打乱其中一列会改变它与其余输入的联合分布。论文分析这种操作如何让变量重要性受到训练样本稀少区域的预测行为影响。",
+      "method": "优先看图 4。对照训练样本与置换后实际查询的位置。模拟响应只由第一个变量加噪声生成，作者用随机森林的分区解释为何离开训练数据密集区后第二个变量也会影响预测。",
+      "result": "无条件置换可使重要性排序受到模型外推方式的影响。作者讨论了条件置换和重训等替代方法，它们分别需要估计条件分布或额外拟合模型。",
+      "limitations": "条件置换的可信度取决于条件分布估计。重训允许其他变量接替原变量的信息，回答的问题也随之改变。本文按预印本首发日收录，核读修订版。",
+      "critical_assessment": "阅读者推断：若温度几乎由季节和其他驱动决定，条件置换能产生的温差很小。此时重要性下降可能源于可比较样本不足。报告实际扰动幅度和共同覆盖范围，并在相同幅度下重测。",
+      "relevance": "在整站留出的测试集上比较全局打乱温度、相近湿度与辐射条件内交换温度、去掉温度后重训。检查训练范围外组合比例和窗口通量误差增幅。重要性排名是否随越界比例一起变化？",
+      "differences": "输入依赖、独有预测信息和物理通路贡献是不同问题。即使三种排名一致，仍需通过单独扰动过程参数并检验独立观测，才能决定更新哪些参数。",
+      "section": "deep",
+      "evidence_level": "full_text",
+      "novelty": "method-backfill"
+    }
+  ]
+}
